@@ -124,7 +124,8 @@ html[data-theme="dark"] .hero-portrait {
 }
 .visual-plate--inspiration { --visual-image: var(--art-inspiration-image); background: var(--visual-inspiration); }
 .visual-plate--travel { --visual-image: var(--art-travel-image); background: var(--visual-travel); }
-.visual-plate--about { --visual-image: var(--art-about-image); background: var(--visual-about); }
+.visual-plate--about { display: grid; place-items: center; background: transparent; }
+.visual-plate--about::after { content: none; }
 
 .editorial-row { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2.4rem; padding-block: 2.5rem 2.7rem; border-top: 1px solid var(--line); align-items: start; }
 .editorial-row h2 { margin: 0; font-size: 1.42rem; font-weight: 750; letter-spacing: -.035em; }
