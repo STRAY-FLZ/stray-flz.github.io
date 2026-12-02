@@ -42,6 +42,6 @@
 
 ## 发布与更新
 
-在仓库的 **Settings → Pages** 中，选择 **Deploy from a branch**，分支选 `main`，目录选 `/(root)`。以后更新网页、文章或美术文件，提交到 `main` 后即可重新发布。
+文章站由 [`stray-flz.github.io`](https://github.com/STRAY-FLZ/stray-flz.github.io) 仓库的 `main` 根目录发布。更新时修改该仓库的 `stray-articles/` 子目录并提交到 `main`。网站继续使用 `https://stray-flz.github.io/stray-articles/`。
 
 本站内容和上传的图片会公开展示。发布前请核对文章署名、正文和图片使用权。

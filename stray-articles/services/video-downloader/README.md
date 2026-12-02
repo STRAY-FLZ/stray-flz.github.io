@@ -22,7 +22,7 @@
 
 ## Render 先试用
 
-1. 登录 Render，使用 [本仓库的部署入口](https://render.com/deploy?repo=https://github.com/STRAY-FLZ/stray-articles) 创建 Blueprint。仓库根目录的 `render.yaml` 已配置 Docker 构建和健康检查。创建实例和连接你的账户需要你在 Render 完成。
+1. 现有实例在 Render 控制台管理。如需改用整合后的仓库，在服务的 **Settings → Build → Source** 选择 `STRAY-FLZ/stray-flz.github.io` 的 `main` 分支，将 Root Directory 设为 `stray-articles`。保留 Docker 运行方式、现有环境变量和 Secret Files。原 Docker 路径和健康检查可参照文章目录下的 `render.yaml`。
 2. 服务运行后，打开 `https://你的服务.onrender.com/v1/health`，应返回 `status: ready`。
 3. 把 `tools/video/config.js` 的 `apiBase` 改为该 HTTPS 地址，不带 `/v1`，提交到网站 `main` 分支。
 4. 用你拥有或获许可的三个平台视频分别验收解析、可用清晰度、完整视频、原始音轨、MP3、音画分离、刷新恢复和下载。
