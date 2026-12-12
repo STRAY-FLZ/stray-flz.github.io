@@ -48,8 +48,8 @@
     },
     {
       "path": "modules/assessment-view.mjs",
-      "bytes": 9688,
-      "sha256": "f88092fc42e630488a435084aaf9a7d3c3b82412960080c37be5676de3c17778"
+      "bytes": 9224,
+      "sha256": "503716bc5191e57d803e21668f25fb73bb6f8cad0cda5aba0e16749f4017f96f"
     },
     {
       "path": "modules/assessment-worker.mjs",
@@ -68,8 +68,8 @@
     },
     {
       "path": "modules/export-spec.mjs",
-      "bytes": 6538,
-      "sha256": "31991c8af7062a7a5f1472d082242da331f933e8ea86efad971b79d31c838ad5"
+      "bytes": 5293,
+      "sha256": "d9c691efc3304d50d7b6f61a9bd5b7843a9d0cf7775a28f027755f31300b46b6"
     },
     {
       "path": "modules/home-view.mjs",
@@ -78,8 +78,8 @@
     },
     {
       "path": "modules/import-view.mjs",
-      "bytes": 7305,
-      "sha256": "c80ff884d2fb9f3af627ac08fa2aaf80b2d927402e843a9c2427ab25fbbc4842"
+      "bytes": 6749,
+      "sha256": "305235f6667c51970116ac57a376d223dcdbcf94315592196b15a9307010f93f"
     },
     {
       "path": "modules/import-worker.mjs",
@@ -110,6 +110,11 @@
       "path": "modules/ranking.mjs",
       "bytes": 2121,
       "sha256": "2fcec66043ce2817827333f40e48b7fe6f67e206ac6e38868e300fe7e12e96ff"
+    },
+    {
+      "path": "modules/run-worker.mjs",
+      "bytes": 740,
+      "sha256": "cedb1d0c5154e187c572acede36d353f6d162034855452737fb334326b62cdfc"
     },
     {
       "path": "modules/scheduler.mjs",

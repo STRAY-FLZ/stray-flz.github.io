@@ -1,3 +1,4 @@
+import { runWorker } from "./run-worker.mjs";
 import {
   generateAssessment,
   assessmentResult,
@@ -84,27 +85,14 @@ export async function render(ctx) {
       ]);
       let generated;
       if (words.length > 500 && typeof Worker !== "undefined") {
-        const worker = new Worker(
+        generated = await runWorker(
           new URL("./assessment-worker.mjs", import.meta.url),
-          { type: "module" },
+          { words, units, settings, prefs: ctx.prefs },
+          {
+            timeoutMessage: "生成检测超时，请缩小词库范围",
+            errorMessage: "检测生成器无法启动",
+          },
         );
-        generated = await new Promise((resolve, reject) => {
-          const timeout = setTimeout(() => {
-            worker.terminate();
-            reject(Error("生成检测超时，请缩小词库范围"));
-          }, 120000);
-          worker.onmessage = ({ data }) => {
-            clearTimeout(timeout);
-            worker.terminate();
-            data.error ? reject(Error(data.error)) : resolve(data.result);
-          };
-          worker.onerror = () => {
-            clearTimeout(timeout);
-            worker.terminate();
-            reject(Error("检测生成器无法启动"));
-          };
-          worker.postMessage({ words, units, settings, prefs: ctx.prefs });
-        });
       } else generated = generateAssessment(words, units, settings, ctx.prefs);
       await ctx.store.put("assessments", generated);
       active = generated;

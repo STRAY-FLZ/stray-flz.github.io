@@ -1,3 +1,4 @@
+import { runWorker } from "./run-worker.mjs";
 import { escape, button, collectionOptions, download } from "./ui.mjs";
 import { EXPORT_SPEC, DEMO_TEXT } from "./export-spec.mjs";
 import { parseVocabulary } from "./parser.mjs";
@@ -21,33 +22,16 @@ export async function render(ctx) {
     progress("正在解析文件…");
     try {
       if (typeof Worker !== "undefined") {
-        const worker = new Worker(
+        parsed = await runWorker(
           new URL("./import-worker.mjs", import.meta.url),
-          { type: "module" },
+          { text },
+          {
+            timeoutMessage: "解析超时，请分批导入",
+            errorMessage: "后台解析器无法启动，请检查静态资源是否完整",
+            onProgress: ({ done, total }) =>
+              progress(`已校验 ${done} / ${total} 条记录`),
+          },
         );
-        parsed = await new Promise((resolve, reject) => {
-          const timeout = setTimeout(() => {
-            worker.terminate();
-            reject(Error("解析超时，请分批导入"));
-          }, 120000);
-          worker.onmessage = ({ data }) => {
-            if (data.type === "progress")
-              progress(`已校验 ${data.done} / ${data.total} 条记录`);
-            else {
-              clearTimeout(timeout);
-              worker.terminate();
-              data.type === "result"
-                ? resolve(data.result)
-                : reject(Error(data.message));
-            }
-          };
-          worker.onerror = () => {
-            clearTimeout(timeout);
-            worker.terminate();
-            reject(Error("后台解析器无法启动，请检查静态资源是否完整"));
-          };
-          worker.postMessage({ text });
-        });
       } else {
         if (text.length > 1024 * 1024)
           throw Error("当前浏览器不支持后台解析，请将文件拆分至 1 MB 以下");
