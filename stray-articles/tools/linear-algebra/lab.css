@@ -1,0 +1,268 @@
+main {
+  font-size: 14px;
+  padding-bottom: 3rem;
+  --original: #265ea2;
+  --mapped: #c15824;
+  --green: #058174;
+  --violet: #8756bb;
+}
+[data-theme="dark"] main {
+  --original: #85bcff;
+  --mapped: #ffad71;
+  --green: #59d6bd;
+  --violet: #cea1ff;
+}
+.row,
+#stats,
+.camera {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.title {
+  padding: 20px 0;
+  gap: 12px;
+}
+.title h1 {
+  font: 600 1.35rem var(--serif);
+  margin: 0;
+}
+.title small {
+  margin-right: auto;
+  letter-spacing: 0.04em;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 294px;
+  gap: 24px;
+  border-top: 1px solid var(--ink);
+}
+.stage {
+  height: clamp(410px, 62vh, 820px);
+  position: relative;
+  background: var(--surface);
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.camera,
+.legend {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+.legend {
+  right: auto;
+  left: 12px;
+  top: 12px;
+  bottom: auto;
+  padding: 5px;
+  background: var(--surface);
+  pointer-events: none;
+}
+.legend b {
+  color: var(--original);
+}
+.legend strong {
+  color: var(--mapped);
+}
+main :is(button, select, input) {
+  font: inherit;
+  color: var(--ink);
+  accent-color: var(--blue);
+  min-width: 0;
+}
+main :is(button, select, input[type="number"]) {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  padding: 6px 8px;
+  min-height: 34px;
+}
+main :is(button, select, summary, label) {
+  cursor: pointer;
+}
+main button:hover,
+main button.active {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: var(--selection);
+}
+#play {
+  background: var(--button-bg);
+  color: var(--button-ink);
+  min-width: 62px;
+}
+input[type="range"],
+aside select {
+  flex: 1;
+}
+.transport,
+details {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  font-weight: 650;
+}
+details[open] summary {
+  margin-bottom: 12px;
+}
+#layers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 4px;
+  margin-bottom: 14px;
+}
+#layers label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#inputs > div {
+  margin-top: 10px;
+}
+.matrix {
+  display: grid;
+  gap: 5px;
+  border-inline: 1px solid var(--muted);
+  padding: 0 7px;
+  margin: 6px 0;
+}
+.matrix input {
+  width: 100%;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.matrix input:invalid {
+  border-color: var(--mapped);
+}
+#notes,
+#hint,
+small {
+  color: var(--muted);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+#hint {
+  font-size: 13px;
+  margin: 10px 0;
+}
+#stats > * {
+  padding: 7px 10px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#stats span {
+  padding-inline: 0;
+}
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 100%;
+    gap: 10px;
+  }
+  .stage {
+    height: 52svh;
+    min-height: 310px;
+  }
+  .title small {
+    display: none;
+  }
+  .title h1 {
+    width: 100%;
+  }
+  .title {
+    gap: 6px;
+    padding: 12px 0;
+  }
+  #preset {
+    flex: 1;
+  }
+  #layers {
+    grid-template-columns: repeat(auto-fit, minmax(114px, 1fr));
+  }
+  .transport {
+    gap: 4px;
+  }
+  .transport button,
+  .transport select {
+    padding-inline: 5px;
+  }
+  #time {
+    width: 60px;
+  }
+  .camera {
+    gap: 3px;
+  }
+}
+
+canvas[hidden] {
+  display: none;
+}
+.stage {
+  display: flex;
+}
+.stage.split canvas {
+  width: 50%;
+}
+#after {
+  border-left: 1px solid var(--line);
+  cursor: default;
+}
+.split .legend {
+  width: calc(100% - 24px);
+  background: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.split .legend > * {
+  width: fit-content;
+  background: var(--surface);
+}
+#warning {
+  color: var(--mapped);
+}
+#stats {
+  margin-top: 12px;
+}
+@media (max-width: 700px) {
+  .stage.split {
+    flex-direction: column;
+    height: 68svh;
+  }
+  .stage.split canvas {
+    width: 100%;
+    height: 50%;
+  }
+  #after {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .split .legend {
+    height: 100%;
+    display: block;
+  }
+  .split .legend strong {
+    position: absolute;
+    top: 50%;
+    left: 0;
+  }
+}
+
+.legend strong {
+  margin-left: 14px;
+}
+.split .legend strong {
+  margin-left: 0;
+}
+@media (max-width: 700px) {
+  .split .legend b {
+    display: block;
+  }
+}

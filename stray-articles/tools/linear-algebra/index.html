@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Linear Algebra Lab · 线性代数几何实验室" />
+    <title>线性代数几何实验室 · Stray</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/icons/stray.svg" />
+    <script src="../../theme.js?v=2"></script>
+    <link rel="stylesheet" href="../../site.css?v=20261212b" />
+    <link rel="stylesheet" href="../../art.css" />
+    <link rel="stylesheet" href="../../tools.css?v=20261011-three-columns" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <div class="tools-brand">
+          <a class="brand" href="../../index.html" aria-label="Stray，返回首页">Stray</a
+          ><span class="tools-brand__divider" aria-hidden="true"></span
+          ><span class="tools-brand__label">Tools</span>
+        </div>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="主导航">
+            <a href="../../index.html">首页</a>
+            <a href="../../inspiration/index.html">灵感</a>
+            <a href="../../thoughts/index.html">随想</a>
+            <a href="../../travel/index.html">旅途</a>
+            <a href="../../tools/index.html" aria-current="page">工具</a>
+            <a href="../../about/index.html">关于</a>
+          </nav>
+          <div class="theme-control"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="shell">
+      <div class="row title">
+        <h1>线性代数几何实验室</h1>
+        <small>Linear Algebra Lab</small>
+        <select id="preset" aria-label="实验预设"></select>
+        <select id="dim" aria-label="空间维度">
+          <option value="2">二维</option>
+          <option value="3">三维</option>
+        </select>
+        <button id="reset">重置</button>
+      </div>
+      <div class="workspace">
+        <section>
+          <div class="stage">
+            <canvas aria-label="几何视口"></canvas
+            ><canvas id="after" aria-label="变换后视口" hidden></canvas>
+            <div class="legend"><b>● 原像</b><strong>● 变换后</strong></div>
+            <div class="camera">
+              <button id="split">并排</button><button id="minus">−</button><button id="plus">＋</button
+              ><button id="home">居中</button><button id="pan">平移</button>
+            </div>
+          </div>
+          <div class="row transport">
+            <button id="play">播放</button><button id="again">重播</button>
+            <input aria-label="时间轴" id="time" type="range" value="1" min="0" max="1" step=".001" />
+            <output id="progress"></output>
+            <select id="speed" aria-label="播放速度">
+              <option>0.25×</option>
+              <option>0.5×</option>
+              <option selected>1×</option>
+              <option>2×</option>
+            </select>
+          </div>
+          <div id="stats"></div>
+          <div id="hint"></div>
+        </section>
+        <aside>
+          <details open>
+            <summary>数学对象</summary>
+            <div class="row">
+              <select id="mode" aria-label="变换模式">
+                <option value="A">变换 A</option>
+                <option value="inv">逆变换 A⁻¹</option>
+                <option>AB</option>
+                <option>BA</option>
+                <option value="iter">矩阵迭代</option>
+                <option value="gs">正交化步骤</option>
+              </select>
+              <select id="edit" aria-label="编辑对象"></select>
+            </div>
+            <div id="inputs"></div>
+            <small role="status" id="warning"></small>
+          </details>
+          <details open>
+            <summary>可视图层</summary>
+            <div id="layers"></div>
+            <label class="row"
+              >像的透明度<input
+                id="alpha"
+                aria-label="像的透明度"
+                type="range"
+                min=".1"
+                max="1"
+                step=".05"
+                value=".85"
+            /></label>
+          </details>
+          <details open>
+            <summary>实时观察</summary>
+            <div id="notes"></div>
+          </details>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
