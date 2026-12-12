@@ -1,0 +1,3873 @@
+[
+  {
+    "id": "chem-gibbs",
+    "zh": "吉布斯自由能",
+    "en": "Gibbs energy",
+    "type": "状态函数",
+    "summary": "把焓和熵合并，可以用一个状态函数比较恒温恒压下不同组成的稳定性。封闭体系只做体积功时，自发变化使 G 降低。",
+    "context": "要判断具体反应的方向，应看当前组成下的反应吉布斯能。即使标准值为负，产物累积也可能使反应趋近平衡。",
+    "refs": [
+      "chem-read-energy",
+      "chem-gold-g"
+    ],
+    "fields": [
+      "chem",
+      "physics"
+    ],
+    "formula": "G = H − TS",
+    "aliases": [
+      "吉布斯能",
+      "Gibbs free energy",
+      "chemical thermodynamics",
+      "化学热力学"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-equilibrium",
+    "zh": "化学平衡",
+    "en": "Chemical equilibrium",
+    "type": "概念",
+    "summary": "可逆反应的正向与逆向速率相等时，组成不再发生净变化。两边都可能持续有分子参与反应。",
+    "context": "恒温恒压下观察反应进度，平衡对应可达到的吉布斯能最低处。此时反应吉布斯能为零，体系的 G 本身无须为零。",
+    "refs": [
+      "chem-read-energy",
+      "chem-read-equil",
+      "chem-gold-equilibrium"
+    ],
+    "fields": [
+      "chem"
+    ],
+    "formula": "ΔᵣG = 0",
+    "aliases": [
+      "动态平衡"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-k",
+    "zh": "标准平衡常数",
+    "en": "Standard equilibrium constant",
+    "type": "物理量",
+    "summary": "平衡时，各组分活度按反应式化学计量数取幂相乘得到 K°。这个无量纲量把标准态热力学数据与平衡组成联系起来。",
+    "context": "把同一反应反向书写，标准反应吉布斯能变号，平衡常数变成倒数。比较 K° 前先核对反应式。",
+    "refs": [
+      "chem-read-energy",
+      "chem-read-nernst",
+      "chem-read-equil",
+      "chem-gold-constant"
+    ],
+    "fields": [
+      "chem"
+    ],
+    "formula": "ΔᵣG° = −RT ln K°",
+    "aliases": [
+      "热力学平衡常数"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-catalysis",
+    "zh": "催化",
+    "en": "Catalysis",
+    "type": "机制",
+    "summary": "催化剂参加反应过程，又在催化循环中再生。它能加快反应，却不改变总反应的标准吉布斯能变化。",
+    "context": "对同一可逆反应，维持温度和初始条件不变，催化可以缩短接近平衡的时间，平衡常数仍相同。",
+    "refs": [
+      "chem-cn-catalyst",
+      "chem-gold-catalyst",
+      "chem-gold-constant"
+    ],
+    "fields": [
+      "chem"
+    ],
+    "formula": "",
+    "aliases": [
+      "催化剂",
+      "触媒"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-redox",
+    "zh": "氧化还原反应",
+    "en": "Redox reaction",
+    "type": "反应类型",
+    "summary": "氧化与还原成对出现。用电子转移来记账，失去电子的一方被氧化，得到电子的一方被还原。",
+    "context": "氧化数升高也能用来判定氧化。名称中的“氧”保留了早期得氧反应的含义，但判据可用于没有氧参与的体系。",
+    "refs": [
+      "chem-cn-redox",
+      "chem-read-nernst",
+      "chem-gold-oxidation"
+    ],
+    "fields": [
+      "chem"
+    ],
+    "formula": "",
+    "aliases": [
+      "氧化还原",
+      "oxidation–reduction"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-nernst",
+    "zh": "能斯特方程",
+    "en": "Nernst equation",
+    "type": "定律",
+    "summary": "可逆电池的电动势随反应物和产物的活度而变。把这些活度组成反应商 Q，就能从标准电动势推算指定组成下的值。",
+    "context": "n 是按所写反应式转移的电子数，F 是法拉第常数。总反应达到平衡时 Q = K，电池的净电动势为零。",
+    "refs": [
+      "chem-read-nernst",
+      "chem-gold-nernst"
+    ],
+    "fields": [
+      "chem",
+      "physics"
+    ],
+    "formula": "E = E° − (RT/nF) ln Q",
+    "aliases": [],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-covalent",
+    "zh": "共价键",
+    "en": "Covalent bond",
+    "type": "概念",
+    "summary": "两个原子核之间的电子密度因电子共享而增加，核间产生维系成键的吸引作用，形成特征键长。",
+    "context": "水分子内的 O–H 和水分子间的 O–H···O 处在不同的结构层次。讨论分子之间的吸引时，先认清哪些原子已共价相连。",
+    "refs": [
+      "chem-read-molecule",
+      "chem-gold-covalent",
+      "chem-text-forces",
+      "chem-gold-hbond"
+    ],
+    "fields": [
+      "chem"
+    ],
+    "formula": "",
+    "aliases": [],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-mo",
+    "zh": "分子轨道理论",
+    "en": "Molecular orbital theory",
+    "type": "理论",
+    "summary": "分子轨道模型在整个分子的势场中描述电子。由原子轨道组合可以得到成键轨道和反键轨道，两类轨道的占据对成键有相反贡献。",
+    "context": "在简单双原子分子模型里，若成键轨道和反键轨道各添一个电子，净键级保持不变。",
+    "refs": [
+      "chem-read-mo",
+      "chem-gold-mo"
+    ],
+    "fields": [
+      "chem",
+      "physics"
+    ],
+    "formula": "键级 = (成键电子数 − 反键电子数) / 2",
+    "aliases": [
+      "MO 理论"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-complex",
+    "zh": "配位实体",
+    "en": "Coordination entity",
+    "type": "结构",
+    "summary": "配位实体有一个中心原子和一组与其相连的配体，中心常为金属。描述结构需要交代配体种类及其空间排列。",
+    "context": "对平面正方形的 MA₂B₂，两个 A 可以相邻，也可以相对。相同的组成因此能对应顺式和反式两种构型。",
+    "refs": [
+      "chem-read-coord",
+      "chem-text-coord",
+      "chem-gold-complex"
+    ],
+    "fields": [
+      "chem"
+    ],
+    "formula": "",
+    "aliases": [
+      "配位单元",
+      "配合物"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-stereo",
+    "zh": "立体异构",
+    "en": "Stereoisomerism",
+    "type": "概念",
+    "summary": "分子中各原子的连接关系相同，原子在空间中的排列却不同，这些分子互为立体异构体。",
+    "context": "判断时先比较原子连接，再比较几何排布。双键两侧的顺反差异和一对不能重合的镜像都属于这类问题。",
+    "refs": [
+      "chem-read-coord",
+      "chem-text-organic",
+      "chem-gold-stereo",
+      "chem-text-coord"
+    ],
+    "fields": [
+      "chem"
+    ],
+    "formula": "",
+    "aliases": [],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-chiral",
+    "zh": "分子手性",
+    "en": "Molecular chirality",
+    "type": "几何性质",
+    "summary": "保持分子构型不变，如果只靠平移和旋转不能把它与自身镜像重合，这个构型就具有手性。",
+    "context": "一对互为镜像的手性分子称为对映体。用左右手作类比，关键限制是叠合时不能再进行一次镜面反射。",
+    "refs": [
+      "chem-cn-chiral",
+      "chem-read-coord",
+      "chem-gold-chirality",
+      "chem-text-organic"
+    ],
+    "fields": [
+      "chem",
+      "math"
+    ],
+    "formula": "",
+    "aliases": [
+      "手性",
+      "chirality"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-hbond",
+    "zh": "氢键",
+    "en": "Hydrogen bond",
+    "type": "相互作用",
+    "summary": "在典型氢键 X–H···Y 中，氢已经与 X 共价相连，又与另一个受体 Y 产生具有方向偏好的吸引相互作用。",
+    "context": "水分子之间，一个分子的氢可朝向另一个分子的氧。虚线标示这段额外相互作用，可与分子内部的 O–H 键对照阅读。",
+    "refs": [
+      "chem-read-hb",
+      "chem-text-forces",
+      "chem-gold-hbond"
+    ],
+    "fields": [
+      "chem",
+      "bio"
+    ],
+    "formula": "X–H···Y",
+    "aliases": [],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-absorbance",
+    "zh": "吸光度",
+    "en": "Absorbance",
+    "type": "物理量",
+    "summary": "十进吸光度用入射与透射辐射功率之比的常用对数表示光束衰减。扣除其他损耗后，透过的比例越低，吸光度越高。",
+    "context": "透射功率为入射值的十分之一时 A = 1，降至百分之一时 A = 2。两次衰减对吸光度的贡献相加。",
+    "refs": [
+      "chem-read-beer",
+      "chem-text-uv",
+      "chem-gold-absorbance"
+    ],
+    "fields": [
+      "chem",
+      "physics"
+    ],
+    "formula": "A = log₁₀(P₀/P)",
+    "aliases": [],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "chem-beer",
+    "zh": "比尔–朗伯定律",
+    "en": "Beer–Lambert law",
+    "type": "定律",
+    "summary": "对于均匀介质中的准直单色光，在适用的浓度范围内，吸光度与吸光物种的浓度 c 和光程 ℓ 分别成正比。",
+    "context": "同一波长下，浓度减半而光程加倍，模型预言吸光度不变。若溶液散射明显或浓度过高，应重新检验线性关系。",
+    "refs": [
+      "chem-read-beer",
+      "chem-text-uv",
+      "chem-gold-beer"
+    ],
+    "fields": [
+      "chem",
+      "physics"
+    ],
+    "formula": "A = εcℓ",
+    "aliases": [
+      "朗伯–比尔定律",
+      "Beer law"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-lattice",
+    "zh": "晶格与格点",
+    "en": "Crystal lattice",
+    "type": "结构模型",
+    "summary": "在周期晶体的理想模型中，格点由一组平移相互关联。从任何一个格点看过去，周围的图案都相同。",
+    "context": "重复图案里可能有多种不等价的原子位置。选出一类等价参考点才得到点阵，再为每个格点配上相同的原子组合来描述结构。",
+    "refs": [
+      "materials-cam-lattice"
+    ],
+    "fields": [
+      "materials",
+      "math",
+      "physics"
+    ],
+    "formula": "",
+    "aliases": [
+      "点阵",
+      "空间点阵"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-bragg",
+    "zh": "布拉格定律",
+    "en": "Bragg’s law",
+    "type": "定律",
+    "summary": "波长为 λ 的相干 X 射线从相邻晶面散射，光程差等于整数倍波长时可相长干涉。由峰的位置可以推断晶面间距 d。",
+    "context": "θ 是入射线与晶面的夹角。常见衍射谱的横轴使用入射束与衍射束之间的 2θ，代公式前应先取半角。",
+    "refs": [
+      "materials-cam-bragg"
+    ],
+    "fields": [
+      "materials",
+      "physics"
+    ],
+    "formula": "2d sin θ = nλ",
+    "aliases": [
+      "布拉格方程",
+      "X 射线衍射"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-glide",
+    "zh": "位错滑移",
+    "en": "Dislocation glide",
+    "type": "机制",
+    "summary": "位错是晶体中一种线缺陷。适当的剪应力能使它沿滑移面移动，依次改变邻近原子的相对位置，留下永久剪切变形。",
+    "context": "如果整排原子必须同时越过能垒，模型预测的滑移应力会很高。局部错动沿晶体传播能解释许多晶体为何更容易变形。",
+    "refs": [
+      "materials-cam-glide",
+      "materials-cam-work"
+    ],
+    "fields": [
+      "materials",
+      "physics"
+    ],
+    "formula": "",
+    "aliases": [
+      "位错",
+      "滑移"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-work",
+    "zh": "加工硬化",
+    "en": "Work hardening",
+    "type": "机制",
+    "summary": "晶体经历塑性变形后，继续使它发生塑性变形所需的应力可能升高。位错之间的相互作用是其中一个重要原因。",
+    "context": "变形增加位错密度，位错相遇和缠结的机会随之增加。单个位错便于滑移，许多位错却会互相阻碍。",
+    "refs": [
+      "materials-cam-work",
+      "materials-cam-glide"
+    ],
+    "fields": [
+      "materials"
+    ],
+    "formula": "",
+    "aliases": [
+      "应变硬化",
+      "strain hardening"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-solution",
+    "zh": "固溶体",
+    "en": "Solid solution",
+    "type": "材料相",
+    "summary": "在一定成分范围内，固态材料能在容纳不同种类原子的同时维持单一物相。置换式固溶中，一类原子占据了另一类原子原有的位置。",
+    "context": "温度变化会改变许多体系可维持单相的成分范围。高温下均匀的固溶体，降温后可能趋于分解或发生有序化。",
+    "refs": [
+      "materials-cam-solution",
+      "materials-cam-age"
+    ],
+    "fields": [
+      "materials",
+      "chem",
+      "earth"
+    ],
+    "formula": "",
+    "aliases": [],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-age",
+    "zh": "析出强化",
+    "en": "Precipitation hardening",
+    "type": "机制",
+    "summary": "过饱和固溶体分解时可形成细小分散的第二相颗粒。这些颗粒改变位错运动所受的阻力，从而提高某些合金的强度。",
+    "context": "铝铜合金提供了一个例子。析出相与基体之间的结构匹配和应变会影响强化效果，不同温度下有利的颗粒状态也会不同。",
+    "refs": [
+      "materials-cam-age"
+    ],
+    "fields": [
+      "materials",
+      "engineering"
+    ],
+    "formula": "",
+    "aliases": [
+      "时效硬化",
+      "age hardening"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-glass",
+    "zh": "聚合物的玻璃化转变",
+    "en": "Glass transition in polymers",
+    "type": "转变过程",
+    "summary": "非晶聚合物降温时，分子链段的协同运动逐渐跟不上观察时间尺度，材料表现得像刚硬的玻璃，即使它没有形成周期晶格。",
+    "context": "记录玻璃化转变温度时应附上测量方法和升降温速率。观察时间改变，测得的转变温区也会改变，不能直接把它当成晶体熔点。",
+    "refs": [
+      "materials-cam-glass"
+    ],
+    "fields": [
+      "materials",
+      "chem",
+      "physics"
+    ],
+    "formula": "",
+    "aliases": [
+      "玻璃化温度",
+      "Tg"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-gap",
+    "zh": "半导体带隙",
+    "en": "Semiconductor band gap",
+    "type": "物理量",
+    "summary": "固体中大量相近的电子能级形成能带。价带顶与导带底之间的能量差决定了从价带向导带激发电子所需的最低能量尺度。",
+    "context": "直接带隙材料中，价带顶和导带底位于同一波矢处。间接带隙材料的两个极值位置不同，带边跃迁还需要补偿动量差。",
+    "refs": [
+      "materials-cam-bands",
+      "materials-cam-direct"
+    ],
+    "fields": [
+      "materials",
+      "physics",
+      "engineering"
+    ],
+    "formula": "E_g = E_c,min − E_v,max",
+    "aliases": [
+      "禁带宽度",
+      "能隙"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-hole",
+    "zh": "空穴",
+    "en": "Electron hole",
+    "type": "准粒子",
+    "summary": "在接近填满的价带里，一个空着的电子态可以等效地视为携带正电的载流子。用少数空穴描述电流，往往比追踪全部电子方便。",
+    "context": "邻近电子依次填补空位时，空位沿相反方向移动。这里的空位指电子态空缺，与晶格中少了一个原子的空位不同。",
+    "refs": [
+      "materials-cam-holes",
+      "materials-cn-exciton"
+    ],
+    "fields": [
+      "materials",
+      "physics",
+      "engineering"
+    ],
+    "formula": "",
+    "aliases": [
+      "电子空穴"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-exciton",
+    "zh": "激子",
+    "en": "Exciton",
+    "type": "准粒子",
+    "summary": "半导体中的电子受到激发后可以留下空穴。二者若因相互吸引而形成束缚态，就构成整体电中性的激子。",
+    "context": "激子的存在说明吸收光产生电子激发之后，正负电荷仍可能彼此束缚。复合时，能量可能以光或热等形式释放。",
+    "refs": [
+      "materials-cn-exciton",
+      "materials-cam-holes"
+    ],
+    "fields": [
+      "materials",
+      "physics"
+    ],
+    "formula": "",
+    "aliases": [],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-led",
+    "zh": "蓝光发光二极管",
+    "en": "Blue light-emitting diode",
+    "type": "器件",
+    "summary": "蓝光 LED 利用半导体多层结构，把电子和空穴注入有源区。它们辐射复合时释放光子，所用材料决定可发出的光的能量范围。",
+    "context": "氮化镓基器件推动了高效蓝光光源的发展。蓝光还可配合能转换部分光色的材料，得到人眼感知的白光。",
+    "refs": [
+      "materials-nobel-led",
+      "materials-cam-direct",
+      "materials-cam-holes"
+    ],
+    "fields": [
+      "materials",
+      "engineering",
+      "physics"
+    ],
+    "formula": "",
+    "aliases": [
+      "蓝光 LED",
+      "LED"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-dot",
+    "zh": "量子点",
+    "en": "Quantum dot",
+    "type": "纳米材料",
+    "summary": "半导体纳米晶在三个方向都足够小时，载流子运动受到量子限域，允许的能量呈现出明显的离散性。",
+    "context": "保持化学组成不变，改变纳米晶尺寸也能改变其发光颜色。研究这类材料时，粒径和成分都应列为解释变量。",
+    "refs": [
+      "materials-cn-dot",
+      "materials-nobel-dot"
+    ],
+    "fields": [
+      "materials",
+      "physics",
+      "chem"
+    ],
+    "formula": "",
+    "aliases": [
+      "量子限域",
+      "quantum confinement"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-graphene",
+    "zh": "石墨烯",
+    "en": "Graphene",
+    "type": "二维材料",
+    "summary": "单层碳原子排列成蜂窝状六角网络，构成石墨烯。原子层厚度与面内延展性使它成为研究二维电子行为的材料。",
+    "context": "这种碳片可以导电，同时让大部分可见光通过。讨论性质时，应区分单原子层与许多层堆叠成的体材料。",
+    "refs": [
+      "materials-nobel-graphene",
+      "materials-cam-lattice"
+    ],
+    "fields": [
+      "materials",
+      "physics",
+      "chem"
+    ],
+    "formula": "",
+    "aliases": [],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "materials-lithium",
+    "zh": "锂离子电池",
+    "en": "Lithium-ion battery",
+    "type": "器件",
+    "summary": "可充电锂离子电池利用电极材料对锂离子的可逆容纳。放电时锂离子在电池内部迁移，电子沿外电路传递能量。",
+    "context": "某些历史方案使用层状金属氧化物和碳材料。理解其可充电性，要同时考察电极中离子的进出和外电路中电子流向的逆转。",
+    "refs": [
+      "materials-nobel-lithium",
+      "chem-read-nernst"
+    ],
+    "fields": [
+      "materials",
+      "chem",
+      "engineering"
+    ],
+    "formula": "",
+    "aliases": [
+      "锂电池"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-dna",
+    "zh": "DNA 双螺旋",
+    "en": "DNA double helix",
+    "type": "分子结构",
+    "summary": "典型双链 DNA 由两条彼此缠绕的链构成。链的外侧是糖与磷酸交替形成的骨架，内侧碱基的顺序承载遗传信息。",
+    "context": "在通常配对规则下，一条链上的 A 与另一条链的 T 配对，C 与 G 配对。因此给出一条链的序列后，另一条链对应位置上的碱基便受到约束。",
+    "refs": [
+      "bio-nhgri-dna",
+      "bio-nhgri-pair"
+    ],
+    "fields": [
+      "bio",
+      "chem"
+    ],
+    "formula": "",
+    "aliases": [
+      "脱氧核糖核酸",
+      "DNA",
+      "分子生物学",
+      "molecular biology"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-gene",
+    "zh": "基因",
+    "en": "Gene",
+    "type": "概念",
+    "summary": "基因是遗传的基本单位。在细胞基因组中，有些 DNA 区段提供合成蛋白质的序列信息，另一些区段的产物则是直接执行功能的 RNA。",
+    "context": "仅用“一段 DNA 对应一种蛋白质”来理解基因，会漏掉那些以功能性 RNA 为产物的基因。",
+    "refs": [
+      "bio-nhgri-gene",
+      "bio-nhgri-dna",
+      "bio-nhgri-rna"
+    ],
+    "fields": [
+      "bio"
+    ],
+    "formula": "",
+    "aliases": [],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-rna",
+    "zh": "核糖核酸",
+    "en": "Ribonucleic acid",
+    "type": "生物分子",
+    "summary": "RNA 是由含核糖的核苷酸连接而成的分子，常呈单链。不同 RNA 在细胞中可以承担传递信息、参与结构组成或帮助解读信息等任务。",
+    "context": "在蛋白质合成中，信使 RNA 提供序列信息，转运 RNA 携带氨基酸，核糖体 RNA 构成核糖体的重要部分。",
+    "refs": [
+      "bio-nhgri-rna",
+      "bio-nhgri-translation"
+    ],
+    "fields": [
+      "bio",
+      "chem"
+    ],
+    "formula": "",
+    "aliases": [
+      "RNA",
+      "mRNA",
+      "tRNA",
+      "rRNA"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-translation",
+    "zh": "翻译（蛋白质合成）",
+    "en": "Translation",
+    "type": "过程",
+    "summary": "核糖体读取信使 RNA 上的遗传信息，依次将相应的氨基酸接入正在延长的多肽链。这里发生了从核苷酸序列到氨基酸序列的转换。",
+    "context": "从 DNA 产生 RNA 属于转录。翻译使用已有的信使 RNA，两者的产物和所用的分子机器不同。",
+    "refs": [
+      "bio-nhgri-translation",
+      "bio-nhgri-rna",
+      "bio-nhgri-protein"
+    ],
+    "fields": [
+      "bio"
+    ],
+    "formula": "",
+    "aliases": [
+      "翻译",
+      "遗传信息翻译"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-protein",
+    "zh": "蛋白质的序列与结构",
+    "en": "Protein sequence and structure",
+    "type": "分子结构",
+    "summary": "蛋白质由一条或多条多肽链组成。氨基酸的排列顺序决定哪些侧链处在链上哪些位置，它们的相互作用影响空间折叠。",
+    "context": "给定序列求可能的空间结构，与从目标结构出发寻找合适的序列，是两个方向不同的问题。2024 年诺贝尔化学奖同时关注了这两个方向。",
+    "refs": [
+      "bio-nhgri-protein",
+      "bio-cn-amino",
+      "bio-nobel-protein"
+    ],
+    "fields": [
+      "bio",
+      "chem",
+      "engineering"
+    ],
+    "formula": "",
+    "aliases": [
+      "蛋白质折叠",
+      "结构预测",
+      "protein folding"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-enzyme",
+    "zh": "酶",
+    "en": "Enzyme",
+    "type": "生物分子",
+    "summary": "酶是能加快特定化学反应的生物催化剂。催化循环结束后，酶可以再次参与同类反应。",
+    "context": "绝大多数酶是蛋白质，也有 RNA 具有催化能力。因此“酶”描述的是催化功能，“蛋白质”描述的是分子类别。",
+    "refs": [
+      "bio-nhgri-enzyme",
+      "bio-nhgri-protein"
+    ],
+    "fields": [
+      "bio",
+      "chem"
+    ],
+    "formula": "",
+    "aliases": [
+      "生物催化剂"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-allele",
+    "zh": "等位基因",
+    "en": "Allele",
+    "type": "概念",
+    "summary": "同一基因组位置上的 DNA 序列可以有多个版本，每个版本称为一个等位基因。不同版本可能只差一个碱基，也可能涉及更长的序列。",
+    "context": "通常情况下，人类个体在一个常染色体位点上分别从父母获得一个拷贝。两个拷贝可以属于同一种序列版本。",
+    "refs": [
+      "bio-nhgri-allele",
+      "bio-nhgri-dna"
+    ],
+    "fields": [
+      "bio"
+    ],
+    "formula": "",
+    "aliases": [
+      "等位变异"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-selection",
+    "zh": "自然选择",
+    "en": "Natural selection",
+    "type": "演化机制",
+    "summary": "当群体中可遗传的差异与繁殖成功的差异相关时，具有某些特征的个体可能为下一代留下更多后代，相应特征因而在群体中变得更常见。",
+    "context": "“有利”取决于具体环境与繁殖结果。讨论微生物和宿主共同演化时，选择作用于哪个层次仍有不同理论解释。",
+    "refs": [
+      "bio-frym-selection",
+      "bio-frontiers-drift"
+    ],
+    "fields": [
+      "bio"
+    ],
+    "formula": "",
+    "aliases": [
+      "自然选择学说",
+      "evolution",
+      "进化论"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-drift",
+    "zh": "遗传漂变",
+    "en": "Genetic drift",
+    "type": "演化机制",
+    "summary": "有限群体中，哪些基因拷贝恰好传到下一代存在抽样随机性。即使不同版本没有系统的适应度差异，等位基因频率也可能波动。",
+    "context": "把同一份有限样本重复抽取，每次比例可能不同。这个类比说明已有变异的频率如何改变，不能解释最初的变异从何而来。",
+    "refs": [
+      "bio-frontiers-drift",
+      "bio-nhgri-allele"
+    ],
+    "fields": [
+      "bio",
+      "math"
+    ],
+    "formula": "",
+    "aliases": [
+      "遗传漂移"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-membrane",
+    "zh": "细胞膜",
+    "en": "Cell membrane",
+    "type": "细胞结构",
+    "summary": "细胞膜将细胞内部与外界分隔开。典型的细胞膜以脂质双层为基础，并能选择性调节物质的进出。",
+    "context": "细胞既需要维持内部条件，又需要获得营养、排出物质。选择性通透使隔离和交换能够同时实现。",
+    "refs": [
+      "bio-nhgri-membrane"
+    ],
+    "fields": [
+      "bio",
+      "chem"
+    ],
+    "formula": "",
+    "aliases": [
+      "质膜",
+      "plasma membrane"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-synapse",
+    "zh": "突触囊泡释放与回收",
+    "en": "Synaptic vesicle release and recycling",
+    "type": "研究问题",
+    "summary": "在化学突触中，囊泡携带神经递质，囊泡膜与突触前膜形成融合孔后可释放所载物质。突触持续工作还涉及膜的快速回收。",
+    "context": "2025 年中国科学技术大学等团队据时间分辨结构数据提出囊泡可经收缩后回收的模型。该模型针对所研究的过程，不能视作所有突触唯一的回收路径。",
+    "refs": [
+      "bio-cn-synapse"
+    ],
+    "fields": [
+      "bio"
+    ],
+    "formula": "",
+    "aliases": [
+      "突触传递",
+      "神经递质"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-microbiome",
+    "zh": "微生物组",
+    "en": "Microbiome",
+    "type": "生态概念",
+    "summary": "这里采用美国国家人类基因组研究所的科普口径，指特定环境中的微生物群落，可涉及细菌、真菌和病毒等。环境边界决定讨论对象。",
+    "context": "同一个人的皮肤与消化道可以分别作为两个研究环境。把宿主和相关微生物视为一个整体时，还需明确讨论的选择层次。",
+    "refs": [
+      "bio-nhgri-microbiome",
+      "bio-frym-selection"
+    ],
+    "fields": [
+      "bio"
+    ],
+    "formula": "",
+    "aliases": [
+      "微生物群落"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "bio-fixation",
+    "zh": "光合固碳",
+    "en": "Photosynthetic carbon fixation",
+    "type": "生物过程",
+    "summary": "植物利用光反应提供的化学能和还原能力，把二氧化碳中的碳纳入有机分子。光能转换和碳同化是相互联系的不同环节。",
+    "context": "从地球尺度看，光合作用把碳从大气或水体转入生物体。呼吸、分解等过程可将碳重新释放，因此固定量与长期净储量有别。",
+    "refs": [
+      "bio-cn-carbon",
+      "bio-nasa-carbon"
+    ],
+    "fields": [
+      "bio",
+      "earth",
+      "chem"
+    ],
+    "formula": "",
+    "aliases": [
+      "光合碳同化",
+      "光合作用",
+      "photosynthesis"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "law-property",
+    "zh": "物权",
+    "en": "Rights in rem",
+    "type": "法律概念",
+    "fields": [
+      "law",
+      "econ"
+    ],
+    "aliases": [
+      "民法",
+      "civil law"
+    ],
+    "formula": "",
+    "summary": "按中国民法典，物权让权利人直接支配特定物并排除他人的干涉。所有权只是其中一种，用益物权与担保物权也属于物权。",
+    "context": "认定权利类型时，应先看主张直接指向物，还是要求特定义务人作出给付。物权的种类和内容由法律规定。",
+    "refs": [
+      "law-civ"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "law-obligation",
+    "zh": "债权",
+    "en": "Right to performance",
+    "type": "法律概念",
+    "fields": [
+      "law"
+    ],
+    "aliases": [
+      "请求给付"
+    ],
+    "formula": "",
+    "summary": "按中国民法典，债权让权利人请求特定义务人作出或不作出一定行为。债权金钱化只是其中一种可能。",
+    "context": "合同之外，侵权、不当得利、无因管理等也可能成为债权的发生原因。",
+    "refs": [
+      "law-civ"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "law-agreement",
+    "zh": "合同相对性",
+    "en": "Privity of contract",
+    "type": "法律原则",
+    "fields": [
+      "law",
+      "econ"
+    ],
+    "aliases": [
+      "合同的相对性"
+    ],
+    "formula": "",
+    "summary": "中国民法典第465条规定，依法成立的合同原则上仅对当事人产生法律约束力，法律另有规定的除外。",
+    "context": "先辨认协议的当事人和约定的给付，再问法律是否有例外规定。此处英文仅作比较检索用语。",
+    "refs": [
+      "law-civ"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "law-criminal",
+    "zh": "罪刑法定",
+    "en": "Principle of legality in criminal law",
+    "type": "法律原则",
+    "fields": [
+      "law"
+    ],
+    "aliases": [
+      "罪刑法定原则"
+    ],
+    "formula": "",
+    "summary": "中国刑法第3条要求依据法律明文规定定罪处刑。即使某种行为受到强烈道德谴责，也不能单凭这种评价将它定为犯罪。",
+    "context": "阅读条文时区分两个问题，即法律规定了什么行为构成犯罪，以及未规定时国家刑罚权受到什么限制。",
+    "refs": [
+      "law-cri"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "law-review",
+    "zh": "行政诉讼的合法性审查",
+    "en": "Legality review of administrative acts",
+    "type": "法律制度",
+    "fields": [
+      "law"
+    ],
+    "aliases": [],
+    "formula": "",
+    "summary": "中国行政诉讼法2017年修正文本第6条将审查焦点放在行政行为是否合法。该制度为认为自身合法权益受侵害的主体提供法定诉讼渠道。",
+    "context": "第2条的起诉权须同受案范围一起阅读。对一项政策是否理想的评价，本身不足以判断相关行为能否被起诉。",
+    "refs": [
+      "law-adm"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "law-positivism",
+    "zh": "法律实证主义",
+    "en": "Legal positivism",
+    "type": "理论流派",
+    "fields": [
+      "law",
+      "phil"
+    ],
+    "aliases": [
+      "法实证主义",
+      "jurisprudence",
+      "法理学"
+    ],
+    "formula": "",
+    "summary": "该法哲学立场主张，法律的存在和内容最终取决于社会事实。评价某规则是否公正，与识别它是否属于特定法律体系，是可区分的追问。",
+    "context": "这一立场并不推出人负有服从一切恶法的道德义务。实证主义内部也争论道德标准能否经社会规则纳入法律效力判断。",
+    "refs": [
+      "law-jp"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "law-commonlaw",
+    "zh": "普通法的判例传统",
+    "en": "Common law",
+    "type": "法律传统",
+    "fields": [
+      "law",
+      "history"
+    ],
+    "aliases": [
+      "普通法",
+      "英美法系"
+    ],
+    "formula": "",
+    "summary": "狭义普通法指在司法裁判中逐步形成的法律规则。以美国为例，法院可从已决案件的理由出发，通过类比发展规则。",
+    "context": "同一法域可以并存判例形成的规则与立法机关制定的法律。这里讨论规则来源，不把法系标签当作一国所有法律的写照。",
+    "refs": [
+      "law-common",
+      "law-statute"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "law-stare",
+    "zh": "遵循先例",
+    "en": "Stare decisis",
+    "type": "法律原则",
+    "fields": [
+      "law"
+    ],
+    "aliases": [
+      "先例拘束"
+    ],
+    "formula": "",
+    "summary": "美国判例制度中，纵向遵循指下级法院遵循上级法院的约束性先例，横向遵循指法院遵循自己的既往裁判。",
+    "context": "判断某案的效力，需识别法院层级和管辖关系。历史上也有最高法院改变既往裁判路线的情形。",
+    "refs": [
+      "law-precedent",
+      "history-hist1"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "law-customs",
+    "zh": "国际习惯",
+    "en": "Customary international law",
+    "type": "国际法渊源",
+    "fields": [
+      "law"
+    ],
+    "aliases": [
+      "习惯国际法",
+      "opinio juris"
+    ],
+    "formula": "",
+    "summary": "识别习惯国际法要同时考察一般国家实践，以及国家将该实践视作法律要求的确信。重复的礼节本身不足以完成证明。",
+    "context": "国际法院规约第38条列举适用的法源。判例和公法学说在该条中被列为确定法律原则的辅助资料。",
+    "refs": [
+      "law-custom",
+      "law-intl"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "law-treaties",
+    "zh": "条约",
+    "en": "Treaty",
+    "type": "国际法渊源",
+    "fields": [
+      "law"
+    ],
+    "aliases": [],
+    "formula": "",
+    "summary": "在国家间关系中，条约是受国际法调整的协议。分析特定争端时，要先确定哪些国家承认并受相关约定拘束。",
+    "context": "国际法院规约第38条同时列有国际协约与国际习惯。国内缔约程序因法域而异，不能把美国的程序套用于所有国家。",
+    "refs": [
+      "law-treaty",
+      "law-intl"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "law-equal",
+    "zh": "平等保护条款",
+    "en": "Equal Protection Clause",
+    "type": "宪法条款",
+    "fields": [
+      "law",
+      "history"
+    ],
+    "aliases": [
+      "第十四修正案"
+    ],
+    "formula": "",
+    "summary": "美国宪法第十四修正案第一节要求各州向其管辖范围内的任何人提供法律的平等保护。这一措辞的对象比美国公民更宽。",
+    "context": "1868年的重建时期背景有助于理解条文。1954年布朗案将这一条款用于公立学校的种族隔离争端。",
+    "refs": [
+      "law-due",
+      "law-hist12",
+      "history-hist1"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "law-process",
+    "zh": "正当程序条款",
+    "en": "Due Process Clause",
+    "type": "宪法条款",
+    "fields": [
+      "law"
+    ],
+    "aliases": [],
+    "formula": "",
+    "summary": "美国宪法第十四修正案第一节限制州权力，州剥夺任何人的生命、自由或财产时须符合正当法律程序。",
+    "context": "同一节另列平等保护。审查一项剥夺是否合乎正当程序，与比较法律如何对待不同群体，切入点不同。",
+    "refs": [
+      "law-due",
+      "law-hist12"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "econ-output",
+    "zh": "国内生产总值",
+    "en": "Gross domestic product",
+    "type": "宏观指标",
+    "fields": [
+      "econ"
+    ],
+    "aliases": [
+      "GDP",
+      "宏观经济学",
+      "macroeconomics"
+    ],
+    "formula": "增加值 = 总产出 − 中间投入",
+    "summary": "GDP度量一国或地区常住单位在一定时期内生产的最终成果。生产法把各环节的增加值相加，避免一份中间产品被反复计入。",
+    "context": "面粉售给面包店后，面包售价已包含面粉价值。若把两笔销售额直接相加，会把面粉算两次。",
+    "refs": [
+      "econ-gdp",
+      "econ-cpi"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "econ-prices",
+    "zh": "居民消费价格指数",
+    "en": "Consumer price index",
+    "type": "宏观指标",
+    "fields": [
+      "econ",
+      "math"
+    ],
+    "aliases": [
+      "CPI"
+    ],
+    "formula": "同比涨幅 = (CPIₜ / CPIₜ₋₁₂ − 1) × 100%",
+    "summary": "CPI用有代表性的商品和服务及其权重汇总消费价格变动。不同项目对总体指数的贡献同时取决于涨跌幅和所占权重。",
+    "context": "用同一可比序列的指数计算同比涨幅时，分母是上年同月的数值。个别家庭的消费结构可能与统计篮子不同。",
+    "refs": [
+      "econ-cpi"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "econ-gini",
+    "zh": "基尼系数",
+    "en": "Gini coefficient",
+    "type": "分配指标",
+    "fields": [
+      "econ",
+      "math",
+      "history"
+    ],
+    "aliases": [
+      "基尼指数",
+      "洛伦茨曲线",
+      "Gini index"
+    ],
+    "formula": "G = 1 − 2∫₀¹ L(p) dp",
+    "summary": "将居民按收入从低到高排列，洛伦茨曲线给出累计人口占比与累计收入占比的对应。曲线偏离完全平等线越远，通常意味着收入越集中。",
+    "context": "在收入非负、总收入为正的通常情形，基尼系数可写成两线间面积与平等线下三角形面积之比。它不能直接告诉人们收入水平有多高。",
+    "refs": [
+      "econ-gini"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "econ-hdi",
+    "zh": "人类发展指数",
+    "en": "Human Development Index",
+    "type": "发展指标",
+    "fields": [
+      "econ",
+      "history",
+      "math"
+    ],
+    "aliases": [
+      "HDI"
+    ],
+    "formula": "HDI = (I健康 × I教育 × I收入)^(1/3)",
+    "summary": "联合国开发计划署将预期寿命、教育年限与人均国民总收入转成三个维度指数，再取几何平均。收入先经过对数变换。",
+    "context": "若收入较高而受教育年限很短，人均收入不足以概括发展状况。综合指数也不能单独揭示一国内部差距。",
+    "refs": [
+      "econ-hdi"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "econ-accounts",
+    "zh": "心理账户",
+    "en": "Mental accounting",
+    "type": "行为理论",
+    "fields": [
+      "econ"
+    ],
+    "aliases": [
+      "行为经济学",
+      "behavioral economics"
+    ],
+    "formula": "",
+    "summary": "塞勒提出，人们常把资金在心理上分入不同账户，在局部预算内判断得失。这可以简化选择，也可能使总财富相同的情境引出不同决定。",
+    "context": "设想一笔意外收入被放进“旅行”或“日常开支”两类预算。观察标签改变是否影响消费，是理解这个假说的一个入口。",
+    "refs": [
+      "econ-thaler"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "econ-commons",
+    "zh": "共有资源治理",
+    "en": "Governance of the commons",
+    "type": "制度研究",
+    "fields": [
+      "econ",
+      "history",
+      "law",
+      "earth"
+    ],
+    "aliases": [
+      "公地治理"
+    ],
+    "formula": "",
+    "summary": "奥斯特罗姆的经验研究表明，一些资源使用者能够共同制定和执行规则，调节对牧场、渔场等共享资源的利用。",
+    "context": "这些案例挑战了只能依靠私有化或集中管理的推断。某项地方制度能否移植，仍取决于具体使用者和治理条件。",
+    "refs": [
+      "econ-ostrom"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "econ-run",
+    "zh": "银行挤兑",
+    "en": "Bank run",
+    "type": "经济机制",
+    "fields": [
+      "econ",
+      "history"
+    ],
+    "aliases": [],
+    "formula": "",
+    "summary": "存款人希望随时取款，借款人却常需长期资金。若大量存款人预期别人会先取走存款，抢先提款的行为本身就可能制造流动性危机。",
+    "context": "挤兑模型说明预期如何自我强化。大萧条研究还关注银行倒闭后，贷款关系中积累的借款人信息如何丢失。",
+    "refs": [
+      "econ-bank",
+      "econ-panic"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "econ-policy",
+    "zh": "货币政策的利率传导",
+    "en": "Interest rate channel of monetary policy",
+    "type": "政策机制",
+    "fields": [
+      "econ"
+    ],
+    "aliases": [],
+    "formula": "",
+    "summary": "以美国为例，央行调整货币政策立场，影响短期利率及更广泛的金融条件，继而影响借贷与支出选择。",
+    "context": "最大就业和价格稳定是美联储的双重目标。目标、操作工具和结果是不同层次，不能把一次利率变化直接等同于物价的同幅变化。",
+    "refs": [
+      "econ-mon2"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "econ-equilibrium",
+    "zh": "供求均衡",
+    "en": "Supply and demand equilibrium",
+    "type": "经济模型",
+    "fields": [
+      "econ",
+      "math"
+    ],
+    "aliases": [
+      "市场均衡",
+      "微观经济学",
+      "microeconomics"
+    ],
+    "formula": "Qᴅ(p*) = Qꜱ(p*)",
+    "summary": "在单一市场模型中，需求量与供给量相等时得到均衡价格和数量。价格变动引起的沿曲线移动，应与供需条件变化导致的整条曲线位移分开。",
+    "context": "若供需都减少，均衡数量通常下降，价格方向却要看两条曲线各自移动多少。",
+    "refs": [
+      "econ-supply"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "econ-advantage",
+    "zh": "比较优势",
+    "en": "Comparative advantage",
+    "type": "经济理论",
+    "fields": [
+      "econ"
+    ],
+    "aliases": [
+      "机会成本"
+    ],
+    "formula": "",
+    "summary": "生产某物时，若一方所放弃的其他产出比另一方少，就在该物上拥有比较优势。比较的是机会成本，单看生产速度并不足够。",
+    "context": "假设一单位布在甲地要放弃两单位粮，在乙地要放弃三单位粮，则甲地在布上占比较优势。模型中的总收益不保证每个群体同样受益。",
+    "refs": [
+      "econ-trade2"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "econ-externality",
+    "zh": "外部性",
+    "en": "Externality",
+    "type": "经济机制",
+    "fields": [
+      "econ",
+      "earth"
+    ],
+    "aliases": [
+      "外部效应"
+    ],
+    "formula": "",
+    "summary": "交易可能影响未参与交易者的福利。若生产带来的污染损害旁人，而交易双方没有承担全部损害，私人决策就遗漏了一部分社会成本。",
+    "context": "知识扩散也可能让未支付研发费用者受益。区分收益或损害如何传递，有助于识别正、负外部性。",
+    "refs": [
+      "econ-ext2"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "econ-depression",
+    "zh": "美国银行恐慌与大萧条",
+    "en": "U.S. banking panics during the Great Depression",
+    "type": "历史事件",
+    "fields": [
+      "econ",
+      "history"
+    ],
+    "aliases": [
+      "大萧条"
+    ],
+    "formula": "",
+    "summary": "1931年秋，美国银行危机从地区性冲击扩展到全国。英国脱离金本位后，对美元可兑换性的担忧加重了资金外流压力。",
+    "context": "研究者也从信贷中介受损解释萧条何以持续。银行恐慌是其中一个机制，不能据此包办全部成因。",
+    "refs": [
+      "econ-panic",
+      "econ-bank"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-brown",
+    "zh": "布朗诉教育委员会案",
+    "en": "Brown v. Board of Education",
+    "type": "历史判例",
+    "fields": [
+      "history",
+      "law"
+    ],
+    "aliases": [
+      "布朗案"
+    ],
+    "formula": "",
+    "summary": "1954年美国最高法院裁定，按种族隔离公立学校学生违反平等保护。即使有形设施相似，强制隔离本身仍会造成教育机会不平等。",
+    "context": "应限定在判决涉及的公立教育领域。法律上的裁判结论与各地学校实际完成整合的进度是两个研究问题。",
+    "refs": [
+      "history-hist1",
+      "law-due"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-rightsact",
+    "zh": "美国1964年民权法",
+    "en": "Civil Rights Act of 1964",
+    "type": "历史立法",
+    "fields": [
+      "history",
+      "law"
+    ],
+    "aliases": [],
+    "formula": "",
+    "summary": "美国1964年民权法通过不同编章处理公共场所、教育和就业等领域的歧视，体现联邦立法对社会制度的干预。",
+    "context": "阅读时要分别核对各编章的适用对象和执行机制，避免将面向公共场所的条文直接移用于雇佣关系。",
+    "refs": [
+      "history-hist2"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-consent",
+    "zh": "被统治者同意",
+    "en": "Consent of the governed",
+    "type": "政治思想",
+    "fields": [
+      "history",
+      "phil",
+      "law"
+    ],
+    "aliases": [
+      "独立宣言"
+    ],
+    "formula": "",
+    "summary": "美国1776年《独立宣言》把政府正当权力的来源诉诸被统治者的同意，并以政府应保障权利为反抗论证的前提。",
+    "context": "这是一项政治正当性主张。不能从宣言的普遍措辞直接推断当时人人都拥有投票权或同等法律地位。",
+    "refs": [
+      "history-hist3",
+      "history-hist11",
+      "history-hist9"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-abolition",
+    "zh": "美国第十三修正案与废奴",
+    "en": "Thirteenth Amendment and abolition",
+    "type": "历史立法",
+    "fields": [
+      "history",
+      "law"
+    ],
+    "aliases": [
+      "废奴修正案"
+    ],
+    "formula": "",
+    "summary": "1865年获批准的美国宪法第十三修正案禁止奴隶制和强迫劳役，同时对依法定罪后的犯罪惩罚保留例外。",
+    "context": "核对原文的例外与地域范围，有助于区分战时解放措施和全国性宪法变革。",
+    "refs": [
+      "history-hist11",
+      "law-hist12"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-franchise",
+    "zh": "1832年英国议会改革",
+    "en": "Reform Act 1832",
+    "type": "政治制度变革",
+    "fields": [
+      "history",
+      "law"
+    ],
+    "aliases": [
+      "大改革法案"
+    ],
+    "formula": "",
+    "summary": "改革重新分配议席并调整选民的财产资格。在英格兰和威尔士，一些旧选区失去席位，新选区得以建立。",
+    "context": "覆盖面扩大不等于普选。法案以男性界定选民，财产限制也依然存在，这揭示了制度开放的边界。",
+    "refs": [
+      "history-franchise-reading",
+      "history-hist7"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-suffrage",
+    "zh": "美国妇女选举权与第十九修正案",
+    "en": "Women’s suffrage and the Nineteenth Amendment",
+    "type": "社会运动",
+    "fields": [
+      "history",
+      "law"
+    ],
+    "aliases": [
+      "妇女参政权"
+    ],
+    "formula": "",
+    "summary": "1920年批准的美国宪法第十九修正案禁止联邦或州因性别否认或限制公民的投票权。",
+    "context": "长期政治动员促成条文改变。条文针对的是性别这一限制条件，其他投票障碍需要另行调查。",
+    "refs": [
+      "history-hist9"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-udhr",
+    "zh": "世界人权宣言",
+    "en": "Universal Declaration of Human Rights",
+    "type": "国际文献",
+    "fields": [
+      "history",
+      "law",
+      "phil"
+    ],
+    "aliases": [
+      "UDHR"
+    ],
+    "formula": "",
+    "summary": "1948年联合国大会通过的宣言以人的尊严和平等权利为出发点。第21条把政府权力的基础与人民意志、定期真实选举相连。",
+    "context": "这是大会宣言，不能直接当作一份缔约国名单明确的条约。研究履约义务时还须查找相应条约和适用规则。",
+    "refs": [
+      "law-treaty",
+      "history-hist13"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-print",
+    "zh": "金属活字与印刷史",
+    "en": "Movable metal type",
+    "type": "技术史",
+    "fields": [
+      "history",
+      "lit",
+      "engineering"
+    ],
+    "aliases": [
+      "活字印刷",
+      "古腾堡圣经"
+    ],
+    "formula": "",
+    "summary": "可重复排列的金属字粒能组合为不同版面。朝鲜半岛有早于欧洲古腾堡印刷的金属活字记录，因此谈论首创时要说明技术类型和地区。",
+    "context": "美国国会图书馆将《古腾堡圣经》的位置限定在西欧金属活字印刷史中。时间上先后并不足以证明具体传播路线。",
+    "refs": [
+      "history-hist4",
+      "history-hist10"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-silk",
+    "zh": "丝绸之路的多节点交流",
+    "en": "Silk Roads",
+    "type": "历史解释",
+    "fields": [
+      "history",
+      "earth",
+      "econ"
+    ],
+    "aliases": [
+      "丝路",
+      "丝绸之路"
+    ],
+    "formula": "",
+    "summary": "丝绸之路涵盖多条陆路与海路，货物、宗教与知识可以经不同中介逐段流动。以一条横贯欧亚的直线概括它，会遗漏不少沿海和内陆联系。",
+    "context": "弗兰科潘强调交往网络。将这一解释与中亚扎拉夫尚河谷和卡拉库姆沙漠间的具体商道对读，可以检验宏观叙述的尺度。",
+    "refs": [
+      "history-hist5",
+      "history-hist14"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-heritage",
+    "zh": "非物质文化遗产",
+    "en": "Intangible cultural heritage",
+    "type": "文化概念",
+    "fields": [
+      "history",
+      "lit",
+      "law"
+    ],
+    "aliases": [
+      "非遗"
+    ],
+    "formula": "",
+    "summary": "按联合国教科文组织2003年公约，社区等主体视为自身文化遗产的实践、表达、知识与技能可以构成非遗。传承过程包含因环境和历史而发生的再创造。",
+    "context": "保护一项技艺需要关注承载它的人和传授过程。仅保存成品，不能说明实践仍在延续。",
+    "refs": [
+      "history-hist6"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-census",
+    "zh": "人口普查",
+    "en": "Population census",
+    "type": "社会研究方法",
+    "fields": [
+      "history",
+      "earth"
+    ],
+    "aliases": [],
+    "formula": "",
+    "summary": "人口普查以特定地域和统一标准时点界定调查人口，汇总人口数量、结构与分布。在不同年份间比较前，要确认调查对象与居住口径一致。",
+    "context": "中国第七次全国人口普查以2020年11月1日零时为标准时点。普查员实际登记的日期不等于所问人口状态的参照时点。",
+    "refs": [
+      "history-histcn"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-sampling",
+    "zh": "抽样调查",
+    "en": "Sample survey",
+    "type": "社会研究方法",
+    "fields": [
+      "history",
+      "math",
+      "econ"
+    ],
+    "aliases": [
+      "抽样误差"
+    ],
+    "formula": "",
+    "summary": "概率抽样按规定的随机机制从总体抽取部分单位，用样本估计总体特征。即使执行无误，不同样本给出的估计也可能不同。",
+    "context": "调查名册漏掉某类人属于覆盖问题。仅增加已有名册中的样本数量，无法补回从未进入名册的群体。",
+    "refs": [
+      "history-sampling",
+      "history-error"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-fieldwork",
+    "zh": "参与观察",
+    "en": "Participant observation",
+    "type": "人类学方法",
+    "fields": [
+      "history",
+      "lit"
+    ],
+    "aliases": [
+      "田野调查",
+      "民族志",
+      "anthropology",
+      "人类学"
+    ],
+    "formula": "",
+    "summary": "研究者进入日常场景，在参与活动的同时观察、记录并反思自己的位置。田野笔记可与访谈资料对读，以理解行为在当地的含义。",
+    "context": "民族志可以给出特定地点和时期的细致描述。若要估计某实践在全国的人口比例，还须另行设计调查。",
+    "refs": [
+      "history-read-geo2",
+      "history-field"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "history-galileo",
+    "zh": "伽利略的木星卫星观测",
+    "en": "Galileo’s observations of Jupiter’s moons",
+    "type": "科学史事件",
+    "fields": [
+      "history",
+      "physics",
+      "phil"
+    ],
+    "aliases": [
+      "伽利略卫星",
+      "木卫"
+    ],
+    "formula": "",
+    "summary": "1610年1月，伽利略连续记录木星旁光点的相对位置。它们随木星移动且分布改变，支持这些光点是绕木星运行的卫星。",
+    "context": "这一观察挑战了所有天体都必须直接绕地球转动的断言。仅凭木星卫星，还不能唯一确定地球绕太阳运行。",
+    "refs": [
+      "history-science2",
+      "history-science"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-eigen",
+    "zh": "特征值与特征向量",
+    "en": "Eigenvalues and eigenvectors",
+    "type": "概念",
+    "summary": "线性变换作用于某个非零向量时，若结果恰是它的标量倍数，该标量就是对应的特征值。",
+    "context": "实矩阵也可能没有实特征向量。例如平面旋转九十度，任何非零向量都会转到垂直方向。",
+    "formula": "Av = λv，v ≠ 0",
+    "aliases": [
+      "本征值",
+      "本征向量",
+      "线性代数",
+      "linear algebra"
+    ],
+    "fields": [
+      "math",
+      "engineering"
+    ],
+    "refs": [
+      "math-src-strang",
+      "math-src-eigen"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-fit",
+    "zh": "最小二乘法",
+    "en": "Least squares",
+    "type": "方法",
+    "summary": "线性最小二乘让预测值与观测值之差的平方和最小。几何上，预测值是观测向量在设计矩阵列空间上的正交投影。",
+    "context": "若两列完全相同，系数可以在两列间转移。此时拟合向量唯一，参数却不唯一。",
+    "formula": "Aᵀ(Ax − b) = 0",
+    "aliases": [
+      "线性回归",
+      "正交投影"
+    ],
+    "fields": [
+      "math",
+      "engineering",
+      "econ"
+    ],
+    "refs": [
+      "math-src-project"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-ftc",
+    "zh": "微积分基本定理",
+    "en": "Fundamental theorem of calculus",
+    "type": "定理",
+    "summary": "对连续函数，从固定起点累积的积分对上限求导会得到被积函数。反过来，用任一原函数在端点的差可以计算定积分。",
+    "context": "若已知速度随时间连续变化，积分得到位移。运动折返时，位移与总路程通常不同。",
+    "formula": "∫ₐᵇ f(x) dx = F(b) − F(a)，F′ = f",
+    "aliases": [
+      "牛顿–莱布尼茨公式",
+      "calculus"
+    ],
+    "fields": [
+      "math",
+      "physics"
+    ],
+    "refs": [
+      "math-src-ftc",
+      "math-src-calc"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-grad",
+    "zh": "梯度",
+    "en": "Gradient",
+    "type": "概念",
+    "summary": "可微标量函数在一点的各偏导数组成梯度。在欧氏度量下，非零梯度给出一阶增长最快的方向。",
+    "context": "沿单位向量的方向导数等于它与梯度的内积。梯度为零只说明一阶变化消失，鞍点也可能满足。",
+    "formula": "Dᵤf = ∇f · u",
+    "aliases": [],
+    "fields": [
+      "math",
+      "engineering"
+    ],
+    "refs": [
+      "math-src-calc"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-bayes",
+    "zh": "贝叶斯定理",
+    "en": "Bayes’ theorem",
+    "type": "定理",
+    "summary": "观测证据后，某假设的概率由先验和该假设下证据的似然共同决定，分母是证据的边缘概率。",
+    "context": "条件方向不能随意交换。即使某类样本很容易被识别，若它在总体中很少，得到阳性信号的样本仍可能以其他类别为主。",
+    "formula": "P(A∣B) = P(B∣A)P(A)/P(B)，P(B)>0",
+    "aliases": [
+      "贝叶斯公式",
+      "Bayes",
+      "probability",
+      "概率论"
+    ],
+    "fields": [
+      "math",
+      "engineering"
+    ],
+    "refs": [
+      "math-src-bayes",
+      "math-src-prob"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-uniform",
+    "zh": "一致收敛",
+    "en": "Uniform convergence",
+    "type": "概念",
+    "summary": "给定误差界后，可以选同一个起始序号，让后续每个函数在整个定义域都达到要求。逐点收敛则容许起始序号随点改变。",
+    "context": "在闭区间 [0,1] 上，xⁿ 在小于 1 的点趋零，在 1 处恒为 1。取越来越接近 1 的点便能破坏统一误差界。",
+    "formula": "supₓ ∣fₙ(x) − f(x)∣ → 0",
+    "aliases": [
+      "数学分析",
+      "mathematical analysis"
+    ],
+    "fields": [
+      "math"
+    ],
+    "refs": [
+      "math-src-uniform"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-group",
+    "zh": "群",
+    "en": "Group",
+    "type": "代数结构",
+    "summary": "集合上的封闭二元运算若满足结合律，有单位元且每个元素都有逆元，就构成群。交换律是额外条件。",
+    "context": "正方形的平面旋转与反射对称可按复合组成群。先旋转九十度再反射，通常与交换顺序所得的变换不同。",
+    "formula": "",
+    "aliases": [
+      "群论",
+      "抽象代数",
+      "abstract algebra"
+    ],
+    "fields": [
+      "math"
+    ],
+    "refs": [
+      "math-src-group"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-graph",
+    "zh": "图的顶点与边",
+    "en": "Graph",
+    "type": "结构",
+    "summary": "图用顶点表示对象、用边保存关系。只关心邻接关系时，移动绘图中的点并不会改变图本身。",
+    "context": "这里的节点代表知识条目。两点是否相关取决于有无明确连边，画面上的距离并不度量理论差异。",
+    "formula": "G = (V, E)",
+    "aliases": [
+      "图论",
+      "离散数学",
+      "discrete mathematics"
+    ],
+    "fields": [
+      "math",
+      "engineering"
+    ],
+    "refs": [
+      "math-src-graph"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-euler",
+    "zh": "欧拉回路",
+    "en": "Eulerian circuit",
+    "type": "问题",
+    "summary": "在无向连通图中，从某点出发，每条边恰好经过一次并回到起点的路线称为欧拉回路。存在这样的回路当且仅当所有顶点度数为偶数。",
+    "context": "每次进入顶点都要配一次离开，起点的首次离开也与最后回来配成一对。允许再次经过同一顶点。",
+    "formula": "",
+    "aliases": [
+      "一笔画",
+      "Eulerian cycle"
+    ],
+    "fields": [
+      "math"
+    ],
+    "refs": [
+      "math-src-euler"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-dem",
+    "zh": "德摩根律",
+    "en": "De Morgan’s laws",
+    "type": "逻辑定律",
+    "summary": "在经典逻辑中，否定合取等价于各自否定后的析取。否定析取则等价于各自否定后的合取。",
+    "context": "检索时排除“英文或付费”，保留下来的内容必须同时满足“非英文”和“非付费”。集合的补运算也遵守相同规则。",
+    "formula": "¬(A ∨ B) ⇔ ¬A ∧ ¬B",
+    "aliases": [
+      "德莫根定律",
+      "数理逻辑",
+      "mathematical logic"
+    ],
+    "fields": [
+      "math",
+      "phil",
+      "engineering"
+    ],
+    "refs": [
+      "math-src-dem"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-entropy",
+    "zh": "香农熵",
+    "en": "Shannon entropy",
+    "type": "概念",
+    "summary": "离散信源的熵是各结果自信息按出现概率加权的平均。底数取 2 时用比特计，零概率项按极限计为零。",
+    "context": "公平硬币每次抛掷的不确定性是 1 比特。确定会出现同一面的硬币熵为零。这里度量的是分布的不确定性，不能直接评定消息的思想价值。",
+    "formula": "H(X) = −Σᵢ pᵢ log₂ pᵢ",
+    "aliases": [
+      "信息熵",
+      "信息论",
+      "information theory"
+    ],
+    "fields": [
+      "math",
+      "engineering"
+    ],
+    "refs": [
+      "math-src-info",
+      "math-src-entropy"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-geodesic",
+    "zh": "测地线",
+    "en": "Geodesic",
+    "type": "概念",
+    "summary": "在黎曼几何中，沿测地线前进时切向量沿自身平行移动。足够短的测地线段在两端之间具有最短长度。",
+    "context": "球面上的大圆给出测地线。超过半圈的弧仍是测地线的一段，但端点之间走另一段弧更短。",
+    "formula": "",
+    "aliases": [
+      "大圆",
+      "微分几何"
+    ],
+    "fields": [
+      "math",
+      "earth"
+    ],
+    "refs": [
+      "math-src-geodesic"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-ode",
+    "zh": "常微分方程",
+    "en": "Ordinary differential equation",
+    "type": "方程",
+    "summary": "常微分方程把一个自变量的未知函数同它的各阶导数联系起来，出现的最高阶导数决定阶数。",
+    "context": "给定方程 y′ = ky 只确定一族指数曲线。加入初值 y(0) = c 才在这个例子里选出唯一一条。",
+    "formula": "y(t) = ceᵏᵗ",
+    "aliases": [
+      "ODE"
+    ],
+    "fields": [
+      "math",
+      "physics",
+      "engineering"
+    ],
+    "refs": [
+      "math-src-ode"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "math-fourier",
+    "zh": "傅里叶级数",
+    "en": "Fourier series",
+    "type": "方法",
+    "summary": "通过正弦与余弦的正交性，可以从周期函数中分别提取不同谐波的系数。截取有限项就得到可计算的近似。",
+    "context": "展开式能否逐点还原函数、误差能否在整个周期同时变小，是两个不同的收敛问题。",
+    "formula": "",
+    "aliases": [
+      "傅立叶级数",
+      "谐波分析"
+    ],
+    "fields": [
+      "math",
+      "engineering",
+      "physics"
+    ],
+    "refs": [
+      "math-src-fourier",
+      "math-src-uniform"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-newton",
+    "zh": "牛顿第二定律",
+    "en": "Newton’s second law",
+    "type": "定律",
+    "summary": "在惯性参考系中，系统所受合外力等于其总动量的时间变化率。恒定质量的质点可用质量乘加速度来表示。",
+    "context": "物体以恒定速率做圆周运动，动量方向仍在改变，因此需要指向圆心的合力。",
+    "formula": "ΣF = dp/dt",
+    "aliases": [
+      "经典力学"
+    ],
+    "fields": [
+      "physics",
+      "engineering"
+    ],
+    "refs": [
+      "physics-src-n"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-osc",
+    "zh": "简谐振动",
+    "en": "Simple harmonic motion",
+    "type": "模型",
+    "summary": "当加速度与偏离平衡点的位移成正比且方向相反时，位移会呈正弦或余弦式变化。",
+    "context": "理想弹簧连接质量为 m 的物体时，周期由弹簧劲度和质量决定。真实系统的阻尼及非线性会限制这一模型。",
+    "formula": "x″ + ω²x = 0，ω² = k/m",
+    "aliases": [
+      "简谐运动",
+      "SHM"
+    ],
+    "fields": [
+      "physics",
+      "engineering"
+    ],
+    "refs": [
+      "physics-src-shm3"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-standing",
+    "zh": "驻波与简正模式",
+    "en": "Standing waves and normal modes",
+    "type": "现象",
+    "summary": "等幅同频、相向传播的两列简谐波叠加，可产生波节位置固定的驻波。边界条件筛选可持续的振动模式。",
+    "context": "长度 L、两端固定的理想弦只能容纳整数个半波长。波速为 v 时，第 n 个模式的频率是基频的 n 倍。",
+    "formula": "fₙ = nv/(2L)，n = 1, 2, …",
+    "aliases": [
+      "谐波",
+      "波节"
+    ],
+    "fields": [
+      "physics",
+      "math"
+    ],
+    "refs": [
+      "physics-src-normal"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-ind",
+    "zh": "法拉第电磁感应定律",
+    "en": "Faraday’s law of induction",
+    "type": "定律",
+    "summary": "穿过回路的磁通量随时间改变，会产生感应电动势。取一致的正方向，负号体现感应效应对磁通变化的反抗。",
+    "context": "均匀磁场中转动线圈，即便磁场强度不变，线圈法向与磁场夹角的变化也会改变磁通。",
+    "formula": "ℰ = −N dΦ/dt（各匝磁通相同）",
+    "aliases": [
+      "电磁感应",
+      "楞次定律"
+    ],
+    "fields": [
+      "physics",
+      "engineering"
+    ],
+    "refs": [
+      "physics-src-ind2"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-maxwell",
+    "zh": "麦克斯韦方程组",
+    "en": "Maxwell’s equations",
+    "type": "理论",
+    "summary": "四条方程把电场、磁场与电荷、电流联系起来。变化的磁场产生涡旋电场，变化的电场也参与产生磁场。",
+    "context": "充电过程中，导线中有传导电流，理想电容极板间的绝缘间隙却没有。位移电流项使两处的磁场描述相容。",
+    "formula": "",
+    "aliases": [
+      "电磁学",
+      "位移电流",
+      "electromagnetism"
+    ],
+    "fields": [
+      "physics",
+      "engineering"
+    ],
+    "refs": [
+      "physics-src-mx2"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-entropy",
+    "zh": "热力学熵",
+    "en": "Thermodynamic entropy",
+    "type": "状态量",
+    "summary": "两个平衡态之间的熵变可以沿任一连接它们的可逆路径，把各步传热量除以当时的绝对温度后累加求得。",
+    "context": "隔热容器内气体向真空自由膨胀，实际过程没有热交换，熵却可以增加。不可逆路径的实际热量不能直接代入可逆公式。",
+    "formula": "dS = δQᵣₑᵥ / T",
+    "aliases": [
+      "熵增",
+      "热力学第二定律",
+      "thermodynamics"
+    ],
+    "fields": [
+      "physics",
+      "chem"
+    ],
+    "refs": [
+      "physics-src-open",
+      "physics-src-stat"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-boltz",
+    "zh": "玻尔兹曼熵",
+    "en": "Boltzmann entropy",
+    "type": "统计模型",
+    "summary": "在等概率微观态模型中，一个宏观状态所对应的微观排列数越多，它的熵越大。对数把独立系统的状态数乘法变成熵的加法。",
+    "context": "理想气体分子分在两半容器中，近乎均分的排列远多于全挤在同侧的排列。对少数分子，偏离均分仍很常见。",
+    "formula": "S = k_B ln Ω",
+    "aliases": [
+      "统计力学",
+      "玻尔兹曼公式",
+      "statistical mechanics"
+    ],
+    "fields": [
+      "physics",
+      "math",
+      "chem"
+    ],
+    "refs": [
+      "physics-src-stat",
+      "math-src-entropy"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-time",
+    "zh": "运动时间膨胀",
+    "en": "Kinematic time dilation",
+    "type": "相对论效应",
+    "summary": "对于同一匀速时钟的两次滴答，钟所在惯性系读出固有时间。相对它运动的惯性系测得这两个事件间的坐标时间更长。",
+    "context": "精密光钟实验分别改变离子运动状态和钟的高度。高度带来的引力效应需要与运动效应分开。",
+    "formula": "Δt = Δτ / √(1 − v²/c²)",
+    "aliases": [
+      "狭义相对论",
+      "钟慢效应"
+    ],
+    "fields": [
+      "physics"
+    ],
+    "refs": [
+      "physics-src-td",
+      "physics-src-time"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-grav",
+    "zh": "引力的几何描述",
+    "en": "Geometric theory of gravitation",
+    "type": "理论",
+    "summary": "广义相对论用时空几何描述引力。自由落体观察者在足够小的时空区域中可以近似消去均匀的引力效应。",
+    "context": "不同位置的自由落体轨迹可以彼此靠近或远离。这样的潮汐效应限制了把局部自由落体条件推广到整个空间的做法。",
+    "formula": "",
+    "aliases": [
+      "广义相对论",
+      "等效原理",
+      "general relativity"
+    ],
+    "fields": [
+      "physics"
+    ],
+    "refs": [
+      "physics-src-grav",
+      "physics-src-time"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-dual",
+    "zh": "波粒二象性",
+    "en": "Wave–particle duality",
+    "type": "实验与理论",
+    "summary": "单个量子可以留下局域探测记录，累积许多记录又可能出现干涉图样。实验安排决定哪些特征可以显现。",
+    "context": "反冲狭缝实验借助原子的运动状态改变路径信息的可区分程度，并观察干涉对比度如何响应。",
+    "formula": "",
+    "aliases": [
+      "量子干涉",
+      "互补性",
+      "量子力学",
+      "quantum mechanics"
+    ],
+    "fields": [
+      "physics",
+      "chem"
+    ],
+    "refs": [
+      "physics-src-dual",
+      "physics-src-cas",
+      "physics-src-cas2"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-photo",
+    "zh": "光电效应",
+    "en": "Photoelectric effect",
+    "type": "现象",
+    "summary": "在单光子外光电效应中，一个光子的能量须达到材料逸出功才能使电子逸出。超过阈值后，最大动能随频率线性增加。",
+    "context": "保持频率不变并提高光强，通常能增加逸出电子数，却不能提高这个模型中的单电子最大动能。",
+    "formula": "Kₘₐₓ = hν − Φ（hν ≥ Φ）",
+    "aliases": [
+      "外光电效应"
+    ],
+    "fields": [
+      "physics",
+      "materials"
+    ],
+    "refs": [
+      "physics-src-ph"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-cmb",
+    "zh": "宇宙微波背景",
+    "en": "Cosmic microwave background",
+    "type": "观测证据",
+    "summary": "宇宙诞生约 38 万年后，原子核捕获自由电子，光子散射大幅减少。这批光在宇宙膨胀中波长拉长，今天主要落在微波波段。",
+    "context": "全天温度图中的细小差异保留早期宇宙结构的线索。观测到的是宇宙变得透明时的辐射，不能直接看到最初一刻。",
+    "formula": "",
+    "aliases": [
+      "CMB",
+      "宇宙学",
+      "复合时期"
+    ],
+    "fields": [
+      "physics"
+    ],
+    "refs": [
+      "physics-src-cmb"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-star",
+    "zh": "主序星",
+    "en": "Main-sequence star",
+    "type": "天体演化阶段",
+    "summary": "主序星核心持续把氢聚变成氦，释放的能量帮助维持内部热压，压力梯度抵抗重力收缩。",
+    "context": "物质储备更多的大质量恒星，消耗燃料的速度也更快，主序阶段反而可能更短。",
+    "formula": "",
+    "aliases": [
+      "恒星演化",
+      "天体物理"
+    ],
+    "fields": [
+      "physics"
+    ],
+    "refs": [
+      "physics-src-star",
+      "physics-src-cmb"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-standard",
+    "zh": "粒子物理标准模型",
+    "en": "Standard Model of particle physics",
+    "type": "理论",
+    "summary": "标准模型用夸克和轻子等基本粒子及相互作用场描述物质，涵盖强、弱和电磁相互作用。",
+    "context": "光子是电磁相互作用的媒介粒子。引力尚未纳入这一框架，不能据模型名称把它理解成全部自然规律的完备理论。",
+    "formula": "",
+    "aliases": [
+      "基本粒子",
+      "标准模型"
+    ],
+    "fields": [
+      "physics"
+    ],
+    "refs": [
+      "physics-src-standard"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "physics-super",
+    "zh": "超导态",
+    "en": "Superconductivity",
+    "type": "物态",
+    "summary": "合适的材料在临界温度以下进入超导态，可以呈现零直流电阻和对磁场的排斥。两项性质分别涉及电输运和磁响应。",
+    "context": "辨认超导相时要同时考虑温度和磁场条件。磁通排斥使超导问题超出了单纯把电阻取成零的电路模型。",
+    "formula": "",
+    "aliases": [
+      "超导电性",
+      "凝聚态物理",
+      "condensed matter"
+    ],
+    "fields": [
+      "physics",
+      "materials",
+      "engineering"
+    ],
+    "refs": [
+      "physics-src-super"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-gen",
+    "zh": "交流发电机",
+    "en": "AC generator",
+    "type": "装置原理",
+    "summary": "简单交流发电机把机械运动转化为电能。线圈相对磁场转动，各匝磁通随时间变化，在线圈两端形成交变电动势。",
+    "context": "均匀磁场中匀速转动的理想线圈，磁通为余弦函数，电动势为正弦函数。磁通达到极值时，瞬时电动势恰好为零。",
+    "formula": "",
+    "aliases": [
+      "电气工程"
+    ],
+    "fields": [
+      "engineering",
+      "physics"
+    ],
+    "refs": [
+      "engineering-src-generator",
+      "physics-src-ind2"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-trans",
+    "zh": "变压器",
+    "en": "Transformer",
+    "type": "装置原理",
+    "summary": "两个线圈耦合至同一变化磁通，利用匝数比改变交流电压。理想变压器的输出功率与输入功率相等。",
+    "context": "输送相同功率时，升高电压可以降低电流，从而降低线路电阻上的热损耗。恒定直流建立后不会持续产生同样的感应效果。",
+    "formula": "V₂/V₁ = N₂/N₁（理想情形）",
+    "aliases": [
+      "高压输电"
+    ],
+    "fields": [
+      "engineering",
+      "physics"
+    ],
+    "refs": [
+      "engineering-src-xf"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-doping",
+    "zh": "半导体掺杂",
+    "en": "Semiconductor doping",
+    "type": "材料机制",
+    "summary": "在晶体中引入适当杂质可以改变载流子浓度。施主杂质使电子成为多数载流子，受主杂质则可使空穴成为多数载流子。",
+    "context": "n 型与 p 型描述的是多数载流子种类。固定的离化杂质可以补偿移动载流子的电荷，整块材料仍可电中性。",
+    "formula": "",
+    "aliases": [
+      "施主",
+      "受主",
+      "空穴"
+    ],
+    "fields": [
+      "engineering",
+      "materials",
+      "physics"
+    ],
+    "refs": [
+      "engineering-src-band"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-pn",
+    "zh": "PN 结",
+    "en": "P–n junction",
+    "type": "器件原理",
+    "summary": "p 型与 n 型区域相接后，多数载流子跨界扩散，留下固定离子，形成耗尽区及内建电场。平衡时漂移和扩散电流相互抵消。",
+    "context": "正向偏置降低势垒，反向偏置提高势垒。两种方向下电流响应不对称，是二极管整流的基础。",
+    "formula": "",
+    "aliases": [
+      "二极管",
+      "耗尽层",
+      "PN结"
+    ],
+    "fields": [
+      "engineering",
+      "materials",
+      "physics"
+    ],
+    "refs": [
+      "engineering-src-pn",
+      "engineering-src-band"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-solar",
+    "zh": "光伏电池",
+    "en": "Photovoltaic cell",
+    "type": "能量转换",
+    "summary": "光伏材料吸收适当能量的光，产生可移动的载流子。器件将它们分离并通过电极收集，在外接负载上输出电能。",
+    "context": "不同半导体带隙对应不同的有效吸收范围。提高光吸收能力只是设计的一部分，还需考虑电荷输运与材料稳定性。",
+    "formula": "",
+    "aliases": [
+      "太阳能电池",
+      "光伏效应"
+    ],
+    "fields": [
+      "engineering",
+      "materials",
+      "physics"
+    ],
+    "refs": [
+      "engineering-src-solar",
+      "engineering-src-band"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-bfs",
+    "zh": "广度优先搜索",
+    "en": "Breadth-first search",
+    "type": "算法",
+    "summary": "从起点开始，借助先进先出的队列逐层访问图中的顶点。第一次到达某个顶点时，所走的边数已是可能的最少值。",
+    "context": "在知识图谱中可用它找出相隔两条关系的条目。如果边带有不同费用，最少边数就未必等于最低总费用。",
+    "formula": "",
+    "aliases": [
+      "BFS",
+      "宽度优先搜索"
+    ],
+    "fields": [
+      "engineering",
+      "math"
+    ],
+    "refs": [
+      "engineering-src-sort"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-pid",
+    "zh": "PID 反馈控制",
+    "en": "PID feedback control",
+    "type": "控制方法",
+    "summary": "控制器根据设定值与测量值之差调节输出。比例项响应当前误差，积分项累积过往误差，微分项反映误差变化趋势。",
+    "context": "执行器达到输出上限后，误差仍可能持续积累，使系统脱离饱和后反应过度。实际控制器常需限制积分贡献。",
+    "formula": "u(t) = Kₚe(t) + Kᵢ∫₀ᵗ e(s)ds + K_d e′(t)",
+    "aliases": [
+      "比例积分微分",
+      "控制理论",
+      "control theory"
+    ],
+    "fields": [
+      "engineering",
+      "math"
+    ],
+    "refs": [
+      "engineering-src-pid2",
+      "engineering-src-pid3"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-pwm",
+    "zh": "脉宽调制",
+    "en": "Pulse-width modulation",
+    "type": "信号方法",
+    "summary": "用每个周期内高电平持续的时间比例编码控制量。固定高低电平值时，改变占空比即可改变周期平均值。",
+    "context": "数字定时器的时钟有限。提高输出频率后，每周期所含计数减少，占空比的可调刻度通常也会变粗。",
+    "formula": "D = tₕ/T",
+    "aliases": [
+      "PWM",
+      "嵌入式系统",
+      "占空比"
+    ],
+    "fields": [
+      "engineering"
+    ],
+    "refs": [
+      "engineering-src-emb"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-adc",
+    "zh": "模数转换与量化",
+    "en": "Analog-to-digital conversion",
+    "type": "信号转换",
+    "summary": "采样决定在什么时刻记录信号，量化决定每个样本由哪个有限精度数值来代表。理想 b 位转换器最多提供 2ᵇ 个码值。",
+    "context": "均匀量化并四舍五入且未过载时，误差绝对值不超过半个量化间隔。软件输出的整数位数不能直接代表硬件有效精度。",
+    "formula": "",
+    "aliases": [
+      "ADC",
+      "数模接口",
+      "电子工程"
+    ],
+    "fields": [
+      "engineering"
+    ],
+    "refs": [
+      "engineering-src-digital",
+      "engineering-src-adc",
+      "engineering-src-emb2"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-sample",
+    "zh": "采样定理与混叠",
+    "en": "Sampling theorem and aliasing",
+    "type": "定理",
+    "summary": "对最高频率为 B 的带限基带信号，理想等间隔采样率严格大于 2B 时，可由无限样本序列重建原信号。",
+    "context": "采样率为 100 Hz 时，30 Hz 与 70 Hz 的零相位余弦具有完全相同的样本。采样之后再增加量化位数也无法找回丢失的区别。",
+    "formula": "fₛ > 2B",
+    "aliases": [
+      "奈奎斯特",
+      "奈奎斯特–香农采样定理",
+      "通信系统"
+    ],
+    "fields": [
+      "engineering",
+      "math"
+    ],
+    "refs": [
+      "engineering-src-sample",
+      "engineering-src-adc"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-dft",
+    "zh": "离散傅里叶变换",
+    "en": "Discrete Fourier transform",
+    "type": "算法基础",
+    "summary": "把 N 个样本改写成 N 个离散频率分量的复系数。相同的样本可以在时域观察局部变化，也可在频域比较不同频率的幅度与相位。",
+    "context": "快速傅里叶变换是一类高效计算方法。不同软件的正负号、频率排列和归一化约定可能不同。",
+    "formula": "Xₖ = Σₙ₌₀ᴺ⁻¹ xₙ exp(−2πikn/N)",
+    "aliases": [
+      "DFT",
+      "FFT",
+      "频谱"
+    ],
+    "fields": [
+      "engineering",
+      "math"
+    ],
+    "refs": [
+      "engineering-src-fft",
+      "math-src-fourier"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-mlp",
+    "zh": "多层感知机",
+    "en": "Multilayer perceptron",
+    "type": "模型",
+    "summary": "前馈网络在仿射映射之间加入非线性激活，使隐藏层能构造新的特征组合。只把仿射层连续堆叠，整体仍是仿射映射。",
+    "context": "异或问题中，同类点落在正方形的对角。单条直线无法将两类分开，带非线性隐藏层的网络却能表达这一规则。",
+    "formula": "",
+    "aliases": [
+      "MLP",
+      "神经网络",
+      "人工智能",
+      "artificial intelligence",
+      "machine learning",
+      "机器学习"
+    ],
+    "fields": [
+      "engineering"
+    ],
+    "refs": [
+      "engineering-src-nn"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-gd",
+    "zh": "梯度下降",
+    "en": "Gradient descent",
+    "type": "优化方法",
+    "summary": "每次更新沿当前目标函数梯度的反方向移动，再在新位置计算梯度。学习率控制每步移动距离。",
+    "context": "狭长的二次损失面上，陡峭方向限制稳定步长，平缓方向的误差则可能下降得很慢。非凸问题中也不能保证找到全局最优解。",
+    "formula": "θₜ₊₁ = θₜ − η∇L(θₜ)",
+    "aliases": [
+      "学习率",
+      "优化"
+    ],
+    "fields": [
+      "engineering",
+      "math"
+    ],
+    "refs": [
+      "engineering-src-grad",
+      "math-src-calc"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "engineering-soft",
+    "zh": "Softmax 回归",
+    "en": "Softmax regression",
+    "type": "统计模型",
+    "summary": "把输入映射为各类别的线性得分，再对得分取指数并按总和归一化，得到各类别的条件概率模型。",
+    "context": "所有得分同时增加同一个常数时，概率不变。当真实类别只有一个时，交叉熵损失等于该类别预测概率的负对数。",
+    "formula": "pᵢ = exp(zᵢ)/Σⱼ exp(zⱼ)",
+    "aliases": [
+      "多分类",
+      "交叉熵"
+    ],
+    "fields": [
+      "engineering",
+      "math"
+    ],
+    "refs": [
+      "engineering-src-softmax",
+      "math-src-info"
+    ],
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-carbon",
+    "zh": "碳循环",
+    "en": "Carbon cycle",
+    "type": "过程",
+    "summary": "碳在大气、海洋、生物和岩石之间转移。光合作用和呼吸可以很快交换碳，岩石风化和地质循环则慢得多。",
+    "context": "燃烧化石燃料让长期储存的碳迅速进入大气。衡量影响要同时看储量和单位时间的净流量。",
+    "refs": [
+      "earth-src-carbon",
+      "earth-read-carbonpaper"
+    ],
+    "fields": [
+      "earth",
+      "bio",
+      "chem"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-acid",
+    "zh": "海洋酸化",
+    "en": "Ocean acidification",
+    "type": "过程",
+    "summary": "海水吸收二氧化碳后，氢离子浓度升高，pH 随之降低。部分碳酸根转成碳酸氢根。",
+    "context": "即使海水整体仍呈弱碱性，也可以发生酸化。碳酸根的可用量会影响一些生物形成碳酸钙结构。",
+    "refs": [
+      "earth-src-acid",
+      "earth-src-carbon"
+    ],
+    "fields": [
+      "earth",
+      "chem",
+      "bio"
+    ],
+    "aliases": [],
+    "formula": "CO₂ + H₂O ⇌ H⁺ + HCO₃⁻",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-ice",
+    "zh": "冰雪反照率反馈",
+    "en": "Ice–albedo feedback",
+    "type": "机制",
+    "summary": "明亮的海冰能反射较多阳光。融化后露出的深色海面吸收更多能量，升温又有利于进一步融冰。",
+    "context": "这是放大初始变化的正反馈。单靠反馈的存在，不能判明最初的增温来自何处。",
+    "refs": [
+      "earth-src-ice",
+      "earth-read-arctic"
+    ],
+    "fields": [
+      "earth",
+      "physics"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-plate",
+    "zh": "板块构造",
+    "en": "Plate tectonics",
+    "type": "理论",
+    "summary": "岩石圈由相对运动的板块组成。张裂边界可形成新洋壳，汇聚处可能发生俯冲或大陆碰撞，转换边界以错动为主。",
+    "context": "把洋脊、海沟和地震带画到同一张地图上，可以比较同一理论对不同观测的解释。",
+    "refs": [
+      "earth-src-plate",
+      "earth-src-geo"
+    ],
+    "fields": [
+      "earth"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-spreading",
+    "zh": "海底扩张",
+    "en": "Seafloor spreading",
+    "type": "机制",
+    "summary": "洋中脊处生成的洋壳随板块向两侧移动。新岩石冷却时可记录当时地磁场的方向。",
+    "context": "交替的磁极性条带在洋脊两侧近似对应，加上岩石向外渐老，构成两类相互核对的证据。",
+    "refs": [
+      "earth-src-geo",
+      "earth-src-plate"
+    ],
+    "fields": [
+      "earth",
+      "physics"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-quake",
+    "zh": "断层与地震",
+    "en": "Faults and earthquakes",
+    "type": "现象",
+    "summary": "断层两侧的岩体可能暂时锁住，持续变形储存弹性能。突然滑动时，部分能量以地震波传出。",
+    "context": "破裂开始的地下位置称为震源，地表正上方为震中。一次地震实际破裂的断层面可以延展很远。",
+    "refs": [
+      "earth-src-plate",
+      "earth-src-quake"
+    ],
+    "fields": [
+      "earth",
+      "physics"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-remote",
+    "zh": "遥感",
+    "en": "Remote sensing",
+    "type": "方法",
+    "summary": "传感器在远处记录地物反射或发出的辐射，再据此推断地表性质。不同波段对地物的响应不同。",
+    "context": "卫星热红外产品描述地表温度；与气象站气温比较前，要先弄清传感器究竟测量了哪个对象。",
+    "refs": [
+      "earth-read-rem2",
+      "earth-read-arctic",
+      "earth-src-remote",
+      "earth-src-therm"
+    ],
+    "fields": [
+      "earth",
+      "engineering"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-map",
+    "zh": "地图投影",
+    "en": "Map projection",
+    "type": "方法",
+    "summary": "把曲面位置映射到平面时，面积、角度和距离难以同时保持。选投影先要确定地图承担的任务。",
+    "context": "墨卡托图上等角航线表现为直线，高纬地区面积却被放大。用它比较国土大小容易误判。",
+    "refs": [
+      "earth-map-reading",
+      "earth-src-map"
+    ],
+    "fields": [
+      "earth",
+      "math"
+    ],
+    "aliases": [
+      "墨卡托投影 Mercator"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-orb",
+    "zh": "米兰科维奇周期",
+    "en": "Milankovitch cycles",
+    "type": "理论",
+    "summary": "轨道偏心率、地轴倾角和岁差改变日照在纬度与季节间的分配，影响冰期与间冰期交替。",
+    "context": "北半球高纬夏季能否融尽冬雪尤其关键。判断近代升温原因时，还要比较周期的长度和当前变化方向。",
+    "refs": [
+      "earth-src-orb",
+      "earth-src-orbit2"
+    ],
+    "fields": [
+      "earth",
+      "physics"
+    ],
+    "aliases": [
+      "轨道强迫"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-heat",
+    "zh": "城市热岛",
+    "en": "Urban heat island",
+    "type": "现象",
+    "summary": "密集建成区的材料、植被覆盖及街道形态改变了吸热、储热和散热，城区温度因而可能高于周边。",
+    "context": "夜间城郊降温速度不同会拉大温差。地表热岛与近地面空气热岛要分别测量。",
+    "refs": [
+      "earth-src-island",
+      "earth-src-heat",
+      "earth-src-therm"
+    ],
+    "fields": [
+      "earth",
+      "engineering"
+    ],
+    "aliases": [
+      "热岛效应"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-urban",
+    "zh": "城市人口的统计边界",
+    "en": "Urban population classification",
+    "type": "方法",
+    "summary": "城市人口占比取决于怎样划定城市地区。行政边界、居民点规模和生活方式可以把同一地点分到不同类别。",
+    "context": "比较两国城市化水平之前，应先核查普查所用定义。这里采用联合国早期普查建议中的方法讨论，未给出全球统一阈值。",
+    "refs": [
+      "earth-urban-reading",
+      "earth-src-city"
+    ],
+    "fields": [
+      "earth",
+      "history",
+      "econ"
+    ],
+    "aliases": [
+      "城市化 城镇化"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-water",
+    "zh": "水循环",
+    "en": "Water cycle",
+    "type": "过程",
+    "summary": "水在海洋、大气、冰雪、地下和地表之间迁移。蒸发与蒸腾把水送入大气，降水再通过径流和入渗分流。",
+    "context": "把流域作为边界，降水超过蒸散和净流出时，差额可以暂存于土壤、积雪或地下水。",
+    "refs": [
+      "earth-read-wcycle",
+      "earth-src-water2"
+    ],
+    "fields": [
+      "earth",
+      "bio"
+    ],
+    "aliases": [
+      "水文循环"
+    ],
+    "formula": "储量变化 = 流入量 − 流出量",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-green",
+    "zh": "温室效应",
+    "en": "Greenhouse effect",
+    "type": "机制",
+    "summary": "地表向外发射长波辐射。二氧化碳等气体在特定波段吸收并向各方向发射红外辐射，其中一部分返回地表。",
+    "context": "自然温室效应与增加温室气体引起的额外增温要分开。比较气体作用时，含量与吸收波段都重要。",
+    "refs": [
+      "earth-src-climate",
+      "earth-src-clim"
+    ],
+    "fields": [
+      "earth",
+      "physics",
+      "chem"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-enso",
+    "zh": "厄尔尼诺与南方涛动",
+    "en": "El Niño–Southern Oscillation",
+    "type": "现象",
+    "summary": "热带太平洋海温异常与大气环流变化相互耦合。暖位相时，中东部赤道海面异常偏暖，信风往往减弱。",
+    "context": "冷位相称为拉尼娜。这里的冷暖以当地的季节常态为参照，同样的海温在不同月份可能代表不同异常。",
+    "refs": [
+      "earth-src-enso",
+      "earth-src-hkw"
+    ],
+    "fields": [
+      "earth",
+      "physics"
+    ],
+    "aliases": [
+      "ENSO 拉尼娜",
+      "气候学",
+      "climatology"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-up",
+    "zh": "上升流",
+    "en": "Upwelling",
+    "type": "机制",
+    "summary": "风使表层海水离开某片海域时，下层水可以向上补位，把较冷、富营养的水带到有光层。",
+    "context": "营养物质能够支持浮游植物生长，解释了某些冷水海区为何有丰富的食物网。",
+    "refs": [
+      "earth-src-wind"
+    ],
+    "fields": [
+      "earth",
+      "bio"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-belt",
+    "zh": "温盐环流",
+    "en": "Thermohaline circulation",
+    "type": "机制",
+    "summary": "海水温度和盐度共同影响密度。在部分高纬海区，冷却和增盐使海水下沉，参与深层水团形成。",
+    "context": "大洋输送带是简化示意。表层还受风驱动，不能把所有洋流归结为密度差。",
+    "refs": [
+      "earth-src-belt",
+      "earth-src-ice"
+    ],
+    "fields": [
+      "earth",
+      "physics"
+    ],
+    "aliases": [
+      "海洋学",
+      "oceanography"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-sea",
+    "zh": "全球平均海平面",
+    "en": "Global mean sea level",
+    "type": "指标",
+    "summary": "海水变暖发生热膨胀，陆地冰川和冰盖消融又增加海洋水量，两者都能抬升全球平均海平面。",
+    "context": "比较融冰影响时要分辨陆地冰和已漂浮的海冰。全球平均曲线也不能直接替代某一港口的水位记录。",
+    "refs": [
+      "earth-src-sealevel",
+      "earth-src-ice",
+      "earth-read-seapaper"
+    ],
+    "fields": [
+      "earth",
+      "physics"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-warming",
+    "zh": "气候变化归因",
+    "en": "Climate change attribution",
+    "type": "方法",
+    "summary": "归因研究区分自然变化和人为影响。IPCC 第六次综合报告确认，人类活动主要通过排放温室气体造成全球变暖。",
+    "context": "问一个候选机制能否解释观测，要比较其预计方向、时间尺度和变化幅度。单个城市的热纪录不足以独立作答。",
+    "refs": [
+      "earth-src-orbit2",
+      "earth-src-clim"
+    ],
+    "fields": [
+      "earth",
+      "phil"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "earth-air",
+    "zh": "颗粒物与空气质量",
+    "en": "Particulate matter",
+    "type": "指标",
+    "summary": "空气中的固体颗粒与液滴构成颗粒物。按空气动力学粒径区分的 PM₂.₅ 和 PM₁₀ 是不同监测指标。",
+    "context": "黑碳是一个交叉案例，既是颗粒物的成分，也会影响气候。空气污染指标与温室气体排放量不能互相替代。",
+    "refs": [
+      "earth-src-env",
+      "earth-src-atmo"
+    ],
+    "fields": [
+      "earth",
+      "chem"
+    ],
+    "aliases": [
+      "PM2.5 PM10"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-knowledge",
+    "zh": "知识的三条件分析",
+    "en": "Justified true belief",
+    "type": "争论",
+    "summary": "一种经典分析要求命题为真、主体相信它、主体有理由持此信念。盖梯尔式反例追问三条同时满足是否仍会碰巧猜对。",
+    "context": "设某人看了一只昨天就停了的钟，读数恰与此刻相同。这种幸运怎样影响我们对“他知道时间”的判断？",
+    "refs": [
+      "phil-src-knowledge-analysis",
+      "phil-src-epistemology"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [
+      "JTB 盖梯尔问题",
+      "epistemology",
+      "认识论"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-condition",
+    "zh": "必要条件与充分条件",
+    "en": "Necessary and sufficient conditions",
+    "type": "概念",
+    "summary": "若有 A 就有 B，A 对 B 充分，B 对 A 必要。交换方向会改变结论，除非两边能互相推出。",
+    "context": "例如整数能被 4 整除足以保证它是偶数，但 6 给出了逆命题的反例。",
+    "refs": [
+      "phil-src-necessary-sufficient"
+    ],
+    "fields": [
+      "phil",
+      "math"
+    ],
+    "aliases": [
+      "充要条件"
+    ],
+    "formula": "A ⇒ B",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-logic",
+    "zh": "逻辑后承",
+    "en": "Logical consequence",
+    "type": "概念",
+    "summary": "从语义角度说，若没有一个允许的模型能让前提全真而结论假，结论便是这些前提的逻辑后承。",
+    "context": "也可以问能否按规则推导出结论。两种刻画在给定逻辑中能否吻合，需要另行证明。",
+    "refs": [
+      "phil-src-logical-consequence"
+    ],
+    "fields": [
+      "phil",
+      "math"
+    ],
+    "aliases": [
+      "逻辑蕴涵 演绎"
+    ],
+    "formula": "Γ ⊨ φ",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-induction",
+    "zh": "归纳问题",
+    "en": "Problem of induction",
+    "type": "开放问题",
+    "summary": "过去观察到的规律支持未来预期，这一步的正当性从何而来？有限次观察通常不能演绎出无限制的全称结论。",
+    "context": "用归纳过去很成功来为未来使用归纳辩护，又用到了正在讨论的推理方式。这是休谟难题的一种表述。",
+    "refs": [
+      "phil-src-induction-problem",
+      "phil-src-scientific-method"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [
+      "Hume 休谟"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-test",
+    "zh": "可证伪性",
+    "en": "Falsifiability",
+    "type": "方法论",
+    "summary": "波普尔把是否排除某些可能的观察结果作为划分经验科学的标准。理论要承担被经验反驳的风险。",
+    "context": "可证伪只表示存在与理论冲突的可能结果。遇到异常数据时，仪器、初始条件和辅助假设也要受检验。",
+    "refs": [
+      "phil-src-popper",
+      "phil-src-scientific-method",
+      "phil-src-scientific-underdetermination"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [
+      "Popper 波普尔",
+      "哲学方法",
+      "科学哲学",
+      "philosophy of science"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-under",
+    "zh": "证据对理论的欠决定性",
+    "en": "Underdetermination of theory by evidence",
+    "type": "争论",
+    "summary": "现有观测有时无法唯一选出理论。不同解释可能给出同一组预测，失败的预测也可能来自辅助假设。",
+    "context": "要分清今天缺乏区分证据与原则上永远无法区分两个强度不同的判断。",
+    "refs": [
+      "phil-src-scientific-underdetermination"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [
+      "不充分决定性"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-realism",
+    "zh": "科学实在论",
+    "en": "Scientific realism",
+    "type": "学说",
+    "summary": "实在论者通常主张有理由相信成功理论对世界的描述，范围可涉及无法直接观察的对象。",
+    "context": "争点在于预测成功在多大程度上支持理论近似为真。接受一个模型便于计算并不自动承担这样的承诺。",
+    "refs": [
+      "phil-src-scientific-realism",
+      "phil-src-scientific-underdetermination"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-kuhn",
+    "zh": "范式与常规科学",
+    "en": "Paradigms and normal science",
+    "type": "学说",
+    "summary": "按库恩的描述，共享范例为研究共同体提供问题和评价标准。常规研究多在这些标准内解题，科学革命则可能改写标准。",
+    "context": "一个反常结果通常不会马上触发范式更替。此说关注科学史中的共同体实践，不能当成固定的发现流程。",
+    "refs": [
+      "phil-src-thomas-kuhn",
+      "phil-src-scientific-method"
+    ],
+    "fields": [
+      "phil",
+      "history"
+    ],
+    "aliases": [
+      "Kuhn 库恩"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-cause",
+    "zh": "反事实因果",
+    "en": "Counterfactual causation",
+    "type": "理论",
+    "summary": "一种因果分析比较实际经过与假如某件事未发生时的经过。如果少了前因便不会有后果，二者存在反事实依赖。",
+    "context": "假设第一块石头打碎玻璃，另一块本来也会击中。去掉第一块玻璃仍会碎，简单检验可能漏掉真正起作用的过程。",
+    "refs": [
+      "phil-src-causation-counterfactual"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [
+      "因果抢先"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-dual",
+    "zh": "心身二元论",
+    "en": "Mind–body dualism",
+    "type": "学说",
+    "summary": "二元论认为心理与物理之间有基本区别。实体二元论主张两类实体，属性二元论则可以只主张两类不可还原的属性。",
+    "context": "划分之后还要解释疼痛体验、身体状态与行动之间的因果联系。",
+    "refs": [
+      "phil-src-dualism"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [
+      "身心问题"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-function",
+    "zh": "心灵功能主义",
+    "en": "Functionalism in philosophy of mind",
+    "type": "学说",
+    "summary": "某类心理状态由它在系统中扮演的角色来刻画，包括感官输入、其他状态及行为输出之间的因果关系。",
+    "context": "以疼痛为例，组织损伤、回避倾向与求助行为提供了部分角色线索。不同物质结构是否能实现同一角色是关键问题。",
+    "refs": [
+      "phil-src-functionalism"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [
+      "多重实现"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-will",
+    "zh": "自由意志",
+    "en": "Free will",
+    "type": "争论",
+    "summary": "一个人要以何种方式控制自己的行动，才算自由？能够做出别的选择和行动真正源自本人，是两条不同的分析路径。",
+    "context": "即使某人按自己意愿行事，仍可追问这些意愿如何形成，以及这是否改变责任判断。",
+    "refs": [
+      "phil-src-freewill",
+      "phil-src-compatibilism"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-compat",
+    "zh": "相容论",
+    "en": "Compatibilism",
+    "type": "学说",
+    "summary": "相容论认为自由意志与决定论可以同时成立。部分版本把行动能否回应理由看得比能否在同一过去下另作选择更重要。",
+    "context": "受威胁而服从与出于自己认可的理由而行动都可能有因果解释，相容论尝试说明两者在自由程度上的差异。",
+    "refs": [
+      "phil-src-compatibilism",
+      "phil-src-freewill"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-conseq",
+    "zh": "后果主义",
+    "en": "Consequentialism",
+    "type": "伦理立场",
+    "summary": "后果主义把某类行为、规则或制度的规范评价最终系于后果。不同版本对哪些结果算好、应该评估哪个对象各有回答。",
+    "context": "只以快乐总量衡量结果是一种特定选择，不能代表所有后果主义。",
+    "refs": [
+      "phil-src-consequentialism"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [
+      "结果主义"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-duty",
+    "zh": "义务论",
+    "en": "Deontological ethics",
+    "type": "伦理立场",
+    "summary": "义务论考察行动者必须做、允许做和不得做的事。即便某种做法能改善总体结果，某些版本仍认为权利或义务可以限制它。",
+    "context": "讨论违背承诺时，除了估算得失，还要问作出承诺是否已经建立了对特定对象的责任。",
+    "refs": [
+      "phil-src-ethics-deontological"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-virtue",
+    "zh": "德性伦理学",
+    "en": "Virtue ethics",
+    "type": "伦理立场",
+    "summary": "德性伦理学从品格和实践智慧出发讨论怎样生活。行动者能否在具体情境中辨认重要理由，是评价的一部分。",
+    "context": "同样是帮助别人，出于慷慨和为了炫耀可以呈现不同的品格。一次行为也未必证明已经形成稳定德性。",
+    "refs": [
+      "phil-src-ethics-virtue"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [
+      "美德伦理"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-veil",
+    "zh": "原初状态与无知之幕",
+    "en": "Original position",
+    "type": "思想实验",
+    "summary": "罗尔斯让选择社会基本原则的各方不知道自己将占据的阶层、拥有的才能及个人善观念，以约束偏袒自己的理由。",
+    "context": "各方仍可运用关于社会运作的一般知识。这个假想程序讨论公平选择的条件，没有声称历史上举行过这样一次会议。",
+    "refs": [
+      "phil-src-original-position"
+    ],
+    "fields": [
+      "phil",
+      "law"
+    ],
+    "aliases": [
+      "Rawls 罗尔斯 veil of ignorance"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-exist",
+    "zh": "存在主义",
+    "en": "Existentialism",
+    "type": "思想流派",
+    "summary": "存在主义内部并无单一教义。一条重要线索是人在已给定的处境中通过选择塑造自己，并面对选择带来的责任与焦虑。",
+    "context": "战后法国的公共讨论使它广为人知，但思想来源延伸到更早的欧洲哲学。不要把所有讨论荒诞的作者都归入这一派。",
+    "refs": [
+      "phil-src-existentialism"
+    ],
+    "fields": [
+      "phil",
+      "lit",
+      "history"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-meaning",
+    "zh": "意义理论",
+    "en": "Theories of meaning",
+    "type": "问题",
+    "summary": "描述一个表达式具有什么语义内容，与说明何种事实使它获得这一内容，是两个层次的问题。",
+    "context": "词典能解释一种用法，却不一定回答共同体的使用、说话者意图和世界中的对象怎样建立意义。",
+    "refs": [
+      "phil-src-meaning"
+    ],
+    "fields": [
+      "phil",
+      "lit"
+    ],
+    "aliases": [
+      "语义学"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-fiction",
+    "zh": "虚构中的真",
+    "en": "Truth in fiction",
+    "type": "问题",
+    "summary": "读者可以根据文本判断某句话在故事中是否为真，同时不对现实中的同名对象作存在承诺。",
+    "context": "小说往往省去大量背景。哪些常识可以补入、哪些被设定排除，是从文本推断虚构事实时的难点。",
+    "refs": [
+      "phil-src-fiction"
+    ],
+    "fields": [
+      "phil",
+      "lit"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-herm",
+    "zh": "诠释学",
+    "en": "Hermeneutics",
+    "type": "方法",
+    "summary": "理解一个句子往往需要整部作品的语境，理解作品又依赖对局部的阅读。诠释循环描述这种来回修正。",
+    "context": "不同传统对作者意图、历史距离和读者预先理解的作用各有侧重。解释应说明哪些文本细节会让自己改判。",
+    "refs": [
+      "phil-src-hermeneutics"
+    ],
+    "fields": [
+      "phil",
+      "lit",
+      "history"
+    ],
+    "aliases": [
+      "解释学"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-taste",
+    "zh": "审美判断",
+    "en": "Aesthetic judgment",
+    "type": "争论",
+    "summary": "评价作品美不美与主体经验相连，但批评者往往又希望别人有理由认同。如何说明这种规范性是美学中的争点。",
+    "context": "比较“我喜欢这首诗”和“这首诗写得好”，后一句常让我们继续列举节奏、意象和结构作为理由。",
+    "refs": [
+      "phil-src-aesthetic-judgment"
+    ],
+    "fields": [
+      "phil",
+      "lit"
+    ],
+    "aliases": [
+      "趣味判断"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-sprout",
+    "zh": "恻隐之心与四端",
+    "en": "Mencian moral sprouts",
+    "type": "经典论证",
+    "summary": "《孟子》以乍见孩子将落井时的惊惧恻隐为例，试图把自发关切与结交孩子父母、求取赞誉等动机区分开。",
+    "context": "恻隐被视为仁的开端。由一时反应走向稳定德性还需要扩充涵养；这里重构哲学论证，未把它当成人群实验结果。",
+    "refs": [
+      "phil-src-menc",
+      "phil-src-philcn"
+    ],
+    "fields": [
+      "phil"
+    ],
+    "aliases": [
+      "孟子 性善"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "phil-peng",
+    "zh": "《逍遥游》的大小之辨",
+    "en": "Perspectives in the Zhuangzi",
+    "type": "文本解读",
+    "summary": "大鹏需要积厚的风才能远行，蜩与学鸠以自己的短途经验嘲笑它。故事让不同尺度的经验彼此碰撞。",
+    "context": "可追问叙述者究竟在赞叹大鹏，还是也让读者看到它对外部条件的依赖。两种读法要回到篇中的水与风。",
+    "refs": [
+      "phil-src-chp"
+    ],
+    "fields": [
+      "phil",
+      "lit"
+    ],
+    "aliases": [
+      "庄子"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-diary",
+    "zh": "《狂人日记》的双重叙述",
+    "en": "A Madman’s Diary",
+    "type": "文本解读",
+    "summary": "小序把日记交给读者时，已经把写作者放进病愈的故事。进入日记，读者却要跟着另一个“我”重新判断周围人的言行。",
+    "context": "如果预先接受小序的诊断，日记中的怀疑会怎样被阅读？也可以反过来问，所谓痊愈究竟回到了怎样的秩序。",
+    "refs": [
+      "lit-src-diary",
+      "lit-src-lu"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [
+      "鲁迅 狂人日記"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-kong",
+    "zh": "《孔乙己》的看客",
+    "en": "Kong Yiji",
+    "type": "文本解读",
+    "summary": "酒店小伙计记得孔乙己，因为他给沉闷的日常带来了笑声。读者在听他的回忆时，也能看见众人如何从别人的窘迫中取乐。",
+    "context": "可先画出柜台内外、站着和坐着喝酒的人，再观察孔乙己的衣着与位置为何显得不协调。这是从空间读身份的一种路径。",
+    "refs": [
+      "lit-src-kong",
+      "lit-src-lu"
+    ],
+    "fields": [
+      "lit",
+      "history"
+    ],
+    "aliases": [
+      "鲁迅"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-home",
+    "zh": "《故乡》与记忆",
+    "en": "My Old Home",
+    "type": "文本解读",
+    "summary": "返乡人的叙述在眼前的闰土和记忆里的少年之间移动。重逢时的一声“老爷”让本来准备好的亲近话语失去位置。",
+    "context": "可以同时追问两种距离，人物的生活处境怎样分开，叙述者的美好记忆又筛掉了什么。",
+    "refs": [
+      "lit-src-hf"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [
+      "鲁迅 闰土"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-aq",
+    "zh": "《阿Q正传》的传记戏仿",
+    "en": "The True Story of Ah Q",
+    "type": "文本解读",
+    "summary": "第一章未急着叙述阿Q生平，先让立传者为传名、姓氏和记法犯难。讲述一个人的资格和命名方式就此成为故事的一部分。",
+    "context": "把叙述者郑重援引的规矩同主人公留下的零散材料相比，可以读出正史体例与无名者经历的摩擦。",
+    "refs": [
+      "lit-src-aq",
+      "lit-src-lu"
+    ],
+    "fields": [
+      "lit",
+      "history"
+    ],
+    "aliases": [
+      "鲁迅"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-call",
+    "zh": "《呐喊》自序的铁屋",
+    "en": "The iron house in Call to Arms",
+    "type": "思想实验",
+    "summary": "铁屋中的人将窒息而死，叫醒他们或许只增加痛苦。对话者提出另一种可能，只要有人醒来，就还不能断言铁屋毫无破毁的希望。",
+    "context": "把双方分歧写成两个问题，唤醒会造成什么代价？对未来不确定时，谁可以替沉睡者决定？",
+    "refs": [
+      "lit-src-call"
+    ],
+    "fields": [
+      "lit",
+      "phil"
+    ],
+    "aliases": [
+      "鲁迅"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-kafka",
+    "zh": "《变形记》的日常逻辑",
+    "en": "The Metamorphosis",
+    "type": "文本解读",
+    "summary": "格里高尔醒来后身体发生难以解释的变化，思绪却很快转向工作、列车和迟到的后果。异常经验与日常计算在开篇并列。",
+    "context": "从他的注意力分配出发，可以读出职业义务怎样进入自我感受。此处采用英译本，不据其中的动物名称判定德文原词。",
+    "refs": [
+      "lit-src-kafka"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [
+      "卡夫卡 Franz Kafka"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-pride",
+    "zh": "《傲慢与偏见》的开场",
+    "en": "Pride and Prejudice",
+    "type": "文本解读",
+    "summary": "开篇把富有单身男子需要妻子说成人人承认的道理。紧接着谈论新邻居婚事的却是有女儿待嫁的人家。",
+    "context": "若把那句断言改写成邻里家庭的愿望，便能看出谁的利益被包装成常识。这是一种反讽读法。",
+    "refs": [
+      "lit-src-pride2",
+      "lit-src-irony"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [
+      "简·奥斯丁 Jane Austen"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-focus",
+    "zh": "叙事聚焦",
+    "en": "Focalization",
+    "type": "分析方法",
+    "summary": "讲故事的声音与故事借以呈现的感知位置可以分离。叙述者可以使用第三人称，却只让读者掌握一个人物能够知道的事。",
+    "context": "先标出谁在发言，再圈出只有特定人物能感觉到的细节。两份标记不完全重合的地方往往最值得细读。",
+    "refs": [
+      "lit-src-lu",
+      "lit-src-foc"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [
+      "视角 focalisation",
+      "叙事学",
+      "narratology"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-unrel",
+    "zh": "叙述可靠性",
+    "en": "Narrative reliability",
+    "type": "争论",
+    "summary": "当叙述者的判断与读者从其他文本线索形成的判断出现裂缝时，可以分别考察他是否看错、是否知道得有限、是否在评价上有偏向。",
+    "context": "王彬对《孔乙己》小伙计的质疑是一种批评意见。使用第一人称本身不足以断定叙述者在撒谎。",
+    "refs": [
+      "lit-src-lu",
+      "lit-src-kong",
+      "lit-src-foc"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [
+      "不可靠叙述"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-irony",
+    "zh": "言语反讽",
+    "en": "Verbal irony",
+    "type": "修辞",
+    "summary": "语境使读者有理由怀疑说话者是否认可字面判断。理解反讽，需要找到足以支撑另一层意思的语气或情境。",
+    "context": "试把一句夸奖分别放进成功和失败的场面，观察哪些背景会让人听出讥讽。单靠字面反义并不能确定意图。",
+    "refs": [
+      "lit-src-pride2",
+      "lit-src-irony"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-met",
+    "zh": "隐喻",
+    "en": "Metaphor",
+    "type": "修辞",
+    "summary": "隐喻借一个对象来组织对另一个对象的理解。例如用封闭的房屋想象某种处境，墙、出口和醒来便能成为继续追问的线索。",
+    "context": "检验一种读法时，也要说清哪里不宜照搬。社会处境可以像密室，却不必遵循建筑物的物理规律。",
+    "refs": [
+      "lit-src-call",
+      "lit-src-met"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-sonnet",
+    "zh": "十四行诗与转折",
+    "en": "Sonnet and volta",
+    "type": "诗体",
+    "summary": "十四行诗常在分节处改变论述方向。意大利式常以八行和六行分组，英语传统的一种常见形式以三组四行和一个对句收束。",
+    "context": "韵式给出结构提示，实际转折要从措辞和论述判断。可以把意思转向的位置与诗行分段分别标出。",
+    "refs": [
+      "lit-src-rome",
+      "lit-read-son2",
+      "lit-src-so",
+      "lit-src-son"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [
+      "商籁体"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-rome",
+    "zh": "《罗密欧与朱丽叶》序诗",
+    "en": "Romeo and Juliet: Prologue",
+    "type": "文本解读",
+    "summary": "开场合唱先透露恋人的死亡和两家和解，把观众的注意力引向悲剧如何发生。收尾又转向请求观众耐心听戏。",
+    "context": "将序诗逐行编号，可以同时看见十四行的结构和从剧情预告到观看邀请的变化。",
+    "refs": [
+      "lit-src-rome",
+      "lit-src-so"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [
+      "莎士比亚 Shakespeare"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-romantic",
+    "zh": "英语诗歌中的浪漫主义",
+    "en": "Romanticism in English poetry",
+    "type": "文学思潮",
+    "summary": "十八世纪末至十九世纪初，英语浪漫派诗歌的一条重要线索是通过自然经验探索情感与想象力。",
+    "context": "景物未必只负责呈现外部世界。比较诗人亲历景物与事后回忆的段落，可以看到内心活动怎样重塑场景。",
+    "refs": [
+      "lit-read-rome2",
+      "lit-src-romantic",
+      "lit-src-words"
+    ],
+    "fields": [
+      "lit",
+      "history"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-words",
+    "zh": "华兹华斯笔下的水仙",
+    "en": "I Wandered Lonely as a Cloud",
+    "type": "文本解读",
+    "summary": "诗中先出现湖边随风舞动的花群，末节才写独处时景象重新浮现。愉悦可以在观看结束很久以后再次发生。",
+    "context": "比较开头孤独漂游与结尾心随花舞的动作，能观察过去的感知怎样成为当下的精神资源。",
+    "refs": [
+      "lit-read-words2",
+      "lit-src-words",
+      "lit-src-romantic"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [
+      "Wordsworth 咏水仙"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-image",
+    "zh": "诗歌意象",
+    "en": "Poetic imagery",
+    "type": "概念",
+    "summary": "意象通过语言唤起视觉、听觉、触觉等感官经验。诗中的动作与声音也可以搭起一个可感的场景。",
+    "context": "读花群与波浪相互映照的段落，可先记录方向、数量和节奏，再讨论它们是否承载象征意义。",
+    "refs": [
+      "lit-read-imag2",
+      "lit-src-imag",
+      "lit-src-words"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-jing",
+    "zh": "王国维的境界说",
+    "en": "Wang Guowei on poetic realms",
+    "type": "批评理论",
+    "summary": "《人间词话》以境界评词，所谈的境不只包括外在景物，也包括喜怒哀乐等内在经验。",
+    "context": "有我与无我的区分提供观察主体和景物关系的角度。它带有王国维自己的审美判断，不宜当成给所有诗歌打分的量表。",
+    "refs": [
+      "lit-src-jing"
+    ],
+    "fields": [
+      "lit",
+      "phil"
+    ],
+    "aliases": [
+      "人间词话"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-yan",
+    "zh": "严复的信达雅",
+    "en": "Yan Fu on translation",
+    "type": "批评理论",
+    "summary": "严复在《天演论》译例言中把忠实、通达与文辞之雅列为译事的困难。他又把通达同读者理解专门知识的条件联系起来。",
+    "context": "他对古代字法、句法的偏好有晚清译介语境。今天讨论术语翻译时，可以保留问题，同时重新考察读者是谁。",
+    "refs": [
+      "lit-src-translation"
+    ],
+    "fields": [
+      "lit",
+      "history"
+    ],
+    "aliases": [
+      "翻译 天演论"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-phoneme",
+    "zh": "音位与对立",
+    "en": "Phonemes and contrast",
+    "type": "概念",
+    "summary": "一种语言中能区别词义的语音类别可分析为音位。发音细节有差异时，先要问这种差异在该语言中能否区分词。",
+    "context": "英语 l 在不同位置的实现可以听起来不同，却仍归在同一音位之下。其他语言需要独立检验。",
+    "refs": [
+      "lit-phoneme-reading",
+      "lit-src-sound"
+    ],
+    "fields": [
+      "lit"
+    ],
+    "aliases": [
+      "音素 phonology"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  },
+  {
+    "id": "lit-sign",
+    "zh": "语言符号的任意性",
+    "en": "Linguistic arbitrariness",
+    "type": "概念",
+    "summary": "许多词的声音或手势形式与它指称的事物之间没有必然的相似关系。使用者须习得共同体采用的形式与意义配对。",
+    "context": "任意性描述配对的依据，不代表个人可以随意更换大家的词义，也不排除语言中存在象似现象。",
+    "refs": [
+      "lit-sign-reading",
+      "lit-src-sauss",
+      "lit-src-morph"
+    ],
+    "fields": [
+      "lit",
+      "phil"
+    ],
+    "aliases": [
+      "语言学 linguistics"
+    ],
+    "formula": "",
+    "updated": "2026-12-13"
+  }
+]

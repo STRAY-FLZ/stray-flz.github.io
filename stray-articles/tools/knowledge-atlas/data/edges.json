@@ -1,0 +1,2442 @@
+[
+  {
+    "from": "chem-gibbs",
+    "to": "chem-equilibrium",
+    "type": "解释",
+    "why": "恒温恒压下，沿反应允许方向比较 G，可从最低点确定平衡组成。",
+    "refs": [
+      "chem-read-energy",
+      "chem-gold-equilibrium"
+    ]
+  },
+  {
+    "from": "chem-equilibrium",
+    "to": "chem-k",
+    "type": "定义联系",
+    "why": "把平衡组成换算成活度并代入反应商，得到相应反应式的平衡常数。",
+    "refs": [
+      "chem-read-energy",
+      "chem-gold-constant"
+    ]
+  },
+  {
+    "from": "chem-k",
+    "to": "chem-gibbs",
+    "type": "定量联系",
+    "why": "在指定温度下，标准反应吉布斯能与 ln K° 成正比，比例系数为 −RT。",
+    "refs": [
+      "chem-gold-constant",
+      "chem-read-energy"
+    ]
+  },
+  {
+    "from": "chem-catalysis",
+    "to": "chem-equilibrium",
+    "type": "对照",
+    "why": "催化改变接近平衡的快慢，热力学平衡位置保持不变。",
+    "refs": [
+      "chem-cn-catalyst",
+      "chem-gold-catalyst",
+      "chem-gold-equilibrium"
+    ]
+  },
+  {
+    "from": "chem-redox",
+    "to": "chem-nernst",
+    "type": "前提",
+    "why": "配平氧化还原反应确定电子转移数，也确定反应商中各组分的指数。",
+    "refs": [
+      "chem-read-nernst",
+      "chem-gold-nernst"
+    ]
+  },
+  {
+    "from": "chem-nernst",
+    "to": "chem-k",
+    "type": "应用",
+    "why": "令可逆电池净电动势为零，用 Q = K 可把标准电动势换算为平衡常数。",
+    "refs": [
+      "chem-read-nernst"
+    ]
+  },
+  {
+    "from": "chem-nernst",
+    "to": "chem-gibbs",
+    "type": "定量联系",
+    "why": "电池总反应的 ΔᵣG = −nFE 将每摩尔反应的能量变化与每单位电荷的电势差联系起来。",
+    "refs": [
+      "chem-read-nernst"
+    ]
+  },
+  {
+    "from": "chem-mo",
+    "to": "chem-covalent",
+    "type": "解释",
+    "why": "分子轨道的占据给出定量讨论共享电子如何影响键级的一种模型。",
+    "refs": [
+      "chem-read-mo",
+      "chem-gold-covalent"
+    ]
+  },
+  {
+    "from": "chem-complex",
+    "to": "chem-stereo",
+    "type": "实例",
+    "why": "中心原子和配体连接相同，配体的相对位置仍可形成顺反异构。",
+    "refs": [
+      "chem-read-coord",
+      "chem-text-coord",
+      "chem-gold-stereo"
+    ]
+  },
+  {
+    "from": "chem-stereo",
+    "to": "chem-chiral",
+    "type": "概念辨析",
+    "why": "对映体属于立体异构体，但顺反异构体未必互为镜像。",
+    "refs": [
+      "chem-read-coord",
+      "chem-cn-chiral",
+      "chem-text-organic",
+      "chem-gold-stereo",
+      "chem-gold-chirality"
+    ]
+  },
+  {
+    "from": "chem-covalent",
+    "to": "chem-hbond",
+    "type": "对照",
+    "why": "X–H···Y 记号中的实线代表共价连接，点线代表氢与受体间的另一段作用。",
+    "refs": [
+      "chem-read-molecule",
+      "chem-read-hb",
+      "chem-text-forces",
+      "chem-gold-hbond"
+    ]
+  },
+  {
+    "from": "chem-absorbance",
+    "to": "chem-beer",
+    "type": "应用",
+    "why": "把光强比转换为吸光度之后，才得到模型中随浓度线性变化的量。",
+    "refs": [
+      "chem-read-beer",
+      "chem-text-uv",
+      "chem-gold-beer"
+    ]
+  },
+  {
+    "from": "chem-mo",
+    "to": "chem-absorbance",
+    "type": "解释",
+    "why": "紫外可见光吸收可使电子从已占据的分子轨道跃迁到空轨道，能级差影响吸收波长。",
+    "refs": [
+      "chem-text-uv",
+      "chem-read-mo"
+    ]
+  },
+  {
+    "from": "materials-lattice",
+    "to": "materials-bragg",
+    "type": "应用",
+    "why": "点阵给出周期排列的晶面，面间距是布拉格条件中由峰位反推的几何量。",
+    "refs": [
+      "materials-cam-lattice",
+      "materials-cam-bragg"
+    ]
+  },
+  {
+    "from": "materials-lattice",
+    "to": "materials-glide",
+    "type": "对照",
+    "why": "理想点阵提供周期参照，位错滑移展示局部偏离这种排列如何产生永久位移。",
+    "refs": [
+      "materials-cam-lattice",
+      "materials-cam-glide"
+    ]
+  },
+  {
+    "from": "materials-lattice",
+    "to": "materials-solution",
+    "type": "应用",
+    "why": "在置换固溶模型里，原子种类可以改变，而晶体位置仍可按一套点阵描述。",
+    "refs": [
+      "materials-cam-lattice",
+      "materials-cam-solution"
+    ]
+  },
+  {
+    "from": "materials-lattice",
+    "to": "materials-glass",
+    "type": "对照",
+    "why": "周期点阵刻画长程重复，非晶聚合物即使在玻璃态也没有这种长程有序。",
+    "refs": [
+      "materials-cam-lattice",
+      "materials-cam-glass"
+    ]
+  },
+  {
+    "from": "materials-glide",
+    "to": "materials-work",
+    "type": "解释",
+    "why": "塑性变形需要位错运动，但位错相互缠结又抬高了继续滑移所需的应力。",
+    "refs": [
+      "materials-cam-glide",
+      "materials-cam-work"
+    ]
+  },
+  {
+    "from": "materials-solution",
+    "to": "materials-age",
+    "type": "前提",
+    "why": "当固溶体中的溶质超过平衡溶解限度时，析出分散第二相成为可能。",
+    "refs": [
+      "materials-cam-solution",
+      "materials-cam-age"
+    ]
+  },
+  {
+    "from": "materials-age",
+    "to": "materials-glide",
+    "type": "解释",
+    "why": "细小析出物可成为位错移动的障碍，增强抵抗塑性变形的能力。",
+    "refs": [
+      "materials-cam-age",
+      "materials-cam-glide"
+    ]
+  },
+  {
+    "from": "materials-age",
+    "to": "materials-work",
+    "type": "对照",
+    "why": "两种强化都影响位错运动，但障碍可分别来自析出相颗粒或位错彼此的作用。",
+    "refs": [
+      "materials-cam-age",
+      "materials-cam-work"
+    ]
+  },
+  {
+    "from": "materials-gap",
+    "to": "materials-hole",
+    "type": "解释",
+    "why": "电子跨越带隙进入导带后，原来价带中的空缺可作为空穴处理。",
+    "refs": [
+      "materials-cam-bands",
+      "materials-cam-holes"
+    ]
+  },
+  {
+    "from": "materials-hole",
+    "to": "materials-exciton",
+    "type": "组成",
+    "why": "空穴与电子能够结合，形成总电荷为零的束缚态。",
+    "refs": [
+      "materials-cam-holes",
+      "materials-cn-exciton"
+    ]
+  },
+  {
+    "from": "materials-hole",
+    "to": "materials-led",
+    "type": "应用",
+    "why": "从两侧注入的空穴与电子在有源层复合，其中辐射复合贡献光输出。",
+    "refs": [
+      "materials-nobel-led",
+      "materials-cam-holes"
+    ]
+  },
+  {
+    "from": "materials-gap",
+    "to": "materials-led",
+    "type": "应用",
+    "why": "半导体带隙限定带边光子的能量尺度，能带极值的位置则影响发光效率。",
+    "refs": [
+      "materials-cam-bands",
+      "materials-nobel-led"
+    ]
+  },
+  {
+    "from": "materials-dot",
+    "to": "materials-led",
+    "type": "对照",
+    "why": "两者都涉及半导体发光。量子点强调尺寸调色，LED 强调器件怎样注入载流子。",
+    "refs": [
+      "materials-cn-dot",
+      "materials-nobel-led"
+    ]
+  },
+  {
+    "from": "materials-graphene",
+    "to": "materials-lattice",
+    "type": "实例",
+    "why": "蜂窝状碳网络是二维周期排列的例子。分析它时应区分重复图案和选出的等价格点。",
+    "refs": [
+      "materials-nobel-graphene",
+      "materials-cam-lattice"
+    ]
+  },
+  {
+    "from": "materials-graphene",
+    "to": "materials-dot",
+    "type": "对照",
+    "why": "单层石墨烯可在面内延展，量子点在三个方向均受尺寸限制，低维材料的几何条件由此不同。",
+    "refs": [
+      "materials-nobel-graphene",
+      "materials-cn-dot"
+    ]
+  },
+  {
+    "from": "chem-mo",
+    "to": "materials-gap",
+    "type": "推广",
+    "why": "把少数原子轨道组合得到分子轨道的图像扩展到大量原子，可以理解能级如何密集排列成带。",
+    "refs": [
+      "chem-read-mo",
+      "materials-cam-bands"
+    ]
+  },
+  {
+    "from": "chem-redox",
+    "to": "materials-lithium",
+    "type": "应用",
+    "why": "在电极发生的氧化与还原过程分处两端，电子沿外电路流动，锂离子在内部迁移。",
+    "refs": [
+      "materials-nobel-lithium",
+      "chem-read-nernst",
+      "chem-cn-redox"
+    ]
+  },
+  {
+    "from": "chem-absorbance",
+    "to": "materials-led",
+    "type": "对照",
+    "why": "吸收光谱测量入射光中有多少未透过，发光器件研究如何把电子激发的能量以光子形式释放。两者测量量不同。",
+    "refs": [
+      "chem-text-uv",
+      "materials-nobel-led"
+    ]
+  },
+  {
+    "from": "bio-dna",
+    "to": "bio-gene",
+    "type": "结构基础",
+    "why": "基因的遗传信息由 DNA 链上的碱基序列承载。",
+    "refs": [
+      "bio-nhgri-dna",
+      "bio-nhgri-gene"
+    ]
+  },
+  {
+    "from": "bio-gene",
+    "to": "bio-rna",
+    "type": "解释",
+    "why": "转录可以产生供翻译使用的信使 RNA，也可产生本身有功能的 RNA。",
+    "refs": [
+      "bio-nhgri-gene",
+      "bio-nhgri-rna"
+    ]
+  },
+  {
+    "from": "bio-rna",
+    "to": "bio-translation",
+    "type": "前提",
+    "why": "信使 RNA 提供解读顺序，其他 RNA 参与氨基酸的递送和核糖体的工作。",
+    "refs": [
+      "bio-nhgri-rna",
+      "bio-nhgri-translation"
+    ]
+  },
+  {
+    "from": "bio-translation",
+    "to": "bio-protein",
+    "type": "前提",
+    "why": "翻译产生具有特定序列的多肽链，折叠问题从这条链的序列出发。",
+    "refs": [
+      "bio-nhgri-translation",
+      "bio-nhgri-protein"
+    ]
+  },
+  {
+    "from": "bio-protein",
+    "to": "bio-enzyme",
+    "type": "实例",
+    "why": "许多蛋白质的功能是催化反应，酶也可以由其他类型的分子承担。",
+    "refs": [
+      "bio-nhgri-enzyme",
+      "bio-nhgri-protein"
+    ]
+  },
+  {
+    "from": "bio-rna",
+    "to": "bio-enzyme",
+    "type": "实例",
+    "why": "部分 RNA 能催化化学反应，因此 RNA 的功能超出了传递遗传信息。",
+    "refs": [
+      "bio-nhgri-enzyme",
+      "bio-nhgri-rna"
+    ]
+  },
+  {
+    "from": "bio-dna",
+    "to": "bio-allele",
+    "type": "解释",
+    "why": "在同一基因组位置比较 DNA 的碱基序列，就可以辨认不同版本。",
+    "refs": [
+      "bio-nhgri-dna",
+      "bio-nhgri-allele"
+    ]
+  },
+  {
+    "from": "bio-allele",
+    "to": "bio-drift",
+    "type": "前提",
+    "why": "描述遗传漂变时，需先确定跟踪哪个位点的哪些序列版本，再比较其频率。",
+    "refs": [
+      "bio-nhgri-allele",
+      "bio-frontiers-drift"
+    ]
+  },
+  {
+    "from": "bio-selection",
+    "to": "bio-drift",
+    "type": "对照",
+    "why": "自然选择强调可遗传差异与繁殖成功之间的系统联系，漂变强调抽样偶然性。两种机制可以并存。",
+    "refs": [
+      "bio-frym-selection",
+      "bio-frontiers-drift"
+    ]
+  },
+  {
+    "from": "bio-membrane",
+    "to": "bio-synapse",
+    "type": "应用",
+    "why": "囊泡与突触前膜形成融合孔，展示了细胞膜的局部形态变化如何参与物质释放。",
+    "refs": [
+      "bio-nhgri-membrane",
+      "bio-cn-synapse"
+    ]
+  },
+  {
+    "from": "bio-microbiome",
+    "to": "bio-selection",
+    "type": "研究问题",
+    "why": "研究宿主与共生微生物时，可分别考虑微生物、宿主及二者组合的选择效应。把组合视作选择单位是一种研究视角。",
+    "refs": [
+      "bio-nhgri-microbiome",
+      "bio-frym-selection"
+    ]
+  },
+  {
+    "from": "chem-hbond",
+    "to": "bio-dna",
+    "type": "实例",
+    "why": "DNA 的互补碱基通过氢键配对。糖磷酸骨架与跨链配对在双螺旋中承担不同的结构角色。",
+    "refs": [
+      "bio-nhgri-pair",
+      "bio-nhgri-dna",
+      "chem-gold-hbond"
+    ]
+  },
+  {
+    "from": "chem-catalysis",
+    "to": "bio-enzyme",
+    "type": "实例",
+    "why": "生物体内的酶以可重复使用的催化剂身份加快特定反应。",
+    "refs": [
+      "bio-nhgri-enzyme",
+      "chem-gold-catalyst"
+    ]
+  },
+  {
+    "from": "bio-fixation",
+    "to": "chem-redox",
+    "type": "应用",
+    "why": "光合碳同化把二氧化碳中的碳还原到糖类的氧化水平。用氧化数记账，可看出这个转变需要还原能力。",
+    "refs": [
+      "bio-cn-carbon",
+      "chem-gold-oxidation",
+      "chem-cn-redox",
+      "bio-nasa-carbon"
+    ]
+  },
+  {
+    "from": "bio-protein",
+    "to": "bio-membrane",
+    "type": "应用",
+    "why": "细胞膜上有些蛋白质伸向膜外，参与细胞间的相互作用。脂质双层与这些蛋白质承担不同任务。",
+    "refs": [
+      "bio-nhgri-membrane",
+      "bio-nhgri-protein"
+    ]
+  },
+  {
+    "from": "chem-covalent",
+    "to": "chem-complex",
+    "type": "实例",
+    "why": "在常用的路易斯模型中，配体提供电子对与中心金属形成配位共价键，成键后电子对由双方共享。",
+    "refs": [
+      "chem-read-molecule",
+      "chem-read-coord",
+      "chem-text-coord",
+      "chem-gold-covalent"
+    ]
+  },
+  {
+    "from": "law-property",
+    "to": "law-obligation",
+    "type": "对照",
+    "why": "中国民法典分别以直接支配特定物和向特定义务人请求行为界定这两类权利。",
+    "refs": [
+      "law-civ"
+    ]
+  },
+  {
+    "from": "law-agreement",
+    "to": "law-obligation",
+    "type": "解释",
+    "why": "合同能产生债权。分析合同时，先确定给付义务由谁承担，才能讨论向谁主张履行。",
+    "refs": [
+      "law-civ"
+    ]
+  },
+  {
+    "from": "law-criminal",
+    "to": "law-positivism",
+    "type": "对照",
+    "why": "前者是中国刑法限制定罪的规范，后者讨论法律效力如何识别。二者都涉及法律依据，但处在不同论证层次。",
+    "refs": [
+      "law-cri",
+      "law-jp"
+    ]
+  },
+  {
+    "from": "law-review",
+    "to": "law-process",
+    "type": "对照",
+    "why": "一项规定中国行政诉讼的审查对象，另一项约束美国各州剥夺特定权益的行为，均涉及公权力界限，程序不可互换。",
+    "refs": [
+      "law-adm",
+      "law-due"
+    ]
+  },
+  {
+    "from": "law-commonlaw",
+    "to": "law-stare",
+    "type": "解释",
+    "why": "先例的约束与参照作用，使较早裁判中的规则有机会延续到后来案件。",
+    "refs": [
+      "law-common",
+      "law-precedent"
+    ]
+  },
+  {
+    "from": "law-positivism",
+    "to": "law-commonlaw",
+    "type": "方法联系",
+    "why": "若法官普遍承认先例具有法源地位，这种制度实践可成为考察法律效力来源的材料。",
+    "refs": [
+      "law-jp",
+      "law-common"
+    ]
+  },
+  {
+    "from": "law-customs",
+    "to": "law-treaties",
+    "type": "对照",
+    "why": "协约的特定承诺与一般实践获接受为法是两条不同的规范识别路径，可能涉及同一事项。",
+    "refs": [
+      "law-intl",
+      "law-custom",
+      "law-treaty"
+    ]
+  },
+  {
+    "from": "law-customs",
+    "to": "law-stare",
+    "type": "对照",
+    "why": "国际法院规约第59条将裁判拘束力限于当事国和本案，不能将美国的纵向先例模式直接移植到这里。",
+    "refs": [
+      "law-intl",
+      "law-precedent"
+    ]
+  },
+  {
+    "from": "law-equal",
+    "to": "law-process",
+    "type": "对照",
+    "why": "两项限制在第十四修正案中相邻，前者强调平等保护，后者关注剥夺生命、自由、财产的法律条件。",
+    "refs": [
+      "law-due"
+    ]
+  },
+  {
+    "from": "econ-output",
+    "to": "econ-prices",
+    "type": "应用",
+    "why": "中国国民核算可使用CPI及分类指数剔除相关现价指标中的价格因素，但整体GDP覆盖的范围更广。",
+    "refs": [
+      "econ-cpi",
+      "econ-gdp"
+    ]
+  },
+  {
+    "from": "econ-gini",
+    "to": "econ-output",
+    "type": "对照",
+    "why": "同样的生产总量可对应不同的家庭收入分布，考察总量增长和分配集中度需要不同的数据。",
+    "refs": [
+      "econ-gini",
+      "econ-gdp"
+    ]
+  },
+  {
+    "from": "econ-hdi",
+    "to": "econ-gini",
+    "type": "对照",
+    "why": "HDI综合不同生活维度，基尼系数概括收入分布。两者无法从对方的一个数值反推出来。",
+    "refs": [
+      "econ-hdi",
+      "econ-gini"
+    ]
+  },
+  {
+    "from": "econ-accounts",
+    "to": "econ-prices",
+    "type": "对照",
+    "why": "心理账户讨论个体怎样按用途分配资金，CPI权重汇总消费结构。统计权重本身无法证明个体采用哪种心理分类。",
+    "refs": [
+      "econ-thaler",
+      "econ-cpi"
+    ]
+  },
+  {
+    "from": "econ-commons",
+    "to": "econ-externality",
+    "type": "应用",
+    "why": "共享渔场中一方多捕会影响其他使用者。协商捕捞规则是将这种外部影响纳入集体决策的一种思路。",
+    "refs": [
+      "econ-ostrom",
+      "econ-ext2"
+    ]
+  },
+  {
+    "from": "econ-commons",
+    "to": "law-property",
+    "type": "对照",
+    "why": "民法典界定特定物上的权利，共有资源研究则追问使用者如何约束彼此。管理实践不能直接推出某种法定物权。",
+    "refs": [
+      "econ-ostrom",
+      "law-civ"
+    ]
+  },
+  {
+    "from": "econ-run",
+    "to": "econ-depression",
+    "type": "解释",
+    "why": "挤兑有助于解释存款集中流失及银行倒闭的连锁效应，历史材料还显示了汇兑压力这一额外因素。",
+    "refs": [
+      "econ-panic",
+      "econ-bank"
+    ]
+  },
+  {
+    "from": "econ-policy",
+    "to": "econ-prices",
+    "type": "方法联系",
+    "why": "政策分析需要度量价格变化。CPI观察居民消费这一范围，不代表所有央行都把该序列作为政策目标。",
+    "refs": [
+      "econ-mon2",
+      "econ-cpi"
+    ]
+  },
+  {
+    "from": "econ-equilibrium",
+    "to": "econ-externality",
+    "type": "对照",
+    "why": "交易双方供需相等时仍可能损害第三方，因此市场出清不足以说明污染损害得到了补偿。",
+    "refs": [
+      "econ-supply",
+      "econ-ext2"
+    ]
+  },
+  {
+    "from": "econ-advantage",
+    "to": "econ-equilibrium",
+    "type": "方法联系",
+    "why": "比较优势分析生产者之间的相对取舍，供需图描述市场成交条件。只知道哪方机会成本低，仍不足以确定成交价。",
+    "refs": [
+      "econ-trade2",
+      "econ-supply"
+    ]
+  },
+  {
+    "from": "econ-run",
+    "to": "law-agreement",
+    "type": "类比",
+    "why": "挤兑模型从许多储户同时要求兑付出发，合同相对性则界定个别约定约束谁。这里对照个体请求与集体后果，不据此判断存款合同效力。",
+    "refs": [
+      "econ-bank",
+      "law-civ"
+    ]
+  },
+  {
+    "from": "law-equal",
+    "to": "history-brown",
+    "type": "应用",
+    "why": "布朗案用第十四修正案的平等保护条款审查公立学校中的强制种族隔离。",
+    "refs": [
+      "history-hist1",
+      "law-due"
+    ]
+  },
+  {
+    "from": "history-brown",
+    "to": "law-stare",
+    "type": "对照",
+    "why": "布朗案在公立教育领域拒绝沿用“隔离但平等”的理由，说明先例原则与改变先例可以并存。",
+    "refs": [
+      "history-hist1",
+      "law-precedent"
+    ]
+  },
+  {
+    "from": "history-brown",
+    "to": "history-rightsact",
+    "type": "对照",
+    "why": "前者经宪法裁判处理公立教育，后者通过联邦立法介入教育及其他领域，制度途径不同。",
+    "refs": [
+      "history-hist1",
+      "history-hist2"
+    ]
+  },
+  {
+    "from": "history-rightsact",
+    "to": "law-commonlaw",
+    "type": "对照",
+    "why": "民权法是国会制定法，适合与法院在个案中发展普通法规则的方式比较。",
+    "refs": [
+      "history-hist2",
+      "law-common",
+      "law-statute"
+    ]
+  },
+  {
+    "from": "history-consent",
+    "to": "history-abolition",
+    "type": "对照",
+    "why": "1776年的平等宣示与1865年才获批准的废奴修正案之间存在时间落差，提示区分政治理念与法律制度。",
+    "refs": [
+      "history-hist3",
+      "history-hist11"
+    ]
+  },
+  {
+    "from": "history-abolition",
+    "to": "law-equal",
+    "type": "历史联系",
+    "why": "重建时期先通过第十三修正案废奴，后以第十四修正案规定公民资格与平等保护，法律功能不同。",
+    "refs": [
+      "history-hist11",
+      "law-hist12"
+    ]
+  },
+  {
+    "from": "history-franchise",
+    "to": "history-suffrage",
+    "type": "对照",
+    "why": "英国1832年改革与美国1920年修正案对性别准入采取不同规定。比较时还须区分国家与时代。",
+    "refs": [
+      "history-hist7",
+      "history-hist9"
+    ]
+  },
+  {
+    "from": "history-suffrage",
+    "to": "history-udhr",
+    "type": "对照",
+    "why": "前者禁止一项具体的性别限制，后者第21条提出普遍、平等的投票和自由表达意志的原则。",
+    "refs": [
+      "history-hist9",
+      "history-hist13"
+    ]
+  },
+  {
+    "from": "history-consent",
+    "to": "history-udhr",
+    "type": "对照",
+    "why": "两份文件都追问政治权力的正当来源，1948年宣言还把人民意志与具体的选举要求相连。",
+    "refs": [
+      "history-hist3",
+      "history-hist13"
+    ]
+  },
+  {
+    "from": "history-udhr",
+    "to": "law-treaties",
+    "type": "对照",
+    "why": "联合国将宣言及其启发的后续人权条约分列，研究条约承诺须另外识别缔约方。",
+    "refs": [
+      "history-hist13",
+      "law-treaty"
+    ]
+  },
+  {
+    "from": "history-print",
+    "to": "history-silk",
+    "type": "方法联系",
+    "why": "两者都需要从不同地区的实物与文献重建联系。丝路存在不能单独证明某项活字技术沿特定路线传入欧洲。",
+    "refs": [
+      "history-hist4",
+      "history-hist10",
+      "history-hist5"
+    ]
+  },
+  {
+    "from": "history-print",
+    "to": "history-heritage",
+    "type": "对照",
+    "why": "一件印本可以作为技术史证据，而印刷技艺的活态传承还要观察社区是否持续实践和传授。",
+    "refs": [
+      "history-hist10",
+      "history-hist6"
+    ]
+  },
+  {
+    "from": "history-heritage",
+    "to": "history-fieldwork",
+    "type": "方法联系",
+    "why": "若研究社区如何理解和传授一项技艺，可通过参与活动和访谈追踪实践者赋予它的意义。",
+    "refs": [
+      "history-hist6",
+      "history-field"
+    ]
+  },
+  {
+    "from": "history-fieldwork",
+    "to": "history-sampling",
+    "type": "对照",
+    "why": "参与观察适合追问某项实践在场景中的意义，概率抽样适合估计它在总体中的分布。",
+    "refs": [
+      "history-field",
+      "history-sampling"
+    ]
+  },
+  {
+    "from": "history-census",
+    "to": "history-sampling",
+    "type": "对照",
+    "why": "普查以覆盖既定范围的全部对象为目标，抽样则借助一部分单位估计总体。二者都可能遇到非抽样误差。",
+    "refs": [
+      "history-histcn",
+      "history-sampling",
+      "history-error"
+    ]
+  },
+  {
+    "from": "history-sampling",
+    "to": "econ-prices",
+    "type": "应用",
+    "why": "居民消费价格调查选取市县与调查网点，样本选择影响一篮子价格对市场的代表性。",
+    "refs": [
+      "history-sampling",
+      "econ-cpi"
+    ]
+  },
+  {
+    "from": "history-sampling",
+    "to": "econ-gini",
+    "type": "方法联系",
+    "why": "若依据住户样本计算收入集中度，需要关心抽样覆盖范围。漏掉收入极端群体可能改变洛伦茨曲线。",
+    "refs": [
+      "history-sampling",
+      "history-error",
+      "econ-gini"
+    ]
+  },
+  {
+    "from": "history-silk",
+    "to": "econ-advantage",
+    "type": "对照",
+    "why": "比较优势模型解释分工收益的一种来源，丝路史则还要追踪交通中介与文化流动。商道遗迹本身不能测出机会成本。",
+    "refs": [
+      "history-hist14",
+      "history-hist5",
+      "econ-trade2"
+    ]
+  },
+  {
+    "from": "history-fieldwork",
+    "to": "history-galileo",
+    "type": "类比",
+    "why": "两者都可把连续观察整理为可复查的记录，但参与社会活动时还要反思研究者和被观察者的互动。",
+    "refs": [
+      "history-field",
+      "history-science2"
+    ]
+  },
+  {
+    "from": "history-heritage",
+    "to": "law-treaties",
+    "type": "实例",
+    "why": "2003年公约以条约文本界定保护对象和缔约国的相关职责，展示国际协议如何承载文化治理目标。",
+    "refs": [
+      "history-hist6",
+      "law-treaty"
+    ]
+  },
+  {
+    "from": "math-graph",
+    "to": "math-euler",
+    "type": "前提",
+    "why": "图的边记录每次必须经过的连接，顶点的度数记录进出能否配对。",
+    "refs": [
+      "math-src-graph",
+      "math-src-euler"
+    ]
+  },
+  {
+    "from": "math-ftc",
+    "to": "math-ode",
+    "type": "应用",
+    "why": "对 y′ = f(t) 积分，初值加上对 f 的累积就给出解。一般含未知函数的方程还需进一步处理。",
+    "refs": [
+      "math-src-ftc",
+      "math-src-ode"
+    ]
+  },
+  {
+    "from": "math-uniform",
+    "to": "math-fourier",
+    "type": "方法联系",
+    "why": "把有限谐波和看成函数列。若其一致收敛，连续的部分和只能趋向连续极限，因此不能在整段上一致逼近有跳跃的波形。",
+    "refs": [
+      "math-src-uniform",
+      "math-src-fourier"
+    ]
+  },
+  {
+    "from": "math-group",
+    "to": "math-eigen",
+    "type": "对照",
+    "why": "可逆方阵在乘法下成群，因为积仍可逆且逆矩阵存在。若矩阵有零特征值，就将非零向量送到零，无法属于这个群。",
+    "refs": [
+      "math-src-group",
+      "math-src-eigen"
+    ]
+  },
+  {
+    "from": "math-group",
+    "to": "math-geodesic",
+    "type": "应用",
+    "why": "球心固定的空间旋转按复合成群。它们把过球心的平面映到同类平面，因而将球面的大圆测地线映到大圆测地线。",
+    "refs": [
+      "math-src-group",
+      "math-src-geodesic"
+    ]
+  },
+  {
+    "from": "math-dem",
+    "to": "math-bayes",
+    "type": "方法联系",
+    "why": "当证据是“两个事件都没有发生”时，德摩根律把它改写为并集的补。贝叶斯公式的分母于是可用 1 减去并集概率。",
+    "refs": [
+      "math-src-dem",
+      "math-src-bayes"
+    ]
+  },
+  {
+    "from": "math-bayes",
+    "to": "math-entropy",
+    "type": "方法联系",
+    "why": "贝叶斯公式给出更新后的分布，可以再计算其熵。若先验很偏而某次观测让两种假设等可能，这次观测后的熵反而更高。",
+    "refs": [
+      "math-src-bayes",
+      "math-src-info"
+    ]
+  },
+  {
+    "from": "math-fit",
+    "to": "math-grad",
+    "type": "应用",
+    "why": "对残差平方和求梯度，令其为零就得到正规方程。几何上这要求残差垂直于设计矩阵每一列。",
+    "refs": [
+      "math-src-calc",
+      "math-src-project"
+    ]
+  },
+  {
+    "from": "physics-newton",
+    "to": "physics-osc",
+    "type": "推导",
+    "why": "对恒定质量物体代入线性回复力 F = −kx，牛顿第二定律直接给出简谐运动方程。",
+    "refs": [
+      "physics-src-n",
+      "physics-src-shm3"
+    ]
+  },
+  {
+    "from": "math-ode",
+    "to": "physics-osc",
+    "type": "应用",
+    "why": "位移是时间的未知函数，回复力决定其二阶导数。初始位移和速度共同选出具体振动。",
+    "refs": [
+      "math-src-ode",
+      "physics-src-shm3"
+    ]
+  },
+  {
+    "from": "physics-osc",
+    "to": "physics-standing",
+    "type": "解释",
+    "why": "固定弦处于单一驻波模式时，每个非波节点都按同一频率简谐振动，振幅则由位置决定。",
+    "refs": [
+      "physics-src-shm3",
+      "physics-src-normal"
+    ]
+  },
+  {
+    "from": "math-fourier",
+    "to": "physics-standing",
+    "type": "应用",
+    "why": "两端固定可以选取正弦空间模式，初始弦形按这些谐波展开，系数给出各模式的初始位移贡献。",
+    "refs": [
+      "math-src-fourier",
+      "physics-src-normal"
+    ]
+  },
+  {
+    "from": "math-eigen",
+    "to": "physics-osc",
+    "type": "应用",
+    "why": "多自由度线性小振动中，寻找按同一频率运动的形状会导向特征值问题。单个弹簧振子给出最简单的一维情形。",
+    "refs": [
+      "math-src-eigen",
+      "physics-src-shm3"
+    ]
+  },
+  {
+    "from": "physics-ind",
+    "to": "physics-maxwell",
+    "type": "组成",
+    "why": "固定闭合回路的感应定律给出了方程组中电场环流与磁通变化的联系。",
+    "refs": [
+      "physics-src-ind2",
+      "physics-src-mx2"
+    ]
+  },
+  {
+    "from": "math-ftc",
+    "to": "physics-ind",
+    "type": "应用",
+    "why": "对固定匝数线圈的感应电动势作时间积分，得到负的磁链变化量。",
+    "refs": [
+      "math-src-ftc",
+      "physics-src-ind2"
+    ]
+  },
+  {
+    "from": "physics-boltz",
+    "to": "physics-entropy",
+    "type": "解释",
+    "why": "气体自由膨胀后可及微观态数增多，计数得到的熵变与沿可逆路径计算的宏观熵变相符。",
+    "refs": [
+      "physics-src-stat",
+      "physics-src-open"
+    ]
+  },
+  {
+    "from": "math-entropy",
+    "to": "physics-boltz",
+    "type": "形式联系",
+    "why": "若 Ω 个微观态等可能，香农熵为 log₂ Ω。换成自然对数再乘玻尔兹曼常数就得到该模型的物理熵。一般消息分布没有这种热力学指认。",
+    "refs": [
+      "math-src-info",
+      "physics-src-stat",
+      "math-src-entropy"
+    ]
+  },
+  {
+    "from": "physics-time",
+    "to": "physics-grav",
+    "type": "对照",
+    "why": "光钟比对可以分别测到相对运动与所在高度引起的走时差。前者可在平直时空处理，后者涉及引力。",
+    "refs": [
+      "physics-src-time",
+      "physics-src-td",
+      "physics-src-grav"
+    ]
+  },
+  {
+    "from": "physics-grav",
+    "to": "physics-standard",
+    "type": "理论边界",
+    "why": "广义相对论解释引力，标准模型处理另外三类基本相互作用。两者的适用范围不同，统一描述仍是研究问题。",
+    "refs": [
+      "physics-src-grav",
+      "physics-src-standard"
+    ]
+  },
+  {
+    "from": "physics-photo",
+    "to": "physics-dual",
+    "type": "证据",
+    "why": "光电子最大动能的频率阈值支持光按能量量子交换的解释，干涉实验则显示其波动特征。",
+    "refs": [
+      "physics-src-ph",
+      "physics-src-dual"
+    ]
+  },
+  {
+    "from": "physics-standard",
+    "to": "physics-photo",
+    "type": "概念联系",
+    "why": "标准模型中的光子也是光电效应中传递能量的光量子。光电实验并不单独验证整个标准模型。",
+    "refs": [
+      "physics-src-standard",
+      "physics-src-ph"
+    ]
+  },
+  {
+    "from": "physics-cmb",
+    "to": "physics-star",
+    "type": "时间联系",
+    "why": "背景光子脱离频繁散射后，宇宙还经历了没有恒星照明的时期。后来气体在引力下聚集，核心聚变才开启恒星时代。",
+    "refs": [
+      "physics-src-cmb",
+      "physics-src-star"
+    ]
+  },
+  {
+    "from": "physics-maxwell",
+    "to": "physics-super",
+    "type": "对照",
+    "why": "场方程约束电磁场，超导体排斥磁通还依赖特定材料状态。只列出真空方程不足以说明这一现象。",
+    "refs": [
+      "physics-src-mx2",
+      "physics-src-super"
+    ]
+  },
+  {
+    "from": "physics-ind",
+    "to": "engineering-gen",
+    "type": "应用",
+    "why": "转动线圈改变通过线圈的磁通，法拉第定律给出理想交流发电机的电动势波形。",
+    "refs": [
+      "physics-src-ind2",
+      "engineering-src-generator"
+    ]
+  },
+  {
+    "from": "physics-ind",
+    "to": "engineering-trans",
+    "type": "应用",
+    "why": "同一铁芯的磁通变化在两个绕组中感应电压，分别乘以匝数后便可求出理想电压比。",
+    "refs": [
+      "physics-src-ind2",
+      "engineering-src-xf"
+    ]
+  },
+  {
+    "from": "engineering-gen",
+    "to": "engineering-trans",
+    "type": "工程联系",
+    "why": "发电机先提供交流电，输电端再利用变压器升压，分开了产生电能和改变传输电压两个任务。",
+    "refs": [
+      "engineering-src-generator",
+      "engineering-src-xf"
+    ]
+  },
+  {
+    "from": "engineering-doping",
+    "to": "engineering-pn",
+    "type": "前提",
+    "why": "掺杂控制两侧的多数载流子类型，形成结后，两边浓度差驱动最初的扩散。",
+    "refs": [
+      "engineering-src-band",
+      "engineering-src-pn"
+    ]
+  },
+  {
+    "from": "engineering-doping",
+    "to": "engineering-solar",
+    "type": "工程联系",
+    "why": "半导体材料中的电子和空穴参与光电流。掺杂可控制平衡载流子浓度，光吸收则可以额外产生载流子。",
+    "refs": [
+      "engineering-src-solar",
+      "engineering-src-band"
+    ]
+  },
+  {
+    "from": "physics-photo",
+    "to": "engineering-solar",
+    "type": "对照",
+    "why": "两者都涉及光子向材料转移能量。外光电效应关注电子逸出表面，光伏器件关注材料内部产生和收集的电荷。",
+    "refs": [
+      "physics-src-ph",
+      "engineering-src-solar"
+    ]
+  },
+  {
+    "from": "math-graph",
+    "to": "engineering-bfs",
+    "type": "应用",
+    "why": "图中的邻接关系定义每一步可走到的顶点，逐层扩展得到从起点出发的边数距离。",
+    "refs": [
+      "math-src-graph",
+      "engineering-src-sort"
+    ]
+  },
+  {
+    "from": "math-euler",
+    "to": "engineering-bfs",
+    "type": "对照",
+    "why": "欧拉回路要求所有边恰好走一次，广度优先搜索关心首次到达顶点的距离。搜索树通常不包含原图的全部边。",
+    "refs": [
+      "math-src-euler",
+      "engineering-src-sort"
+    ]
+  },
+  {
+    "from": "math-ftc",
+    "to": "engineering-pid",
+    "type": "应用",
+    "why": "连续误差的积分对时间求导即回到当前误差。控制器据此把累计偏差与瞬时偏差分开处理。",
+    "refs": [
+      "math-src-ftc",
+      "engineering-src-pid2"
+    ]
+  },
+  {
+    "from": "physics-osc",
+    "to": "engineering-pid",
+    "type": "类比",
+    "why": "比例控制输出与偏差成比例，这一点像弹簧回复力。被控对象未必服从理想弹簧动力学。",
+    "refs": [
+      "physics-src-shm3",
+      "engineering-src-pid2"
+    ]
+  },
+  {
+    "from": "engineering-adc",
+    "to": "engineering-pid",
+    "type": "应用",
+    "why": "若传感器输出是模拟电压，反馈软件可以使用转换后的读数。相邻量化码的间隔会限制它能分辨的误差。",
+    "refs": [
+      "engineering-src-emb2",
+      "engineering-src-digital",
+      "engineering-src-pid3"
+    ]
+  },
+  {
+    "from": "engineering-pwm",
+    "to": "engineering-adc",
+    "type": "对照",
+    "why": "定时器把脉冲宽度离散成计数，模数转换器把幅值离散成码值。两者量化的物理量不同。",
+    "refs": [
+      "engineering-src-emb",
+      "engineering-src-digital"
+    ]
+  },
+  {
+    "from": "engineering-sample",
+    "to": "engineering-adc",
+    "type": "前提",
+    "why": "转换器要分别选择采样率和位数。前者制约混叠，后者制约量化精度，两种误差需要分别评估。",
+    "refs": [
+      "engineering-src-sample",
+      "engineering-src-adc"
+    ]
+  },
+  {
+    "from": "engineering-sample",
+    "to": "engineering-dft",
+    "type": "方法联系",
+    "why": "两个信号混叠为完全相同的样本后，取离散傅里叶变换也会得到相同的频谱，无法仅靠变换恢复原始频率。",
+    "refs": [
+      "engineering-src-sample",
+      "engineering-src-fft"
+    ]
+  },
+  {
+    "from": "math-fourier",
+    "to": "engineering-dft",
+    "type": "方法联系",
+    "why": "两者都利用正交谐波提取频率分量。周期连续函数的系数通过积分求出，有限序列的系数通过有限和求出。",
+    "refs": [
+      "math-src-fourier",
+      "engineering-src-fft"
+    ]
+  },
+  {
+    "from": "math-grad",
+    "to": "engineering-gd",
+    "type": "应用",
+    "why": "一阶近似下沿负梯度方向可以减小目标值，有限步长能否下降还取决于目标的弯曲程度。",
+    "refs": [
+      "math-src-calc",
+      "engineering-src-grad"
+    ]
+  },
+  {
+    "from": "math-eigen",
+    "to": "engineering-gd",
+    "type": "解释",
+    "why": "对正定二次损失，在海森矩阵的特征基中每个误差分量按 1 − ηλ 缩放，特征值跨度会影响统一步长的效率。",
+    "refs": [
+      "engineering-src-grad",
+      "math-src-eigen"
+    ]
+  },
+  {
+    "from": "math-fit",
+    "to": "engineering-gd",
+    "type": "方法联系",
+    "why": "平方残差可以直接用线性代数求极小值，也可反复沿负梯度更新。两种做法针对同一个目标函数。",
+    "refs": [
+      "math-src-project",
+      "engineering-src-grad"
+    ]
+  },
+  {
+    "from": "math-entropy",
+    "to": "engineering-soft",
+    "type": "方法联系",
+    "why": "交叉熵用目标分布加权预测分布的负对数。两分布一致时，它退化为目标分布的熵，须保持相同对数底。",
+    "refs": [
+      "math-src-info",
+      "engineering-src-softmax"
+    ]
+  },
+  {
+    "from": "engineering-soft",
+    "to": "engineering-mlp",
+    "type": "推广",
+    "why": "在分类的线性得分层前增加非线性隐藏层，便可用学习得到的特征取代原始输入，再以 Softmax 输出类别概率。",
+    "refs": [
+      "engineering-src-softmax",
+      "engineering-src-nn"
+    ]
+  },
+  {
+    "from": "engineering-mlp",
+    "to": "engineering-gd",
+    "type": "应用",
+    "why": "训练网络时可对连接权重和偏置计算损失梯度，再按学习率更新参数。网络的非线性使优化可能面对非凸曲面。",
+    "refs": [
+      "engineering-src-nn",
+      "engineering-src-grad"
+    ]
+  },
+  {
+    "from": "math-group",
+    "to": "math-graph",
+    "type": "应用",
+    "why": "在正方形边框构成的四点环图上，保持邻接关系的顶点置换可复合、可逆，恒等置换也在其中。这给出图的一个对称群。",
+    "refs": [
+      "math-src-group",
+      "math-src-graph"
+    ]
+  },
+  {
+    "from": "physics-maxwell",
+    "to": "physics-dual",
+    "type": "理论边界",
+    "why": "麦克斯韦方程能解释光作为电磁波的传播，光电效应中的单次能量交换还需要光子的量子描述。",
+    "refs": [
+      "physics-src-mx2",
+      "physics-src-dual",
+      "physics-src-ph"
+    ]
+  },
+  {
+    "from": "physics-star",
+    "to": "engineering-solar",
+    "type": "能量联系",
+    "why": "太阳是主序星，核心聚变维持其辐射输出。到达地面的这部分辐射能可以由光伏电池转为电能。",
+    "refs": [
+      "physics-src-star",
+      "engineering-src-solar"
+    ]
+  },
+  {
+    "from": "physics-maxwell",
+    "to": "physics-cmb",
+    "type": "概念联系",
+    "why": "微波属于电磁波。电磁理论描述它的传播，为什么今天观测到遍布天空的微波背景还需要宇宙热演化和膨胀史。",
+    "refs": [
+      "physics-src-mx2",
+      "physics-src-cmb"
+    ]
+  },
+  {
+    "from": "physics-standing",
+    "to": "physics-dual",
+    "type": "对照",
+    "why": "弦上相向波叠加可形成波节，单电子干涉也会显出暗纹。弦的位移是机械量，电子实验统计的是各位置的探测事件。",
+    "refs": [
+      "physics-src-normal",
+      "physics-src-dual"
+    ]
+  },
+  {
+    "from": "earth-carbon",
+    "to": "earth-acid",
+    "type": "解释",
+    "why": "大气中的碳进入海洋后还会改变酸碱平衡；跟踪碳的去向可继续追问它以何种化学形态存在。",
+    "refs": [
+      "earth-src-carbon",
+      "earth-src-acid"
+    ]
+  },
+  {
+    "from": "earth-carbon",
+    "to": "earth-green",
+    "type": "解释",
+    "why": "碳库之间的净交换影响大气二氧化碳含量，红外吸收机制解释这种含量变化为何与温度有关。",
+    "refs": [
+      "earth-src-carbon",
+      "earth-src-climate"
+    ]
+  },
+  {
+    "from": "earth-green",
+    "to": "earth-warming",
+    "type": "解释",
+    "why": "温室效应提供可能的增温机制，归因还须检验实际排放与其他候选驱动。",
+    "refs": [
+      "earth-src-climate",
+      "earth-src-clim"
+    ]
+  },
+  {
+    "from": "earth-orb",
+    "to": "earth-warming",
+    "type": "对照",
+    "why": "轨道周期有助于理解冰期，但其时间尺度和近期变化方向不支持用它解释当代快速变暖。",
+    "refs": [
+      "earth-src-orb",
+      "earth-src-clim"
+    ]
+  },
+  {
+    "from": "earth-ice",
+    "to": "earth-warming",
+    "type": "方法联系",
+    "why": "区分驱动和反馈后，海冰消融可以解释增温如何被放大，不单独确定驱动来源。",
+    "refs": [
+      "earth-src-ice",
+      "earth-src-clim"
+    ]
+  },
+  {
+    "from": "earth-ice",
+    "to": "earth-belt",
+    "type": "解释",
+    "why": "海水结冰时盐分留在周围水中，水的密度变化有助于理解高纬下沉。",
+    "refs": [
+      "earth-src-ice",
+      "earth-src-belt"
+    ]
+  },
+  {
+    "from": "earth-ice",
+    "to": "earth-sea",
+    "type": "对照",
+    "why": "海冰面积关系到反照率；海平面质量收支则尤其关注从陆地进入海洋的冰。",
+    "refs": [
+      "earth-src-ice",
+      "earth-src-sealevel"
+    ]
+  },
+  {
+    "from": "earth-sea",
+    "to": "earth-warming",
+    "type": "证据",
+    "why": "全球平均海平面的变化提供海洋吸热和陆冰损失的观测线索，归因需结合更多记录。",
+    "refs": [
+      "earth-src-sealevel",
+      "earth-src-clim"
+    ]
+  },
+  {
+    "from": "earth-spreading",
+    "to": "earth-plate",
+    "type": "证据",
+    "why": "洋底条带与年龄梯度支持新洋壳从洋脊两侧移开的预测。",
+    "refs": [
+      "earth-src-geo",
+      "earth-src-plate"
+    ]
+  },
+  {
+    "from": "earth-plate",
+    "to": "earth-quake",
+    "type": "解释",
+    "why": "板块相对运动使边界断层积累变形，解释许多地震带的位置；板内也会有地震。",
+    "refs": [
+      "earth-src-plate",
+      "earth-src-quake"
+    ]
+  },
+  {
+    "from": "earth-remote",
+    "to": "earth-heat",
+    "type": "应用",
+    "why": "比较热红外影像上建成区与周边的地表温度，可以研究地表热岛。",
+    "refs": [
+      "earth-src-remote",
+      "earth-src-island"
+    ]
+  },
+  {
+    "from": "earth-map",
+    "to": "earth-remote",
+    "type": "方法联系",
+    "why": "在平面图上比较遥感识别出的地物面积时，投影的面积变形会影响读图。",
+    "refs": [
+      "earth-map-reading",
+      "earth-read-rem2",
+      "earth-src-map",
+      "earth-src-remote"
+    ]
+  },
+  {
+    "from": "earth-urban",
+    "to": "earth-heat",
+    "type": "对照",
+    "why": "普查的城乡分界服务于人口计数，热岛研究还要检查下垫面和测温位置是否可比。",
+    "refs": [
+      "earth-src-city",
+      "earth-src-island"
+    ]
+  },
+  {
+    "from": "earth-water",
+    "to": "earth-heat",
+    "type": "解释",
+    "why": "植被蒸腾与水分蒸发带走热量，硬化地面减少了这种散热途径。",
+    "refs": [
+      "earth-src-water2",
+      "earth-src-island"
+    ]
+  },
+  {
+    "from": "earth-up",
+    "to": "earth-belt",
+    "type": "对照",
+    "why": "两者都涉及海水的垂向运动，风致表层水离开和高密度水下沉的起因不同。",
+    "refs": [
+      "earth-src-wind",
+      "earth-src-belt"
+    ]
+  },
+  {
+    "from": "earth-enso",
+    "to": "earth-up",
+    "type": "解释",
+    "why": "赤道信风变化会调整表层暖水的堆积和东部冷水补位条件。",
+    "refs": [
+      "earth-src-enso",
+      "earth-src-wind",
+      "earth-src-hkw"
+    ]
+  },
+  {
+    "from": "earth-enso",
+    "to": "earth-warming",
+    "type": "对照",
+    "why": "太平洋冷暖位相可使气温在年际间起伏，长期增温的归因要跨越许多次这样的起伏。",
+    "refs": [
+      "earth-src-enso",
+      "earth-src-clim"
+    ]
+  },
+  {
+    "from": "earth-air",
+    "to": "earth-green",
+    "type": "对照",
+    "why": "黑碳颗粒与二氧化碳气体都可能影响气候，监测对象与辐射机制各不相同。",
+    "refs": [
+      "earth-src-env",
+      "earth-src-climate"
+    ]
+  },
+  {
+    "from": "phil-condition",
+    "to": "phil-knowledge",
+    "type": "应用",
+    "why": "三条件分析的强主张是合取后已充分，盖梯尔式反例正针对这一步。",
+    "refs": [
+      "phil-src-necessary-sufficient",
+      "phil-src-knowledge-analysis"
+    ]
+  },
+  {
+    "from": "phil-logic",
+    "to": "phil-condition",
+    "type": "解释",
+    "why": "若结论是前提的语义后承，所有前提同时为真就是结论为真的充分条件。",
+    "refs": [
+      "phil-src-logical-consequence",
+      "phil-src-necessary-sufficient"
+    ]
+  },
+  {
+    "from": "phil-logic",
+    "to": "phil-induction",
+    "type": "对照",
+    "why": "有效演绎排除前提真而结论假的情形，归纳预期通常保留这种风险。",
+    "refs": [
+      "phil-src-logical-consequence",
+      "phil-src-induction-problem"
+    ]
+  },
+  {
+    "from": "phil-induction",
+    "to": "phil-test",
+    "type": "方法联系",
+    "why": "有限观察难以保证全称命题为真，波普尔转而强调寻找与预测冲突的观测。",
+    "refs": [
+      "phil-src-induction-problem",
+      "phil-src-popper"
+    ]
+  },
+  {
+    "from": "phil-under",
+    "to": "phil-test",
+    "type": "限定",
+    "why": "反常观测与整套预测条件冲突时，逻辑本身未必指定应放弃其中哪条假设。",
+    "refs": [
+      "phil-src-scientific-underdetermination",
+      "phil-src-popper"
+    ]
+  },
+  {
+    "from": "phil-under",
+    "to": "phil-realism",
+    "type": "挑战",
+    "why": "若经验上难分高下的理论对不可观察实体作出相异承诺，选择相信哪一个便需要额外理由。",
+    "refs": [
+      "phil-src-scientific-underdetermination",
+      "phil-src-scientific-realism"
+    ]
+  },
+  {
+    "from": "phil-kuhn",
+    "to": "phil-test",
+    "type": "对照",
+    "why": "科学划界的规范问题与研究共同体怎样应对反常的历史问题并不重合。",
+    "refs": [
+      "phil-src-thomas-kuhn",
+      "phil-src-popper"
+    ]
+  },
+  {
+    "from": "phil-cause",
+    "to": "phil-condition",
+    "type": "对照",
+    "why": "把原因看成结果的必要条件在备用原因存在时会遇到困难，条件分析有助于定位困难。",
+    "refs": [
+      "phil-src-causation-counterfactual",
+      "phil-src-necessary-sufficient"
+    ]
+  },
+  {
+    "from": "phil-dual",
+    "to": "phil-function",
+    "type": "对照",
+    "why": "前者追问心与物属于哪些基本范畴，后者追问心理状态如何被辨识；两种分类并非简单互斥。",
+    "refs": [
+      "phil-src-dualism",
+      "phil-src-functionalism"
+    ]
+  },
+  {
+    "from": "phil-function",
+    "to": "phil-cause",
+    "type": "方法联系",
+    "why": "说明心理状态的角色时，可追问输入若改变，输出和其他状态会如何改变。",
+    "refs": [
+      "phil-src-functionalism",
+      "phil-src-causation-counterfactual"
+    ]
+  },
+  {
+    "from": "phil-compat",
+    "to": "phil-will",
+    "type": "回应",
+    "why": "相容论回答自由行动是否一定要求打破决定性的因果链。",
+    "refs": [
+      "phil-src-compatibilism",
+      "phil-src-freewill"
+    ]
+  },
+  {
+    "from": "phil-exist",
+    "to": "phil-will",
+    "type": "对照",
+    "why": "处境中的选择责任与形而上学中的另行选择能力相关，但前者不能直接解决决定论之争。",
+    "refs": [
+      "phil-src-existentialism",
+      "phil-src-freewill"
+    ]
+  },
+  {
+    "from": "phil-conseq",
+    "to": "phil-duty",
+    "type": "对照",
+    "why": "可以用同一个违约案例检验两套理由，结果改善是否总能压过对承诺对象的约束？",
+    "refs": [
+      "phil-src-consequentialism",
+      "phil-src-ethics-deontological"
+    ]
+  },
+  {
+    "from": "phil-virtue",
+    "to": "phil-duty",
+    "type": "对照",
+    "why": "从主体品格和从应守义务入手，可以对同一善行提出不同的追问。",
+    "refs": [
+      "phil-src-ethics-virtue",
+      "phil-src-ethics-deontological"
+    ]
+  },
+  {
+    "from": "phil-sprout",
+    "to": "phil-virtue",
+    "type": "对照",
+    "why": "两者都允许考察动机与品格养成，先秦的四端框架有自己的心性论背景。",
+    "refs": [
+      "phil-src-menc",
+      "phil-src-ethics-virtue"
+    ]
+  },
+  {
+    "from": "phil-veil",
+    "to": "phil-conseq",
+    "type": "对照",
+    "why": "前者设计公平选择原则的处境，后者说明按什么评价结果；程序设定和评价标准需要分别论证。",
+    "refs": [
+      "phil-src-original-position",
+      "phil-src-consequentialism"
+    ]
+  },
+  {
+    "from": "phil-veil",
+    "to": "phil-duty",
+    "type": "方法联系",
+    "why": "社会原则如何被公正选出与这些原则赋予人们何种义务是相连的两个问题。",
+    "refs": [
+      "phil-src-original-position",
+      "phil-src-ethics-deontological"
+    ]
+  },
+  {
+    "from": "phil-meaning",
+    "to": "phil-herm",
+    "type": "对照",
+    "why": "确定词句内容为理解文本提供线索，整体语境又可能改变对局部表达的读法。",
+    "refs": [
+      "phil-src-meaning",
+      "phil-src-hermeneutics"
+    ]
+  },
+  {
+    "from": "phil-fiction",
+    "to": "phil-herm",
+    "type": "应用",
+    "why": "判断一句叙述在作品中是否可信，需要把局部断言与作品其他线索反复核对。",
+    "refs": [
+      "phil-src-fiction",
+      "phil-src-hermeneutics"
+    ]
+  },
+  {
+    "from": "phil-taste",
+    "to": "phil-herm",
+    "type": "方法联系",
+    "why": "要说明自己为何赞赏某种写法，通常先要说明如何理解它在全篇中的作用。",
+    "refs": [
+      "phil-src-aesthetic-judgment",
+      "phil-src-hermeneutics"
+    ]
+  },
+  {
+    "from": "phil-peng",
+    "to": "phil-herm",
+    "type": "应用",
+    "why": "只读大鹏高飞和联系全篇所写的凭借条件，可能产生不同的自由观解读。",
+    "refs": [
+      "phil-src-chp",
+      "phil-src-hermeneutics"
+    ]
+  },
+  {
+    "from": "lit-focus",
+    "to": "lit-diary",
+    "type": "应用",
+    "why": "分别追踪小序整理者和日记作者能知道的事，可以看见叙述权限的交接。",
+    "refs": [
+      "lit-src-foc",
+      "lit-src-diary"
+    ]
+  },
+  {
+    "from": "lit-unrel",
+    "to": "lit-diary",
+    "type": "争议",
+    "why": "小序给出的疾病框架与日记对社会的审视彼此牵制，哪一个声音更值得信任需要论证。",
+    "refs": [
+      "lit-src-lu",
+      "lit-src-diary"
+    ]
+  },
+  {
+    "from": "lit-unrel",
+    "to": "lit-kong",
+    "type": "应用",
+    "why": "小伙计对笑声的感受未必穷尽读者对孔乙己遭遇的判断，评价上的距离可以成为细读入口。",
+    "refs": [
+      "lit-src-lu",
+      "lit-src-kong"
+    ]
+  },
+  {
+    "from": "lit-home",
+    "to": "lit-kong",
+    "type": "对照",
+    "why": "两篇都由见证人回顾，比较称呼与笑声，可以看见叙述者怎样参与他所描述的身份区分。",
+    "refs": [
+      "lit-src-hf",
+      "lit-src-kong"
+    ]
+  },
+  {
+    "from": "lit-aq",
+    "to": "lit-diary",
+    "type": "对照",
+    "why": "一篇先处理传记署名，一篇先说明日记来历，都让读者先面对材料由谁整理的问题。",
+    "refs": [
+      "lit-src-aq",
+      "lit-src-diary"
+    ]
+  },
+  {
+    "from": "lit-focus",
+    "to": "lit-kafka",
+    "type": "应用",
+    "why": "第三人称叙述紧贴格里高尔对列车的焦虑，适合分开标记发言者与感知者。",
+    "refs": [
+      "lit-src-foc",
+      "lit-src-kafka"
+    ]
+  },
+  {
+    "from": "lit-focus",
+    "to": "lit-unrel",
+    "type": "对照",
+    "why": "能接触哪些信息与如何评价这些信息是两个问题，视角受限本身不能证明判断失当。",
+    "refs": [
+      "lit-src-foc",
+      "lit-src-lu"
+    ]
+  },
+  {
+    "from": "lit-irony",
+    "to": "lit-pride",
+    "type": "应用",
+    "why": "用接下来的婚事对话回看开头的普遍断言，能找到怀疑字面判断的依据。",
+    "refs": [
+      "lit-src-irony",
+      "lit-src-pride2"
+    ]
+  },
+  {
+    "from": "lit-aq",
+    "to": "lit-irony",
+    "type": "应用",
+    "why": "立传者郑重列举的体例与无法查实的姓名形成反差，可以由此检验戏仿的读法。",
+    "refs": [
+      "lit-src-aq",
+      "lit-src-irony"
+    ]
+  },
+  {
+    "from": "lit-met",
+    "to": "lit-call",
+    "type": "应用",
+    "why": "封闭空间把唤醒的代价和打破困局的困难放进一个可推演的场景。",
+    "refs": [
+      "lit-src-met",
+      "lit-src-call"
+    ]
+  },
+  {
+    "from": "lit-call",
+    "to": "lit-diary",
+    "type": "对照",
+    "why": "对照自序中的唤醒和日记中的呼告，可以问说话者期待谁能听见，不必把人物声音直接等同于作者。",
+    "refs": [
+      "lit-src-call",
+      "lit-src-diary"
+    ]
+  },
+  {
+    "from": "lit-sonnet",
+    "to": "lit-rome",
+    "type": "应用",
+    "why": "序诗的末两行转向现场观众，提供同时标记形式分界和论旨转折的样本。",
+    "refs": [
+      "lit-src-so",
+      "lit-src-rome"
+    ]
+  },
+  {
+    "from": "lit-romantic",
+    "to": "lit-words",
+    "type": "例证",
+    "why": "从湖边风景转向记忆中的愉悦，体现浪漫派诗歌对内在经验的关注。",
+    "refs": [
+      "lit-read-rome2",
+      "lit-read-words2",
+      "lit-src-romantic",
+      "lit-src-words"
+    ]
+  },
+  {
+    "from": "lit-image",
+    "to": "lit-words",
+    "type": "应用",
+    "why": "花与波的动作让静态画面带上节奏，适合观察意象如何诉诸运动感。",
+    "refs": [
+      "lit-read-imag2",
+      "lit-read-words2",
+      "lit-src-imag",
+      "lit-src-words"
+    ]
+  },
+  {
+    "from": "lit-image",
+    "to": "lit-jing",
+    "type": "对照",
+    "why": "感官线索可以帮助分析景与情如何结合，境界说还包含评价作品高下的主张。",
+    "refs": [
+      "lit-src-imag",
+      "lit-src-jing"
+    ]
+  },
+  {
+    "from": "lit-met",
+    "to": "lit-image",
+    "type": "对照",
+    "why": "意象关注如何唤起感官经验，隐喻关注借何物理解何物；同一行诗可能兼有两种作用。",
+    "refs": [
+      "lit-src-call",
+      "lit-read-imag2",
+      "lit-src-met",
+      "lit-src-imag"
+    ]
+  },
+  {
+    "from": "lit-phoneme",
+    "to": "lit-sign",
+    "type": "方法联系",
+    "why": "辨认哪些声音差异能够区分词，有助于确定语言共同体究竟把哪些形式与意义相配。",
+    "refs": [
+      "lit-phoneme-reading",
+      "lit-sign-reading",
+      "lit-src-sound",
+      "lit-src-sauss"
+    ]
+  },
+  {
+    "from": "lit-sign",
+    "to": "lit-yan",
+    "type": "方法联系",
+    "why": "两种语言的形式与意义未必逐项对应，译者须考虑读者能否从所选表达中恢复概念。",
+    "refs": [
+      "lit-src-sauss",
+      "lit-src-translation"
+    ]
+  },
+  {
+    "from": "physics-entropy",
+    "to": "chem-gibbs",
+    "type": "应用",
+    "why": "吉布斯自由能把熵写进 −TS 项；在同一温度比较不同状态时，焓的变化和熵的变化都能影响方向。",
+    "refs": [
+      "physics-src-open",
+      "chem-read-energy"
+    ]
+  },
+  {
+    "from": "engineering-doping",
+    "to": "materials-hole",
+    "type": "解释",
+    "why": "受主掺杂可以增加空穴浓度。载流子模型解释掺杂为何会改变半导体的导电性质。",
+    "refs": [
+      "engineering-src-band",
+      "materials-cam-holes"
+    ]
+  },
+  {
+    "from": "engineering-solar",
+    "to": "materials-gap",
+    "type": "应用",
+    "why": "理想带间吸收需要足够的光子能量跨过带隙，材料的带隙因而限制了可利用的波段。",
+    "refs": [
+      "engineering-src-solar",
+      "materials-cam-bands"
+    ]
+  },
+  {
+    "from": "physics-dual",
+    "to": "materials-bragg",
+    "type": "应用",
+    "why": "晶面散射峰可用波的相长干涉解释；仅凭峰的位置不能同时证明光的粒子性。",
+    "refs": [
+      "physics-src-dual",
+      "materials-cam-bragg"
+    ]
+  },
+  {
+    "from": "materials-led",
+    "to": "engineering-pn",
+    "type": "应用",
+    "why": "发光器件中结区可注入电子和空穴，是否高效辐射复合还取决于材料。",
+    "refs": [
+      "materials-nobel-led",
+      "engineering-src-pn"
+    ]
+  },
+  {
+    "from": "math-group",
+    "to": "materials-lattice",
+    "type": "方法联系",
+    "why": "把晶格平移后与自身重合的位移可复合、可逆，给出群运算的几何例子。",
+    "refs": [
+      "math-src-group",
+      "materials-cam-lattice"
+    ]
+  },
+  {
+    "from": "chem-absorbance",
+    "to": "earth-green",
+    "type": "应用",
+    "why": "红外辐射在部分波段被吸收有助于解释温室效应。要得到地表温度还须处理大气发射与能量平衡。",
+    "refs": [
+      "chem-text-uv",
+      "earth-src-climate"
+    ]
+  },
+  {
+    "from": "chem-equilibrium",
+    "to": "earth-acid",
+    "type": "应用",
+    "why": "溶入更多二氧化碳会改变海水中碳酸体系的物种分布，是讨论平衡组成的一例。",
+    "refs": [
+      "chem-read-energy",
+      "earth-src-acid"
+    ]
+  },
+  {
+    "from": "bio-fixation",
+    "to": "earth-carbon",
+    "type": "解释",
+    "why": "固碳是碳从大气进入生物有机物的具体环节；总碳收支还要扣除呼吸和分解等返回通量。",
+    "refs": [
+      "bio-cn-carbon",
+      "earth-src-carbon"
+    ]
+  },
+  {
+    "from": "bio-fixation",
+    "to": "earth-up",
+    "type": "方法联系",
+    "why": "上升流给有光层带来营养盐，有助于理解有光仍不一定有高初级生产力。",
+    "refs": [
+      "bio-cn-carbon",
+      "earth-src-wind"
+    ]
+  },
+  {
+    "from": "earth-remote",
+    "to": "physics-maxwell",
+    "type": "方法联系",
+    "why": "遥感接收的可见光和红外辐射属于电磁波；传感器信号还需结合地物光谱才能解释。",
+    "refs": [
+      "earth-src-remote",
+      "physics-src-mx2"
+    ]
+  },
+  {
+    "from": "earth-map",
+    "to": "math-geodesic",
+    "type": "对照",
+    "why": "球面上的局部最短路径投到平面后未必是直线，墨卡托图上的直线通常代表等角航线。",
+    "refs": [
+      "earth-src-map",
+      "math-src-geodesic"
+    ]
+  },
+  {
+    "from": "earth-orb",
+    "to": "physics-grav",
+    "type": "方法联系",
+    "why": "轨道如何变化属于引力动力学；变化怎样影响纬度和季节日照则是气候研究中的下一个问题。",
+    "refs": [
+      "earth-src-orb",
+      "physics-src-grav"
+    ]
+  },
+  {
+    "from": "earth-plate",
+    "to": "phil-kuhn",
+    "type": "对照",
+    "why": "可试用范式概念整理海底测绘如何改变地学问题；这一对读没有声称库恩本人据此建立理论。",
+    "refs": [
+      "earth-src-plate",
+      "phil-src-thomas-kuhn"
+    ]
+  },
+  {
+    "from": "earth-spreading",
+    "to": "phil-test",
+    "type": "方法联系",
+    "why": "扩张模型让海底年龄的空间分布成为可检验的预期，可追问什么分布会让模型遇到困难。",
+    "refs": [
+      "earth-src-geo",
+      "phil-src-popper"
+    ]
+  },
+  {
+    "from": "earth-warming",
+    "to": "phil-cause",
+    "type": "方法联系",
+    "why": "比较包含和不包含特定驱动的情形体现反事实思路，实际气候归因还依赖物理模型和观测。",
+    "refs": [
+      "earth-src-clim",
+      "phil-src-causation-counterfactual"
+    ]
+  },
+  {
+    "from": "earth-urban",
+    "to": "history-census",
+    "type": "应用",
+    "why": "人口普查取得人数之后，仍需按地理单位和城乡口径分类才能计算城市人口占比。",
+    "refs": [
+      "earth-src-city",
+      "history-histcn"
+    ]
+  },
+  {
+    "from": "earth-urban",
+    "to": "econ-hdi",
+    "type": "对照",
+    "why": "一个指标依赖空间分类，一个指标综合多维发展成果；不能从城镇人口占比直接推出人类发展水平。",
+    "refs": [
+      "earth-src-city",
+      "econ-hdi"
+    ]
+  },
+  {
+    "from": "earth-air",
+    "to": "econ-externality",
+    "type": "应用",
+    "why": "当排放的代价由未参与交易的居民承担而未进入价格时，局部空气污染提供负外部性的例子。",
+    "refs": [
+      "earth-src-env",
+      "econ-ext2"
+    ]
+  },
+  {
+    "from": "earth-heat",
+    "to": "econ-externality",
+    "type": "应用",
+    "why": "一处绿地若让周边住户也受益，这部分未计价的降温收益可以作为正外部性分析。",
+    "refs": [
+      "earth-src-island",
+      "econ-ext2"
+    ]
+  },
+  {
+    "from": "math-bayes",
+    "to": "phil-induction",
+    "type": "对照",
+    "why": "贝叶斯公式给定先验和似然后说明如何更新信念；归纳问题还追问这些假设凭什么适用于未观察情形。",
+    "refs": [
+      "math-src-bayes",
+      "phil-src-induction-problem"
+    ]
+  },
+  {
+    "from": "math-dem",
+    "to": "phil-logic",
+    "type": "例证",
+    "why": "在经典逻辑中可用真值表逐行检验德摩根律的双向蕴涵，分别排除前提真而结论假的赋值。",
+    "refs": [
+      "math-src-dem",
+      "phil-src-logical-consequence"
+    ]
+  },
+  {
+    "from": "math-fit",
+    "to": "phil-under",
+    "type": "类比",
+    "why": "同一批观测可能被多种曲线拟合，直观呈现数据不足以唯一选模的困难；统计拟合相近不等于理论在一切经验上等价。",
+    "refs": [
+      "math-src-project",
+      "phil-src-scientific-underdetermination"
+    ]
+  },
+  {
+    "from": "history-galileo",
+    "to": "phil-realism",
+    "type": "方法联系",
+    "why": "从光点位置的记录到相信存在绕木星运动的天体，适合区分观测描述与解释承诺。",
+    "refs": [
+      "history-science2",
+      "phil-src-scientific-realism"
+    ]
+  },
+  {
+    "from": "history-galileo",
+    "to": "earth-remote",
+    "type": "对照",
+    "why": "望远镜记录与卫星地表观测都从远处的光获得信息，但两者的观测目标和反演方法不同。",
+    "refs": [
+      "history-science2",
+      "earth-src-remote"
+    ]
+  },
+  {
+    "from": "phil-veil",
+    "to": "law-positivism",
+    "type": "对照",
+    "why": "公平程序问应选择什么原则，法律实证主义首先问怎样判断一条规则已属于法律体系。",
+    "refs": [
+      "phil-src-original-position",
+      "law-jp"
+    ]
+  },
+  {
+    "from": "phil-veil",
+    "to": "econ-gini",
+    "type": "对照",
+    "why": "收入分布的数值描述无法单独判定制度是否公正；无知之幕提供了另一种规范性提问。",
+    "refs": [
+      "phil-src-original-position",
+      "econ-gini"
+    ]
+  },
+  {
+    "from": "phil-veil",
+    "to": "history-consent",
+    "type": "对照",
+    "why": "原初状态中的假想选择和独立宣言中的被治者同意分别承担公平论证与政治正当性论证。",
+    "refs": [
+      "phil-src-original-position",
+      "history-hist3"
+    ]
+  },
+  {
+    "from": "phil-will",
+    "to": "law-criminal",
+    "type": "对照",
+    "why": "哲学上的自由和责任与成文法中的归责条件是两个层次，不能只凭一种自由意志立场判定具体罪责。",
+    "refs": [
+      "phil-src-freewill",
+      "law-cri"
+    ]
+  },
+  {
+    "from": "phil-function",
+    "to": "bio-synapse",
+    "type": "对照",
+    "why": "突触传递描述一种生理实现过程，功能主义则追问什么角色足以界定一种心理状态。",
+    "refs": [
+      "phil-src-functionalism",
+      "bio-cn-synapse"
+    ]
+  },
+  {
+    "from": "phil-dual",
+    "to": "bio-synapse",
+    "type": "对照",
+    "why": "解释神经信号如何传递，还没有单凭这项说明解决主观体验和物理过程的关系。",
+    "refs": [
+      "phil-src-dualism",
+      "bio-cn-synapse"
+    ]
+  },
+  {
+    "from": "phil-herm",
+    "to": "history-fieldwork",
+    "type": "方法联系",
+    "why": "理解一项实践时，局部言行与较大文化语境互相校正；田野研究还需反省观察者的位置。",
+    "refs": [
+      "phil-src-hermeneutics",
+      "history-field"
+    ]
+  },
+  {
+    "from": "phil-taste",
+    "to": "lit-jing",
+    "type": "对照",
+    "why": "境界说把作品特征同高下评价连在一起，适合追问审美判断怎样向别人提供理由。",
+    "refs": [
+      "phil-src-aesthetic-judgment",
+      "lit-src-jing"
+    ]
+  },
+  {
+    "from": "phil-peng",
+    "to": "lit-met",
+    "type": "应用",
+    "why": "以水深能否负载大船来帮助理解风与鹏的关系，可以具体分析借一幅图景说明另一幅图景的限度。",
+    "refs": [
+      "phil-src-chp",
+      "lit-src-met"
+    ]
+  },
+  {
+    "from": "phil-herm",
+    "to": "lit-diary",
+    "type": "应用",
+    "why": "读完日记后再返回篇首重新评估所谓病愈，展示部分与整体如何互相修正。",
+    "refs": [
+      "phil-src-hermeneutics",
+      "lit-src-diary"
+    ]
+  },
+  {
+    "from": "phil-fiction",
+    "to": "lit-kafka",
+    "type": "应用",
+    "why": "格里高尔的变形在现实中难以成立，在这个故事里却是理解后续行动的前提。",
+    "refs": [
+      "phil-src-fiction",
+      "lit-src-kafka"
+    ]
+  },
+  {
+    "from": "phil-meaning",
+    "to": "lit-sign",
+    "type": "方法联系",
+    "why": "符号与所指缺少天然相似性，使得语言共同体怎样赋予表达式内容尤其值得追问。",
+    "refs": [
+      "phil-src-meaning",
+      "lit-src-sauss"
+    ]
+  },
+  {
+    "from": "phil-conseq",
+    "to": "lit-call",
+    "type": "应用",
+    "why": "可把铁屋对话重述为唤醒的痛苦与可能获救的收益如何权衡；这种读法不把作者归为后果主义者。",
+    "refs": [
+      "phil-src-consequentialism",
+      "lit-src-call"
+    ]
+  },
+  {
+    "from": "phil-exist",
+    "to": "lit-kafka",
+    "type": "对照",
+    "why": "把身体突变后的有限选择与处境中的自由并读，是阅读提问，不是流派或影响关系的判定。",
+    "refs": [
+      "phil-src-existentialism",
+      "lit-src-kafka"
+    ]
+  },
+  {
+    "from": "lit-yan",
+    "to": "history-silk",
+    "type": "对照",
+    "why": "翻译与跨地区流通都要求关注知识经过哪些中介；这里比较传播问题，不主张严复沿古代丝路译书。",
+    "refs": [
+      "lit-src-translation",
+      "history-hist5"
+    ]
+  },
+  {
+    "from": "lit-aq",
+    "to": "history-fieldwork",
+    "type": "对照",
+    "why": "小说中立传者的材料困境可与田野记录的身份确认问题并读，虚构文本不能充作实际调查记录。",
+    "refs": [
+      "lit-src-aq",
+      "history-field"
+    ]
+  },
+  {
+    "from": "lit-home",
+    "to": "history-fieldwork",
+    "type": "对照",
+    "why": "回乡者与闰土各自的身份影响交谈。可借此练习辨认叙述者位置，但回忆性小说不能替代田野资料。",
+    "refs": [
+      "lit-src-hf",
+      "history-field"
+    ]
+  },
+  {
+    "from": "lit-rome",
+    "to": "lit-irony",
+    "type": "方法联系",
+    "why": "观众开场即知结局，人物却未必知情。这样的戏剧信息差应与说话者字面和用意的距离分开。",
+    "refs": [
+      "lit-src-rome",
+      "lit-src-irony"
+    ]
+  },
+  {
+    "from": "lit-focus",
+    "to": "lit-home",
+    "type": "应用",
+    "why": "少年闰土通过成年返乡者的回忆出现，比较感知时刻与讲述时刻能揭示记忆的筛选作用。",
+    "refs": [
+      "lit-src-foc",
+      "lit-src-hf"
+    ]
+  },
+  {
+    "from": "phil-knowledge",
+    "to": "phil-under",
+    "type": "方法联系",
+    "why": "同一证据支持不同解释时，有理由相信与已经知道之间的区别尤其重要。",
+    "refs": [
+      "phil-src-knowledge-analysis",
+      "phil-src-scientific-underdetermination"
+    ]
+  },
+  {
+    "from": "phil-cause",
+    "to": "phil-will",
+    "type": "方法联系",
+    "why": "如果条件稍有变化，行动者会不会选择其他行动？这是一种反事实提问，它本身并不证明自由意志存在。",
+    "refs": [
+      "phil-src-causation-counterfactual",
+      "phil-src-freewill"
+    ]
+  },
+  {
+    "from": "phil-duty",
+    "to": "phil-will",
+    "type": "方法联系",
+    "why": "一项义务遭到违反，能否进一步责备行动者，还涉及他对行为有多少控制。",
+    "refs": [
+      "phil-src-ethics-deontological",
+      "phil-src-freewill"
+    ]
+  },
+  {
+    "from": "earth-water",
+    "to": "earth-sea",
+    "type": "解释",
+    "why": "陆冰融水进入海洋属于水在不同储库间的转移，热膨胀则无须额外水量。",
+    "refs": [
+      "earth-src-water2",
+      "earth-src-sealevel"
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "math",
+    "zh": "数学",
+    "en": "Mathematics"
+  },
+  {
+    "id": "physics",
+    "zh": "物理学",
+    "en": "Physics"
+  },
+  {
+    "id": "chem",
+    "zh": "化学",
+    "en": "Chemistry"
+  },
+  {
+    "id": "materials",
+    "zh": "材料科学",
+    "en": "Materials Science"
+  },
+  {
+    "id": "bio",
+    "zh": "生命科学",
+    "en": "Life Sciences"
+  },
+  {
+    "id": "earth",
+    "zh": "地理与地球科学",
+    "en": "Earth and Geography"
+  },
+  {
+    "id": "engineering",
+    "zh": "工程与技术",
+    "en": "Engineering"
+  },
+  {
+    "id": "law",
+    "zh": "法律",
+    "en": "Law"
+  },
+  {
+    "id": "econ",
+    "zh": "经济学",
+    "en": "Economics"
+  },
+  {
+    "id": "phil",
+    "zh": "哲学",
+    "en": "Philosophy"
+  },
+  {
+    "id": "lit",
+    "zh": "文学与人文",
+    "en": "Literature and Humanities"
+  },
+  {
+    "id": "history",
+    "zh": "历史与社会",
+    "en": "History and Society"
+  }
+]

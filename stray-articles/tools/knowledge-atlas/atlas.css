@@ -1,0 +1,518 @@
+#main {
+  padding-bottom: 60px;
+  line-height: 1.7;
+  font-size: 15px;
+}
+#main [hidden] {
+  display: none;
+}
+.mast,
+.mast > div,
+#modes,
+.bar,
+.mapnav,
+.legend,
+#filters,
+.chips,
+.eyebrow,
+.facts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mast {
+  padding: 22px 0 16px;
+  border-bottom: 1px solid var(--ink);
+  gap: 28px;
+}
+.mast h1,
+#main h2,
+#main h3 {
+  font-family: var(--serif);
+  margin: 0;
+}
+.mast h1 {
+  font-size: 1.42rem;
+  letter-spacing: 0.06em;
+}
+.mast small {
+  font: italic 17px Georgia;
+  color: var(--muted);
+}
+#main button,
+#main input,
+#main select {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+#main button,
+#main select {
+  cursor: pointer;
+}
+#main button {
+  background: none;
+  padding: 4px 0;
+  border: 0;
+  text-align: left;
+}
+#main button:hover,
+#main a:hover,
+#main button[aria-current="true"] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#main :is(input, select) {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface);
+  height: 38px;
+  padding: 0 10px;
+}
+#main :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+#modes {
+  gap: 22px;
+}
+#main #modes button[aria-current="true"] {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 9px;
+}
+#main .discover {
+  margin-left: auto;
+  color: var(--blue);
+}
+.bar {
+  margin: 16px 0;
+}
+#query {
+  flex: 1;
+}
+#message,
+.legend,
+.eyebrow,
+.facts,
+.muted,
+#main small {
+  color: var(--muted);
+}
+#message:empty {
+  display: none;
+}
+#message {
+  font-size: 14px;
+  padding: 0 0 14px;
+}
+#workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(335px, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.mapbox {
+  position: sticky;
+  top: calc(var(--header-clearance) + 10px);
+  min-width: 0;
+}
+.mapnav,
+.drawing,
+.legend {
+  background: var(--surface);
+}
+.mapnav {
+  font-size: 14px;
+  padding: 10px 14px 0;
+  border-top: 1px solid var(--line);
+  gap: 6px;
+}
+#main .mapnav button {
+  padding: 3px 8px;
+}
+#main .mapnav select {
+  height: 32px;
+}
+#minus {
+  margin-left: auto;
+  font-size: 18px !important;
+}
+.drawing {
+  height: clamp(340px, 48vh, 570px);
+  overflow: hidden;
+}
+#graph {
+  display: block;
+  height: 100%;
+  width: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+#graph:active {
+  cursor: grabbing;
+}
+#graph g[role] {
+  cursor: pointer;
+}
+.link {
+  fill: none;
+  stroke: var(--muted);
+  stroke-opacity: 0.55;
+  stroke-width: 1.35;
+}
+.link.cross {
+  stroke-dasharray: 5 4;
+}
+.link.hit {
+  stroke: transparent;
+  stroke-width: 20;
+}
+#graph text {
+  font-family: var(--sans);
+  text-anchor: middle;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+#graph .edge text {
+  font-size: 13px;
+  fill: var(--muted);
+}
+#graph .node text {
+  font-weight: 600;
+  font-size: 16px;
+}
+#graph .root text {
+  font: 700 20px var(--serif);
+}
+#graph .node circle {
+  fill: var(--tone);
+  stroke: var(--surface);
+  stroke-width: 3;
+}
+#graph .node .halo {
+  fill: var(--tone);
+  opacity: 0.13;
+  stroke: none;
+}
+#graph .hot .link:not(.hit),
+#graph .edge:hover .link:not(.hit) {
+  stroke: var(--blue);
+  stroke-width: 2.8;
+  stroke-opacity: 1;
+}
+#graph .hot text,
+#graph g:hover > text {
+  fill: var(--blue);
+}
+#graph .node:hover .halo,
+#graph .node.hot .halo {
+  opacity: 0.36;
+}
+#graph .dim {
+  opacity: 0.32;
+}
+#graph .far text {
+  font-size: 14px;
+  font-weight: 400;
+}
+.legend {
+  padding: 8px 16px 13px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  gap: 6px 14px;
+}
+.dot:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tone);
+  margin-right: 6px;
+}
+#inspection {
+  padding: 15px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+#inspection b {
+  color: var(--ink);
+}
+#inspection p {
+  margin: 4px 0;
+}
+#main a {
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+#main h2 {
+  font-size: 1.65rem;
+  line-height: 1.38;
+  margin: 8px 0 2px;
+}
+.en {
+  font:
+    italic 18px/1.4 Georgia,
+    serif;
+  color: var(--muted);
+}
+#entry {
+  min-width: 0;
+}
+#entry p {
+  line-height: 1.92;
+  margin: 14px 0;
+}
+#entry .formula {
+  font:
+    18px/1.6 Georgia,
+    var(--serif);
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+  overflow-wrap: anywhere;
+}
+#main h3 {
+  border-top: 1px solid var(--ink);
+  margin-top: 22px;
+  padding: 12px 0 3px;
+  font-size: 18px;
+}
+.facts,
+.eyebrow,
+.chips {
+  font-size: 13px;
+  gap: 4px 12px;
+}
+#main .eyebrow button {
+  padding: 0;
+}
+.source,
+.relation,
+.catalog {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.source a {
+  font: 600 16px/1.5 var(--sans);
+}
+.source p,
+#entry .source p,
+.relation p,
+#entry .relation p {
+  font-size: 14px;
+  margin: 4px 0;
+  line-height: 1.65;
+}
+.source summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+}
+.source summary:hover {
+  color: var(--blue);
+}
+.source .facts {
+  margin: 4px 0;
+}
+.warn {
+  color: #95441e;
+}
+[data-theme="dark"] .warn {
+  color: #f4ad80;
+}
+#main .chips button,
+#main .relation button {
+  color: var(--blue);
+  padding: 0;
+}
+.relation.selected {
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+}
+#filters select {
+  flex: 1;
+  max-width: 260px;
+}
+#results,
+#entries,
+#shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 30px;
+}
+#results {
+  max-height: 340px;
+  overflow: auto;
+  background: var(--surface);
+  padding: 6px 16px;
+  margin-bottom: 16px;
+}
+#main .match {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 3px;
+}
+.match small {
+  display: block;
+}
+#main .catalog button {
+  font: 600 18px var(--serif);
+  color: var(--blue);
+}
+#main .catalog p {
+  margin: 6px 0;
+}
+#main #more:not([hidden]) {
+  margin: 22px auto;
+  display: block;
+  padding: 6px 20px;
+  border: 1px solid var(--line);
+}
+#index .overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 24px;
+}
+#main .subject {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.subject b {
+  font: 600 18px var(--serif);
+}
+.subject span,
+.subject small {
+  display: block;
+  font-size: 14px;
+  margin-top: 6px;
+}
+#shelf .source {
+  padding: 18px 0;
+}
+@media (max-width: 1000px) {
+  #workspace {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .mapbox {
+    position: static;
+  }
+  .drawing {
+    height: 420px;
+  }
+  .mast {
+    gap: 12px 20px;
+  }
+  .mast > div {
+    width: 100%;
+  }
+  #filters select {
+    flex: auto;
+    width: 30%;
+  }
+}
+@media (max-width: 700px) {
+  #main {
+    font-size: 14px;
+  }
+  .mast {
+    padding-top: 14px;
+    gap: 8px;
+  }
+  .mast h1 {
+    font-size: 20px;
+  }
+  .mast small {
+    font-size: 14px;
+  }
+  #modes {
+    gap: 14px;
+  }
+  .bar {
+    gap: 6px;
+  }
+  #main .bar select {
+    max-width: 36%;
+  }
+  #main #query {
+    min-width: 45%;
+  }
+  #results,
+  #entries,
+  #shelf,
+  #index .overview {
+    grid-template-columns: 1fr;
+  }
+  .drawing {
+    height: 340px;
+  }
+  .mapnav {
+    padding: 8px 5px 0;
+    gap: 2px;
+  }
+  #main .mapnav button {
+    padding-inline: 5px;
+  }
+  .legend {
+    padding: 8px 10px;
+  }
+  #filters {
+    gap: 6px;
+  }
+  #filters select {
+    width: 45%;
+  }
+  #main h2 {
+    font-size: 23px;
+  }
+  #main .discover {
+    font-size: 13px;
+  }
+  #main .bar button {
+    font-size: 13px;
+  }
+  .mapbox {
+    position: static;
+  }
+  #entry {
+    padding-top: 4px;
+  }
+}
+
+#main button:disabled {
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: default;
+  text-decoration: none;
+}
+#inspection details[open] {
+  max-height: 220px;
+  overflow: auto;
+}
+#inspection summary {
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  #graph[data-size="local"] .node text {
+    font-size: 19px;
+  }
+  #graph[data-size="local"] .root text {
+    font-size: 21px;
+  }
+  #main #query {
+    font-size: 14px;
+  }
+  .drawing:has([data-size="wide"]) {
+    height: 375px;
+  }
+}

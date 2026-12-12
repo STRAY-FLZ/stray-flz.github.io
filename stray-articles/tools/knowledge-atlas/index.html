@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Knowledge Atlas · 世界知识图谱" />
+    <title>世界知识图谱 · Stray</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/icons/stray.svg" />
+    <script src="../../theme.js?v=2"></script>
+    <link rel="stylesheet" href="../../site.css?v=20261212b" />
+    <link rel="stylesheet" href="../../art.css" />
+    <link rel="stylesheet" href="../../tools.css?v=20261011-three-columns" />
+    <link rel="stylesheet" href="atlas.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <div class="tools-brand">
+          <a class="brand" href="../../index.html" aria-label="Stray，返回首页">Stray</a
+          ><span class="tools-brand__divider" aria-hidden="true"></span
+          ><span class="tools-brand__label">Tools</span>
+        </div>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="主导航">
+            <a href="../../index.html">首页</a>
+            <a href="../../inspiration/index.html">灵感</a>
+            <a href="../../thoughts/index.html">随想</a>
+            <a href="../../travel/index.html">旅途</a>
+            <a href="../../tools/index.html" aria-current="page">工具</a>
+            <a href="../../about/index.html">关于</a>
+          </nav>
+          <div class="theme-control"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell" id="main">
+      <header class="mast">
+        <div>
+          <h1>世界知识图谱</h1>
+          <small lang="en">Knowledge Atlas</small>
+        </div>
+        <nav id="modes" aria-label="探索方式">
+          <button data-mode="graph">关系图</button><button data-mode="atlas">学科索引</button
+          ><button data-mode="library">来源库</button>
+        </nav>
+        <button class="discover" id="discover">随机跨学科漫游 ↗</button>
+      </header>
+      <div class="bar">
+        <select id="field" aria-label="学科范围"></select>
+        <input
+          id="query"
+          type="search"
+          autocomplete="off"
+          aria-label="检索"
+          placeholder="检索中文、英文、别名或关键词"
+        />
+        <button id="clear">清除筛选</button>
+      </div>
+      <div id="message" role="status">正在读取本地知识库…</div>
+      <div id="results" hidden></div>
+      <div id="workspace" hidden>
+        <section class="mapbox" aria-label="知识关系图">
+          <div class="mapnav">
+            <button id="back">← 上一条</button>
+            <select id="depth" aria-label="关系深度">
+              <option value="1">一度关系</option>
+              <option value="2">二度关系</option>
+            </select>
+            <button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button
+            ><button id="home">居中</button>
+          </div>
+          <div class="drawing">
+            <svg
+              id="graph"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="邻接图，选择节点阅读，选择连线查询关系"
+            ></svg>
+          </div>
+          <div class="legend"></div>
+          <div id="inspection" aria-live="polite"></div>
+        </section>
+        <article id="entry"></article>
+      </div>
+      <section id="index" hidden></section>
+      <section id="library" hidden>
+        <div id="filters"></div>
+        <div id="shelf"></div>
+        <button id="more">继续显示</button>
+      </section>
+      <noscript>请启用 JavaScript，并从本地 HTTP 服务打开本页。</noscript>
+    </main>
+    <script type="module" src="atlas.mjs"></script>
+  </body>
+</html>
