@@ -43,8 +43,8 @@
     },
     {
       "path": "modules/analytics.mjs",
-      "bytes": 3854,
-      "sha256": "254f4b40c763237e15cfa857f923eb2c30da18e67d75e2dbc9f25dc27bdcb4da"
+      "bytes": 3874,
+      "sha256": "8913e7a0482e9309a61558c635728ef782b55539dbd22ef34e8438bb28497438"
     },
     {
       "path": "modules/assessment-view.mjs",

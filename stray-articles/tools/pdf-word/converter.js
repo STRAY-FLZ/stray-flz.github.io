@@ -1,4 +1,4 @@
-import { createLayoutDocument, layoutPreview } from './pdf-layout.js?v=20261001-layout';
+const loadLayout = () => import('./pdf-layout.js?v=20261001-layout');
 
 const $ = (selector) => document.querySelector(selector);
 const items = [];
@@ -60,13 +60,29 @@ async function openPdf(buffer) {
 }
 function bytesLabel(bytes) { return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`; }
 function outputName(file, extension) { return file.name.replace(/\.[^.]+$/, '') + '.' + extension; }
-function setStatus(item, message) { item.message = message; renderList(); }
+function updateStatus(item) {
+  const status = document.querySelector(`.file-row[data-id="${item.id}"] .file-status`);
+  if (status) status.textContent = statusLabel(item);
+}
+function setStatus(item, message) {
+  item.message = message;
+  updateStatus(item);
+}
 function itemName(item) { return item.displayName || item.file.name; }
-function clearPreviewImages() { for (const url of previewImageUrls.splice(0)) URL.revokeObjectURL(url); }
+function clearPreviewImages() {
+  for (const url of previewImageUrls.splice(0)) URL.revokeObjectURL(url);
+  for (const canvas of document.querySelectorAll('#preview-content canvas')) canvas.width = canvas.height = 0;
+}
 function layoutBusy(item) { return ['queued', 'processing'].includes(item.layoutState); }
 function syncPreviewTabs(item) {
   $('#original-tab').textContent = item.kind === 'pdf' ? '原 PDF' : '原文件';
   $('#layout-tab').hidden = !item.layoutResult;
+}
+
+function statusLabel(item) {
+  const target = item.kind === 'pdf' ? 'Word' : 'PDF';
+  const source = { pdf: 'PDF', image: '图片', word: 'Word' }[item.kind];
+  return `${bytesLabel(item.totalBytes ?? item.file.size)} · ${source} → ${target} · ${item.layoutMessage || item.message}`;
 }
 
 function renderList() {
@@ -87,9 +103,7 @@ function renderList() {
     name.className = 'file-name'; name.textContent = itemName(item);
     const status = document.createElement('div');
     status.className = `file-status ${layoutBusy(item) ? 'processing' : item.layoutState === 'error' ? 'error' : item.state}`;
-    const target = item.kind === 'pdf' ? 'Word' : 'PDF';
-    const source = item.kind === 'pdf' ? 'PDF' : item.kind === 'image' ? '图片' : 'Word';
-    status.textContent = `${bytesLabel(item.totalBytes ?? item.file.size)} · ${source} → ${target} · ${item.layoutMessage || item.message}`;
+    status.textContent = statusLabel(item);
     info.append(name, status);
     const actions = document.createElement('div');
     actions.className = 'file-actions';
@@ -171,12 +185,12 @@ async function processQueue() {
     let item;
     while ((item = items.find((entry) => entry.state === 'queued' || entry.layoutState === 'queued'))) {
       if (item.layoutState === 'queued' && item.state === 'ready') {
-        item.layoutState = 'processing';
+        item.layoutState = 'processing'; renderList();
         try {
-          await loadScript('docx.js');
+          const [{ createLayoutDocument }] = await Promise.all([loadLayout(), loadScript('docx.js')]);
           const layout = await createLayoutDocument(item.file, {
             openPdf, getPdfLibrary,
-            onProgress: (message) => { item.layoutMessage = message; renderList(); },
+            onProgress: (message) => { item.layoutMessage = message; updateStatus(item); },
           });
           item.layoutResult = layout.result; item.layout = layout;
           item.layoutOutputName = outputName(item.file, 'docx').replace(/\.docx$/, '-排版.docx');
@@ -191,7 +205,7 @@ async function processQueue() {
         }
         renderList(); continue;
       }
-      item.state = 'processing'; setStatus(item, '正在读取文件…');
+      item.state = 'processing'; item.message = '正在读取文件…'; renderList();
       try {
         if (item.kind === 'pdf') await pdfToWord(item);
         else if (item.kind === 'image') await imagesToPdf(item);
@@ -234,6 +248,12 @@ function pdfLines(content) {
     });
   });
 }
+async function encodedImage(canvas, type, quality) {
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, type, quality));
+  if (!blob) throw new Error('图片编码失败，请缩小图片后重试。');
+  return new Uint8Array(await blob.arrayBuffer());
+}
+
 async function renderPage(page, scale = 1.5) {
   const viewport = page.getViewport({ scale });
   const canvas = document.createElement('canvas');
@@ -243,9 +263,9 @@ async function renderPage(page, scale = 1.5) {
   return canvas;
 }
 async function pdfToWord(item) {
-  await loadScript('docx.js');
+  const [buffer] = await Promise.all([item.file.arrayBuffer(), loadScript('docx.js'), getPdfLibrary()]);
   const { Document, Packer, Paragraph, TextRun, ImageRun } = window.docx;
-  const pdf = await openPdf(await item.file.arrayBuffer());
+  const pdf = await openPdf(buffer);
   try {
     if (pdf.numPages > MAX_PDF_PAGES) throw new Error('初版支持最多 60 页 PDF，请拆分后重试。');
     const sections = [];
@@ -259,7 +279,7 @@ async function pdfToWord(item) {
       let children;
       if (!lines.length) {
         const canvas = await renderPage(page);
-        const data = new Uint8Array(await (await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))).arrayBuffer());
+        const data = await encodedImage(canvas, 'image/png');
         const ratio = Math.min((viewport.width - 56) * 96 / 72 / canvas.width, (viewport.height - 62) * 96 / 72 / canvas.height);
         children = [new Paragraph({ spacing: { before: 0, after: 0 }, children: [new ImageRun({ type: 'png', data, transformation: { width: canvas.width * ratio, height: canvas.height * ratio } })] })];
         canvas.width = canvas.height = 0;
@@ -390,7 +410,7 @@ async function imagesToPdf(item) {
         }).from(canvas, 'canvas').toPdf().get('pdf');
       } else {
         pdf.addPage('a4', 'portrait');
-        pdf.addImage(canvas.toDataURL('image/jpeg', .96), 'JPEG', 0, 0, 210, 297);
+        pdf.addImage(await encodedImage(canvas, 'image/jpeg', .96), 'JPEG', 0, 0, 210, 297);
       }
     } finally { canvas.width = 0; canvas.height = 0; }
     // Let the progress indicator repaint between pages.
@@ -431,6 +451,8 @@ async function displayPreview() {
   try {
     if (formatted) {
       if (!item.layoutResult) throw new Error('请先完成一键排版，再查看排版结果。');
+      const { layoutPreview } = await loadLayout();
+      if (generation !== previewGeneration) return;
       content.replaceChildren(layoutPreview(item.layout, (blob) => {
         const url = URL.createObjectURL(blob); previewImageUrls.push(url); return url;
       }));
@@ -440,6 +462,7 @@ async function displayPreview() {
       for (const [index, file] of item.images.entries()) {
         const figure = document.createElement('figure'); figure.className = 'image-preview';
         const image = document.createElement('img'); image.alt = `第 ${index + 1} 张：${file.name}`;
+        image.loading = 'lazy'; image.decoding = 'async';
         image.src = URL.createObjectURL(file); previewImageUrls.push(image.src);
         const caption = document.createElement('figcaption'); caption.textContent = `${index + 1}. ${file.name}`;
         figure.append(image, caption); fragment.append(figure);
@@ -453,8 +476,13 @@ async function displayPreview() {
       const pages = Math.min(pdf.numPages, 5);
       $('#preview-caption').textContent = `共 ${pdf.numPages} 页${pdf.numPages > 5 ? ' · 预览前 5 页' : ''}`;
       for (let number = 1; number <= pages; number++) {
-        const canvas = await renderPage(await pdf.getPage(number), 1.2);
+        const page = await pdf.getPage(number);
         if (generation !== previewGeneration) return;
+        const view = page.getViewport({ scale: 1 });
+        const scale = Math.min(1.2, Math.sqrt(3000000 / (view.width * view.height)));
+        const canvas = await renderPage(page, scale);
+        page.cleanup();
+        if (generation !== previewGeneration) { canvas.width = canvas.height = 0; return; }
         canvas.setAttribute('aria-label', `第 ${number} 页`); content.append(canvas);
       }
     } else {
@@ -520,9 +548,13 @@ $('#clear-button').addEventListener('click', () => { if (running) return; items.
 $('#close-preview').addEventListener('click', () => $('#preview-dialog').close());
 $('#preview-dialog').addEventListener('close', () => { previewGeneration++; previewItem = null; clearPreviewImages(); $('#preview-content').replaceChildren(); });
 $('#preview-dialog').addEventListener('click', (event) => { if (event.target === $('#preview-dialog')) { const rect = event.target.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close(); } });
-$('#original-tab').addEventListener('click', () => { previewVersion = 'original'; displayPreview(); });
-$('#result-tab').addEventListener('click', () => { previewVersion = 'result'; displayPreview(); });
-$('#layout-tab').addEventListener('click', () => { previewVersion = 'layout'; displayPreview(); });
+for (const version of ['original', 'result', 'layout']) {
+  $(`#${version}-tab`).addEventListener('click', () => {
+    if (previewVersion === version) return;
+    previewVersion = version;
+    displayPreview();
+  });
+}
 $('#sample-button').addEventListener('click', async () => {
   const button = $('#sample-button'); button.disabled = true;
   try {

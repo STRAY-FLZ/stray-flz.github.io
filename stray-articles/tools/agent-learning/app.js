@@ -9,7 +9,8 @@
   let store=AgentProgress.createStore(storage,curriculum);
   let activeView='route',activeStage=store.state.lastStage,filter='all',toastTimer;
   const container=$('view-container');
-  const source=id=>curriculum.sources.find(s=>s.id===id);
+  const sources=new Map(curriculum.sources.map(source=>[source.id,source]));
+  const source=id=>sources.get(id);
   function toast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>{$('toast').hidden=true;},4200);}
   function applyTheme(theme){
     document.documentElement.dataset.theme=theme;
@@ -120,8 +121,10 @@
   });
   container.addEventListener('input',e=>{
     if(!e.target.dataset.note)return;
-    const value=e.target.value,saved=store.setNote(e.target.dataset.note,value);
-    $('note-length').textContent=value.length+' / 10000';$('note-status').textContent=saved?'已自动保存':'保存失败，请导出备份';updateProgress();
+    const value=e.target.value,wasPersistent=store.persistent;
+    const saved=store.setNote(e.target.dataset.note,value);
+    $('note-length').textContent=value.length+' / 10000';$('note-status').textContent=saved?'已自动保存':'保存失败，请导出备份';
+    if(wasPersistent!==saved)updateProgress();
   });
   container.addEventListener('change',async e=>{
     if(e.target.dataset.task){
@@ -146,8 +149,15 @@
     store.reset();activeStage='s1';filter='all';render();toast('当前学习记录已重置。');
   });
   window.addEventListener('storage',e=>{
-    if(e.key==='stray-agent-theme'){manualTheme=e.newValue;applyTheme(e.newValue==='dark'?'dark':e.newValue==='light'?'light':media.matches?'dark':'light');}
-    if(e.key===AgentProgress.KEY||e.key===null){store=AgentProgress.createStore(storage,curriculum);render();toast('学习记录已与此浏览器的另一页面同步。');}
+    if(e.key==='stray-agent-theme'||e.key===null){manualTheme=e.newValue;applyTheme(e.newValue==='dark'?'dark':e.newValue==='light'?'light':media.matches?'dark':'light');}
+    if(e.key===AgentProgress.KEY||e.key===null){store=AgentProgress.createStore(storage,curriculum);
+      const note=document.activeElement;
+      if(note?.dataset?.note){
+        updateProgress();
+        toast('其他页面已更新进度，当前正在编辑的笔记仍保留在输入框中。');
+        return;
+      }
+      render();toast('学习记录已与此浏览器的另一页面同步。');}
   });
   routeFromHash(false);
   if(store.loadProblem)toast('发现旧记录格式异常，已保留原数据；可导出已有备份或重新开始。');

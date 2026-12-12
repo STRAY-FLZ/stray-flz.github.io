@@ -8,6 +8,7 @@ let busy = false;
 let online = false;
 let pollTimer;
 let pollActive = false;
+const cancelling = new Set();
 let healthTimer;
 let healthActive = false;
 let apiBase = "";
@@ -57,6 +58,7 @@ async function request(path, { method = "GET", body, timeout = 15000 } = {}) {
 function bytes(n) { if (!n) return ""; const unit = n >= 1024 ** 3 ? [1024 ** 3, "GB"] : [1024 ** 2, "MB"]; return `${(n / unit[0]).toFixed(1)} ${unit[1]}`; }
 function duration(n) { if (!n) return ""; return `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, "0")}`; }
 function controls() {
+  $("video-link").readOnly = busy;
   $("analyze-button").disabled = busy || !online;
   $("download-button").disabled = busy || !online || !analysis;
   $("reset-button").disabled = busy;
@@ -90,11 +92,14 @@ function renderJobs() {
     const top = node("div", "task-top"); const info = node("div");
     info.append(node("h3", "task-title", job.title || "视频下载"), node("p", "task-meta", [job.platform_label, MODES[job.mode], job.quality_label].filter(Boolean).join(" · ")));
     const cancel = node("button", "text-button", TERMINAL.has(job.state) ? "移除" : "取消"); cancel.type = "button";
+    cancel.disabled = cancelling.has(job);
     cancel.addEventListener("click", async () => {
       if (TERMINAL.has(job.state)) { session.jobs = session.jobs.filter((j) => j.id !== job.id); persist(); renderJobs(); return; }
+      cancelling.add(job);
       cancel.disabled = true;
-      try { const data = await request(`/v1/jobs/${job.id}`, { method: "DELETE" }); Object.assign(job, data); persist(); renderJobs(); }
-      catch (e) { feedback(e.message, "error"); cancel.disabled = false; }
+      try { const data = await request(`/v1/jobs/${job.id}`, { method: "DELETE" }); Object.assign(job, data, { connection_error: "" }); persist(); }
+      catch (e) { feedback(e.message, "error"); }
+      finally { cancelling.delete(job); renderJobs(); }
     });
     top.append(info, cancel); li.append(top);
     const message = job.connection_error || job.error || `${STAGES[job.state] || "正在处理"}${job.state === "downloading" && Number.isFinite(job.progress) ? ` · ${Math.floor(job.progress)}%` : ""}`;
@@ -116,19 +121,31 @@ function renderJobs() {
   if (!storageAvailable) $("retention-note").textContent = "本浏览器无法保存任务，关闭页面后需重新提交";
 }
 async function poll() {
-  if (pollActive || !apiBase || !online) return;
+  if (pollActive || !apiBase || !online || document.hidden || !navigator.onLine) return;
+  const jobs = session.jobs.filter(j => !TERMINAL.has(j.state) || j.state === "ready");
+  if (!jobs.length) return;
   pollActive = true;
-  const jobs = session.jobs.filter((j) => !["expired", "cancelled"].includes(j.state));
+  let changed = false;
   await Promise.allSettled(jobs.map(async (job) => {
-    try { const data = await request(`/v1/jobs/${job.id}`); if (session.jobs.includes(job)) Object.assign(job, data, { connection_error: "" }); }
-    catch (e) {
+    if (cancelling.has(job)) return;
+    const current = () => session.jobs.includes(job) && !cancelling.has(job) && job.state !== "cancelled";
+    const before = JSON.stringify(job);
+    try {
+      const data = await request(`/v1/jobs/${job.id}`);
+      if (!current()) return;
+      Object.assign(job, data, { connection_error: "" });
+    } catch (e) {
+      if (!current()) return;
       if (e.status === 404 || e.status === 410) Object.assign(job, { state: "expired", files: [], error: "结果已过期，请重新提取。", connection_error: "" });
       else job.connection_error = "暂时无法更新进度，恢复连接后会继续查看。";
     }
+    if (before !== JSON.stringify(job)) changed = true;
   }));
-  pollActive = false; persist(); renderJobs();
+  pollActive = false;
+  if (changed) { persist(); renderJobs(); }
+  if (document.hidden || !navigator.onLine) return;
   clearTimeout(pollTimer);
-  if (session.jobs.some((j) => !TERMINAL.has(j.state))) pollTimer = setTimeout(poll, document.hidden ? 12000 : 2500);
+  if (session.jobs.some((j) => !TERMINAL.has(j.state))) pollTimer = setTimeout(poll, 2500);
   else if (session.jobs.some((j) => j.state === "ready" || j.connection_error)) pollTimer = setTimeout(poll, 30000);
 }
 $("link-form").addEventListener("submit", async (event) => {
@@ -155,7 +172,7 @@ $("download-form").addEventListener("submit", async (event) => {
   finally { busy = false; controls(); }
 });
 async function checkService() {
-  if (healthActive) return;
+  if (healthActive || document.hidden || !navigator.onLine) return;
   clearTimeout(healthTimer);
   if (!apiBase) { $("service-state").textContent = "下载服务尚未启用"; feedback("页面已就绪，下载服务部署完成后开放使用。"); controls(); return; }
   const waiting = !online;
@@ -167,6 +184,7 @@ async function checkService() {
   healthActive = true;
   try {
     const health = await request("/v1/health", { timeout: 65000 });
+    if (!navigator.onLine) return;
     online = health.status === "ready";
     $("service-state").textContent = online ? "服务已连接" : "服务正在维护";
     $("service-state").dataset.ready = String(online);
@@ -177,14 +195,26 @@ async function checkService() {
       poll();
     }
   } catch (e) {
+    if (!navigator.onLine) return;
     online = false;
     $("service-state").textContent = "服务暂时无法连接";
     $("service-state").dataset.ready = "false";
     if (!busy) feedback(`${e.message}页面会自动重新连接。`, "error");
   } finally { healthActive = false; }
   controls();
-  healthTimer = setTimeout(checkService, online ? 120000 : 30000);
+  if (!document.hidden && navigator.onLine) healthTimer = setTimeout(checkService, online ? 120000 : 30000);
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { clearTimeout(pollTimer); checkService(); } });
-window.addEventListener("online", checkService);
-updateOptions(); renderJobs(); controls(); checkService();
+function syncConnection() {
+  clearTimeout(pollTimer);
+  clearTimeout(healthTimer);
+  if (!navigator.onLine) {
+    online = false;
+    $("service-state").textContent = "网络已断开，联网后自动重试";
+    $("service-state").dataset.ready = "false";
+    controls();
+  } else if (!document.hidden) checkService();
+}
+document.addEventListener("visibilitychange", syncConnection);
+window.addEventListener("online", syncConnection);
+window.addEventListener("offline", syncConnection);
+updateOptions(); renderJobs(); controls(); syncConnection();

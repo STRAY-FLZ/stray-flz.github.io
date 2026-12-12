@@ -8,7 +8,7 @@
   <title>首页 · Stray</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/stray.svg">
   <script src="theme.js?v=2"></script>
-  <link rel="stylesheet" href="site.css?v=20261212">
+  <link rel="stylesheet" href="site.css?v=20261212b">
   <link rel="stylesheet" href="art.css">
   <script src="disclosures.js" defer></script>
 </head>
@@ -38,7 +38,10 @@
       <div class="hero-actions"><a class="button" href="inspiration/index.html">灵感</a></div>
     </div>
     <div class="visual-plate visual-plate--hero">
-      <img class="hero-portrait" src="assets/art/avatar.png" alt="Stray 的插画头像" width="1254" height="1254" decoding="async" fetchpriority="high">
+      <picture>
+        <source type="image/webp" srcset="assets/art/avatar.webp">
+        <img class="hero-portrait" src="assets/art/avatar.png" alt="Stray 的插画头像" width="1254" height="1254" decoding="async" fetchpriority="high">
+      </picture>
     </div>
   </section>
   <section class="shell education-section" id="education" aria-labelledby="education-title">

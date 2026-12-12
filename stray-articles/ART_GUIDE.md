@@ -4,9 +4,9 @@
 
 ## 首页头像
 
-首页目前使用 `assets/art/avatar.png`，完整展示头像，不做圆形裁切。边缘的柔和过渡由 `site.css` 中的 `.hero-portrait` 样式实现，原图没有被重绘或修改。
+首页和关于页分别使用 `assets/art/avatar.webp` 与 `assets/art/about-avatar.webp`。浏览器也可以读取同名 PNG 备用图。两种格式均保留原始像素，边缘过渡由 `site.css` 的 `.hero-portrait` 控制。
 
-以后换头像，可以替换这个同名文件；如果新图不是正方形，也请同步修改首页 `index.html` 中图片的 `width`、`height`，以及 `.hero-portrait` 的 `aspect-ratio`，保持新图原本的比例。
+换头像时请同时更新 WebP 和 PNG。如果只有 PNG，请从对应的 `index.html` 或 `about/index.html` 里移除头像的 `<source>` 行，再替换 PNG。新图长宽比有变化时，请同步更新图片的 `width`、`height` 和 `.hero-portrait` 的 `aspect-ratio`。
 
 ## 添加背景或栏目美术
 
