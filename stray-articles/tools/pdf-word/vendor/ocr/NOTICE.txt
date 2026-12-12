@@ -1,0 +1,5 @@
+tesseract.js 6.0.1 Apache-2.0 https://www.npmjs.com/package/tesseract.js
+tesseract.js-core 6.1.2 Apache-2.0 https://www.npmjs.com/package/tesseract.js-core
+@tesseract.js-data/eng 1.0.0 MIT https://www.npmjs.com/package/@tesseract.js-data/eng
+@tesseract.js-data/chi_sim 1.0.0 MIT https://www.npmjs.com/package/@tesseract.js-data/chi_sim
+Language files from 4.0.0_best_int (Tesseract tessdata, Apache-2.0).

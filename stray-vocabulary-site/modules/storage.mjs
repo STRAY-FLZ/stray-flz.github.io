@@ -273,12 +273,13 @@ export class VocabularyStore {
             throw Error("导入过程中词库已被删除");
           const counts = { imported: 0, merged: 0, skipped: 0, duplicated: 0 };
           const ids = [...new Set(chunk.map((r) => r.wordId))];
-          const [existing, existingUnits] = await Promise.all([
-            Promise.all(ids.map((id) => request(s.words.get(id)))),
-            Promise.all(
-              ids.map((id) => request(s.units.index("word").getAll(id))),
-            ),
-          ]);
+          const existing = await Promise.all(
+            ids.map((id) => request(s.words.get(id))),
+          );
+          const byWord = s.units.index("word");
+          const existingUnits = await Promise.all(
+            ids.map((id, i) => (existing[i] ? request(byWord.getAll(id)) : [])),
+          );
           const wordCache = new Map(ids.map((id, i) => [id, existing[i]])),
             unitCache = new Map(ids.map((id, i) => [id, existingUnits[i]]));
           for (const record of chunk) {
@@ -392,7 +393,6 @@ export class VocabularyStore {
         done: Math.min(i + 100, records.length),
         total: records.length,
       });
-      await new Promise((r) => setTimeout(r, 0));
     }
     return totals;
   }

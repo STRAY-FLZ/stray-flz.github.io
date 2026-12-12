@@ -146,3 +146,5 @@ html[data-theme="dark"] .file-status.error { color: #ee998b; }
   .preview-toolbar { padding-inline: 12px; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+.markdown-preview { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 1rem/1.8 monospace; color: var(--ink); }

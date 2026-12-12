@@ -10,10 +10,10 @@ def atomic_json(path, value):
     temp.replace(path)
 
 
-def probe(source, ffprobe):
+def probe(source, ffprobe, *, require_video=True):
     result = subprocess.run([ffprobe, "-v", "error", "-protocol_whitelist", "file,pipe", "-show_streams", "-show_format", "-of", "json", str(source)], capture_output=True, timeout=30, check=True)
     data = json.loads(result.stdout)
-    if not any(s.get("codec_type") == "video" for s in data.get("streams", [])):
+    if require_video and not any(s.get("codec_type") == "video" for s in data.get("streams", [])):
         raise ValueError("源文件没有视频画面。")
     return data
 
@@ -33,16 +33,15 @@ def export_media(source: Path, work: Path, mode, audio_format, ffmpeg, metadata)
         return [{"key": "video", "path": source.name, "label": "下载完整视频"}]
     outputs = []
 
-    def convert(output, args):
-        # Inputs are downloaded local files. Disallow nested remote protocols.
-        subprocess.run([ffmpeg, "-nostdin", "-hide_banner", "-v", "error", "-y", "-protocol_whitelist", "file,pipe", "-i", str(source), *args, "-threads", "1", str(output)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300, check=True)
-
+    # Demux once and write both tracks in the same FFmpeg invocation.
+    command = [ffmpeg, "-nostdin", "-hide_banner", "-v", "error", "-y",
+               "-protocol_whitelist", "file,pipe", "-i", str(source)]
     if mode == "split":
         if not video:
             raise ValueError("此文件没有可导出的视频画面。")
         ext = "mp4" if video.get("codec_name") in {"h264", "hevc", "av1", "mpeg4"} else "mkv"
         out = work / f"video.{ext}"
-        convert(out, ["-map", "0:v:0", "-an", "-c:v", "copy"])
+        command.extend(["-map", "0:v:0", "-an", "-c:v", "copy", str(out)])
         outputs.append({"key": "video", "path": out.name, "label": "下载无声视频"})
     if audio_format == "mp3":
         ext = "mp3"
@@ -51,6 +50,7 @@ def export_media(source: Path, work: Path, mode, audio_format, ffmpeg, metadata)
         ext = {"aac": "m4a", "mp3": "mp3", "opus": "ogg", "vorbis": "ogg", "flac": "flac", "pcm_s16le": "wav"}.get(audio.get("codec_name"), "mka")
         args = ["-map", "0:a:0", "-vn", "-c:a", "copy"]
     out = work / f"audio.{ext}"
-    convert(out, args)
+    command.extend([*args, "-threads", "1", str(out)])
+    subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300, check=True)
     outputs.append({"key": "audio", "path": out.name, "label": "下载音轨"})
     return outputs

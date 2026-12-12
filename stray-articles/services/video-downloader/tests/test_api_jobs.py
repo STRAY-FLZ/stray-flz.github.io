@@ -178,3 +178,34 @@ def test_queued_job_stays_visible_during_long_wait(tmp_path, monkeypatch):
         assert store.get("job", last["id"], identity)["state"] == "queued"
     engine.close()
     store.close()
+
+
+def test_retry_removes_partial_files_and_keeps_only_result(tmp_path, monkeypatch):
+    store = Store(tmp_path)
+    engine = Engine(Settings(data=tmp_path), store)
+    monkeypatch.setattr(engine.pool, "submit", lambda *_: None)
+    source = analysis() | {"url": "https://www.bilibili.com/video/BV123"}
+
+    def fail(work, *_):
+        (work / "partial.tmp").write_bytes(b"partial")
+        raise TimeoutError("download timed out")
+
+    def succeed(work, *_):
+        (work / "source.mp4").write_bytes(b"source")
+        (work / "audio.mp3").write_bytes(b"audio")
+        return {"files": [{"path": "audio.mp3", "key": "audio"}]}
+
+    try:
+        for worker, expected in [(fail, "error"), (succeed, "ready")]:
+            monkeypatch.setattr(engine, "run_worker", worker)
+            job = engine.submit(source, OWNER, source["qualities"][0], "audio", "mp3")
+            engine.run_job(job["id"], OWNER)
+            assert store.get("job", job["id"], OWNER)["state"] == expected
+            directory = engine.jobs_dir / job["id"]
+            if expected == "error":
+                assert not directory.exists()
+            else:
+                assert [p.name for p in directory.iterdir()] == ["audio.mp3"]
+    finally:
+        engine.close()
+        store.close()

@@ -79,8 +79,12 @@ function syncPreviewTabs(item) {
   $('#layout-tab').hidden = !item.layoutResult;
 }
 
+function isMarkdown(item) {
+  return item.kind === 'pdf' && item.mode.startsWith('markdown');
+}
+
 function statusLabel(item) {
-  const target = item.kind === 'pdf' ? 'Word' : 'PDF';
+  const target = isMarkdown(item) ? 'Markdown' : item.kind === 'pdf' ? 'Word' : 'PDF';
   const source = { pdf: 'PDF', image: '图片', word: 'Word' }[item.kind];
   return `${bytesLabel(item.totalBytes ?? item.file.size)} · ${source} → ${target} · ${item.layoutMessage || item.message}`;
 }
@@ -116,7 +120,7 @@ function renderList() {
     button('预览', 'preview').disabled = item.state !== 'ready';
     if (item.state === 'error') button('重试', 'retry');
     else button('下载', 'download', 'download-button').disabled = item.state !== 'ready';
-    if (item.kind === 'pdf') {
+    if (item.kind === 'pdf' && !isMarkdown(item)) {
       if (item.layoutResult) {
         button('排版预览', 'preview-layout');
         button('下载排版', 'download-layout', 'layout-button');
@@ -140,7 +144,7 @@ function addFiles(files, kind) {
     if (!file.size) { errors.push(`${file.name}：文件为空。`); continue; }
     if (file.size > MAX_BYTES) { errors.push(`${file.name}：超过 ${MAX_MB} MB，请压缩或拆分后重试。`); continue; }
     if (items.length >= MAX_FILES) { errors.push('列表最多保留 12 个文件，请移除部分文件后再添加。'); break; }
-    if (items.some((item) => item.kind === kind && item.file.name === file.name && item.file.size === file.size && item.file.lastModified === file.lastModified)) {
+    if (items.some((item) => item.kind === kind && item.file.name === file.name && item.file.size === file.size && item.file.lastModified === file.lastModified && (kind !== 'pdf' || item.mode === $('#pdf-mode').value))) {
       errors.push(`${file.name} 已在列表中。`); continue;
     }
     items.push({ id: ++nextId, file, kind, mode: $('#pdf-mode').value, state: 'queued', message: '等待转换', result: null, html: null });
@@ -207,7 +211,19 @@ async function processQueue() {
       }
       item.state = 'processing'; item.message = '正在读取文件…'; renderList();
       try {
-        if (item.kind === 'pdf') await pdfToWord(item);
+        if (isMarkdown(item)) {
+          const { toMarkdown } = await import('./markdown.js');
+          const pdf = await openPdf(await item.file.arrayBuffer());
+          try {
+            const result = await toMarkdown(pdf, {
+              ocr: item.mode === 'markdown', pdfLines, renderPage, loadScript,
+              progress: message => setStatus(item, message),
+            });
+            item.result = new Blob([result.text], { type: 'text/markdown;charset=utf-8' });
+            item.outputName = outputName(item.file, 'md');
+            item.message = result.summary;
+          } finally { await pdf.loadingTask.destroy(); }
+        } else if (item.kind === 'pdf') await pdfToWord(item);
         else if (item.kind === 'image') await imagesToPdf(item);
         else await wordToPdf(item);
         item.state = 'ready';
@@ -469,6 +485,13 @@ async function displayPreview() {
       }
       content.replaceChildren(fragment);
       $('#preview-caption').textContent = `共 ${item.images.length} 张图片 · 按选择顺序`;
+    } else if (!original && isMarkdown(item)) {
+      const preview = document.createElement('pre');
+      preview.className = 'markdown-preview';
+      preview.textContent = await file.text();
+      if (generation !== previewGeneration) return;
+      content.replaceChildren(preview);
+      $('#preview-caption').textContent = item.message;
     } else if (isPdf) {
       pdf = await openPdf(await file.arrayBuffer());
       if (generation !== previewGeneration) return;

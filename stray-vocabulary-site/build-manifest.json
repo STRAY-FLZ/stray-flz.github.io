@@ -133,8 +133,8 @@
     },
     {
       "path": "modules/storage.mjs",
-      "bytes": 26809,
-      "sha256": "557b3c33191ba7dd9ef5e297ee9e8d6239103f7925ef3e3fb1ebc4353daec5c9"
+      "bytes": 26806,
+      "sha256": "77f47d50362fe83c2d57320dbc9d2b640f7a9f529c048783101d6bf7008235b8"
     },
     {
       "path": "modules/tutorial-view.mjs",

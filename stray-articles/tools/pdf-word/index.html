@@ -9,8 +9,8 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/document.svg">
   <script src="../../theme.js?v=2"></script>
   <link rel="stylesheet" href="../../site.css?v=20261212b">
-  <link rel="stylesheet" href="converter.css?v=20261001-layout">
-  <script src="converter.js?v=20261212" type="module"></script>
+  <link rel="stylesheet" href="converter.css?v=20261212-md">
+  <script src="converter.js?v=20261212-md" type="module"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -27,17 +27,17 @@
     <section class="converter-hero" aria-labelledby="converter-title">
       <span class="eyebrow">STRAY TOOLS / 001</span>
       <h1 id="converter-title"><span>PDF</span><svg class="exchange" aria-label="与" viewBox="0 0 96 58" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 16h76m-13-12 13 12-13 12M87 42H11m13-12L11 42l13 12"/></svg><span>Word</span></h1>
-      <p class="hero-subtitle">换一种格式，让文档继续流转。</p>
+      <p class="hero-subtitle">支持 PDF 转 Markdown，扫描页可在本机识别中英文。</p>
       <div class="hero-meta"><span><i class="privacy-dot" aria-hidden="true"></i> 本地处理 · 文件不上传</span><span class="version-tag">初版 v0.1</span></div>
     </section>
 
     <section class="upload-grid" aria-label="选择需要转换的文件">
       <div class="upload-card" data-drop="pdf">
         <div class="upload-target upload-target--pdf">
-          <span class="upload-topline"><span class="direction-label">PDF TO WORD</span><span class="direction-arrow" aria-hidden="true">↗</span></span>
+          <span class="upload-topline"><span class="direction-label">PDF TO WORD / MARKDOWN</span><span class="direction-arrow" aria-hidden="true">↗</span></span>
           <svg class="document-icon document-icon--pdf" viewBox="0 0 52 64" fill="none" aria-hidden="true"><path d="M8 2h25l13 13v45H8z" stroke="currentColor" stroke-width="1.5"/><path d="M33 2v13h13M17 26h20M17 32h14" stroke="currentColor" stroke-width="1.5"/><text x="16" y="49" fill="currentColor" font-size="12" font-family="Arial" font-weight="700">PDF</text></svg>
           <h2>上传或制作PDF</h2>
-          <p>PDF 转为 Word，图片合成为 PDF。</p>
+          <p>选择转换方式后添加 PDF，或上传图片制作 PDF。</p>
           <div class="upload-actions">
             <button class="upload-cta" id="select-pdf-button" type="button">选择文件 <span aria-hidden="true">＋</span></button>
             <button class="upload-cta" id="select-images-button" type="button">上传图片 <span aria-hidden="true">＋</span></button>
@@ -46,7 +46,7 @@
         </div>
         <input class="file-input" id="pdf-input" type="file" accept=".pdf,application/pdf" aria-label="选择 PDF 文件" tabindex="-1" multiple>
         <input class="file-input" id="image-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-label="选择用于制作 PDF 的图片" tabindex="-1" multiple>
-        <div class="card-option"><label for="pdf-mode">转换方式</label><select id="pdf-mode"><option value="text">提取可编辑文字</option><option value="image">保留版式（页面图片）</option></select></div>
+        <div class="card-option"><label for="pdf-mode">转换方式</label><select id="pdf-mode"><option value="text">提取可编辑文字</option><option value="image">保留版式（页面图片）</option><option value="markdown">Markdown（扫描页自动 OCR）</option><option value="markdown-text">Markdown（仅提取文字）</option></select></div>
       </div>
       <div class="upload-card" data-drop="word">
         <label class="upload-target" for="word-input">

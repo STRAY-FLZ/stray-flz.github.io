@@ -115,13 +115,8 @@ def execute(spec, work):
                 raise ValueError("视频超出文件限制或下载未完成，请选择较低清晰度。")
             atomic_json(work / "progress.json", {"state": "processing", "progress": None})
             source = candidates[0]
-            if spec["mode"] == "audio" and spec.get("audio_id"):
-                # Audio-only downloads legitimately have no video stream.
-                import subprocess
-                result = subprocess.run([spec["ffprobe"], "-v", "error", "-protocol_whitelist", "file,pipe", "-show_streams", "-show_format", "-of", "json", str(source)], capture_output=True, timeout=30, check=True)
-                metadata = json.loads(result.stdout)
-            else:
-                metadata = probe(source, spec["ffprobe"])
+            audio_only = spec["mode"] == "audio" and spec.get("audio_id")
+            metadata = probe(source, spec["ffprobe"], require_video=not audio_only)
             duration = float(metadata.get("format", {}).get("duration", 0) or 0)
             if duration > spec["max_duration"]:
                 raise ValueError("视频过长，请选择 30 分钟以内的视频。")

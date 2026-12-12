@@ -124,7 +124,10 @@ class Engine:
                                 self.store.put("job", job, owner, job["expires"])
                         except (OSError, json.JSONDecodeError):
                             pass
-                time.sleep(.3)
+                try:
+                    process.wait(timeout=.3)
+                except subprocess.TimeoutExpired:
+                    continue
         finally:
             self.kill(process)
         result_file = work / "result.json"
